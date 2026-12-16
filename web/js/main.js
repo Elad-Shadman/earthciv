@@ -90,15 +90,21 @@ async function main() {
   if (edition.description && !ON_EARTH) document.querySelector('meta[name="description"]')?.setAttribute("content", edition.description);
   declareCanonical(ON_EARTH ? EARTH.id : EDITION_ID, DEFAULT_EDITION);
   document.getElementById("map").setAttribute("aria-label", edition.map_label || `Hex map of ${edition.name}`);
-  // The notices a map's sources ask for wherever it is shown (manifest map_credit; editions.json repeats it so Earth,
-  // which draws every edition, names them all).
-  const credits = [...new Set((ON_EARTH ? EDITIONS.map((e) => e.map_credit) : [edition.map_credit])
-    .filter(Boolean).flatMap((c) => c.split(" · ")))];
+  // The notices a map's sources ask for wherever it is shown (manifest map_credit; editions.json repeats it). Earth,
+  // which draws every edition, names them all. Every other page draws the other editions around its own map once
+  // Earth has loaded, so their notices join its own while any of them is on screen (draw() calls showCredits).
   const creditEl = document.getElementById("map-credit");
-  if (creditEl && credits.length) {
-    creditEl.textContent = credits.join(" · ");
-    creditEl.hidden = false;
+  const creditOf = new Map(EDITIONS.map((e) => [e.id, e.map_credit]));
+  let creditText = null;
+  function showCredits(others = []) {
+    const text = [...new Set([edition.map_credit, ...others.map((id) => creditOf.get(id))]
+      .filter(Boolean).flatMap((c) => c.split(" · ")))].join(" · ");
+    if (!creditEl || text === creditText) return;
+    creditText = text;
+    creditEl.textContent = text;
+    creditEl.hidden = !text;
   }
+  showCredits(ON_EARTH ? EDITIONS.map((e) => e.id) : []);
   const earthPreload = ON_EARTH ? import("./earth/around.js").catch(() => null) : null;
   const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
@@ -303,6 +309,12 @@ async function main() {
   function draw(moving) {
     const t0 = performance.now();
     const v = cam.view();
+    if (around && !ON_EARTH) {
+      // The other editions on screen, by their boxes (the plane's km, less Earth's origin = this page's km).
+      const [ox, oy] = around.origin;
+      showCredits(around.others.filter(({ box: b }) => b[2] - ox > v.x0 && b[0] - ox < v.x1 && b[3] - oy > v.y0 && b[1] - oy < v.y1)
+        .map((ed) => ed.id));
+    }
     const c = cache.vp;
     const sameKey = c && cache.key === cacheKey();
     const covers = sameKey && v.x0 >= c.x0 && v.y0 >= c.y0 && v.x1 <= c.x1 && v.y1 <= c.y1;
