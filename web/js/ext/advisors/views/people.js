@@ -14,6 +14,7 @@ const CO = { many: TERMS.division.many, one: TERMS.division.one, Many: TERMS.div
 defaults({
   "advisor.people.residents_sub": "{vintage}",
   "advisor.people.growth_sub": "Population estimates",
+  "advisor.people.density_marker": "Lower-48 average",
   "advisor.people.growth_note": "Population change {years}, on the same borders both years. Metros of {min}+ people.",
   "advisor.people.density_note": "Divisions by residents per km² (log scale). Switch to <i>people</i> to weight each division by its population. Hover a bar to see those divisions; click to keep them outlined.",
 });
@@ -42,7 +43,9 @@ export function mount(ctx) {
     value: "growth",
     options: [
       { value: "growth", label: "Growth", lens: () => growthLens(data, gLevel) },
-      ...(counties ? [lensOpt("density", "Density", "density"), lensOpt("age", "Age", "age"), lensOpt("foreign_born", "Born abroad", "foreign_born")] : []),
+      // Only the lenses the edition has (Romania: no born-abroad figures by UAT).
+      ...(counties ? [lensOpt("density", "Density", "density"), lensOpt("age", "Age", "age"), lensOpt("foreign_born", "Born abroad", "foreign_born")]
+        .filter((o) => app.lensById?.get(o.lens())) : []),
       { value: "terrain", label: "Terrain", lens: () => null },
     ],
   });
@@ -110,7 +113,7 @@ export function mount(ctx) {
       fmt: (v) => fmtShort("float", v), unitLabel: CO.many, weightFmt: (w) => `${count3(w)} people`,
       label: `Histogram of ${CO.one} population density`,
       colorOf: (_, t) => densColor(t),
-      markers: [{ v: usDensity, label: "Lower-48 average" }],
+      markers: [{ v: usDensity, label: txt("advisor.people.density_marker") }],
       onHover: (bin) => link.hover(bin ? rowsHighlight(counties, bin.keys.map((k) => cByKey.get(k)), { dim: true }) : null),
       onClick: (bin) => {
         pinnedBin = pinnedBin === bin.i ? null : bin.i;
@@ -124,20 +127,27 @@ export function mount(ctx) {
   drawHist();
 
   // --- age and foreign-born -------------------------------------------------------------------------------------
-  const aBody = section(el, { title: "Age and immigration", note: `Each dot is a ${CO.one}: median age across, share born abroad up, size = population, colour = density. Drag a rectangle to select ${CO.many}; they light up on the map. Hover the map to find a ${CO.one} here.` });
+  // Median age against the share born abroad, or against population change where the edition has no born-abroad
+  // figures by division (Romania).
+  const bornAbroad = counties.rows.some((r) => fin(r.v.foreign_born));
+  const yKey = bornAbroad ? "foreign_born" : "growth";
+  const yLabel = bornAbroad ? "Born abroad" : `Change ${yrs.join("–")}`;
+  const aBody = section(el, { title: bornAbroad ? "Age and immigration" : "Age and change", note: `Each dot is a ${CO.one}: median age across, ${bornAbroad ? "share born abroad" : "population change"} up, size = population, colour = density. Drag a rectangle to select ${CO.many}; they light up on the map. Hover the map to find a ${CO.one} here.` });
   const aCtl = document.createElement("div");
   aCtl.className = "adv-row";
   aBody.appendChild(aCtl);
-  aCtl.innerHTML = `<span class="adv-note">Colour the map by</span><button type="button" class="adv-mini" data-map="age">median age</button><button type="button" class="adv-mini" data-map="foreign_born">born abroad</button>`;
+  const mapBtns = [["age", "median age"], [bornAbroad ? "foreign_born" : "growth", bornAbroad ? "born abroad" : "change"]]
+    .filter(([id]) => id === "growth" || app.lensById?.get(id));
+  aCtl.innerHTML = `<span class="adv-note">Colour the map by</span>${mapBtns.map(([id, label]) => `<button type="button" class="adv-mini" data-map="${id}">${label}</button>`).join("")}`;
   aCtl.addEventListener("click", (e) => { const v = e.target.closest("[data-map]")?.dataset.map; if (v) picker.set(v); });
   const dDom = robustDomain(counties.rows.map((r) => r.v.density), 0.02, true) || [1, 2000];
   const dColor = colorScale({ type: "seq", domain: dDom, log: true, ramp: RAMPS.heat });
   const big = topBy(counties.rows, (r) => r.v.population, { n: 6 }).map((x) => x.r.key);
   const scatter = createScatter(aBody, {
     height: 310,
-    points: counties.rows.map((r) => ({ key: r.key, x: r.v.median_age, y: r.v.foreign_born, s: r.v.population, c: r.v.density, label: r.name, sub: r.sub, row: r })),
+    points: counties.rows.map((r) => ({ key: r.key, x: r.v.median_age, y: r.v[yKey], s: r.v.population, c: r.v.density, label: r.name, sub: r.sub, row: r })),
     x: { label: "Median age", fmt: (v) => String(+v.toFixed(0)) },
-    y: { label: "Born abroad", fmt: (v) => fmtShort("pct", v) },
+    y: { label: yLabel, fmt: (v) => fmtShort("pct", v) },
     size: { label: "Population", fmt: count3, max: 14, min: 1.4 },
     color: (c) => dColor(c), colorLabel: "Density", colorFmt: (v) => `${fmtValue("float", v)} /km²`,
     labels: big,

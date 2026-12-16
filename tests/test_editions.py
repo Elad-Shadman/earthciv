@@ -94,6 +94,8 @@ class IndexTest(unittest.TestCase):
                 self.assertEqual(m["id"], folder.name)
                 self.assertEqual(m["name"], listed[m["id"]]["name"])
                 self.assertEqual(m["emblem"], listed[m["id"]]["emblem"])
+                self.assertEqual(m.get("map_credit"), listed[m["id"]].get("map_credit"),
+                                 "editions.json repeats the manifest's map_credit, for Earth")
                 for name in m["files"]:
                     self.assertTrue((folder / f"{name}.json").is_file(), f"{folder.name}: {name}.json is declared but missing")
                 for name in ("world", "cities", "nation"):

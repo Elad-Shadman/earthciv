@@ -26,6 +26,10 @@ def fake(name, requires, produces, run_last=False, file=None, log=None):
             p = cli.output_path(out)
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text("{}")
+            # The kernel may stamp writes coarsely (Linux: a clock tick, ~4 ms), so outputs written moments apart
+            # could share an mtime and look stale; stamp them with the precise clock, as a real build's would differ.
+            now = time.time_ns()
+            os.utime(p, ns=(now, now))
 
     m.build = build
     return m

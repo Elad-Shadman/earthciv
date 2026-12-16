@@ -18,6 +18,10 @@ export const money = (n) => (n == null ? "–" : CURRENCY + compact(n));
 export const dollars = (n) => (n == null ? "–" : CURRENCY + Math.round(n).toLocaleString("en-US"));
 export const int = (n) => (n == null ? "–" : Math.round(n).toLocaleString("en-US"));
 export const pct = (x, d = 1) => (x == null ? "–" : (x * 100).toFixed(d) + "%");
+// The people a row's GDP per person divides by: `gdp_population`, the population of the GDP's year, where the row has
+// it; `population` where the field is absent; none where it is null, for a GDP that is not one per resident (Romania's
+// towns: a share of the county's GDP by where people work).
+export const gdpPeople = (o) => (o == null ? null : o.gdp_population !== undefined ? o.gdp_population : o.population);
 
 export function yieldValue(y, v) {
   return isMoney(y.unit) ? money(v) : compact(v);

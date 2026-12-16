@@ -21,6 +21,8 @@ const AREA = TERMS.area.one;
 
 defaults({
   "cv.districts_source": "{vintage}",
+  "cv.industry_code": "NAICS {code}",
+  "cv.district_workers": "{n} employed residents ({vintage})",
   "cv.no_districts": "No industry counts are published for {name}, so it has no industry districts.",
   "cv.spread_like": "the nation's",
   "cv.districts_counting": "",
@@ -182,9 +184,10 @@ function topTable(row, ddata) {
     <div class="cv-top-r cv-top-hd" role="row"><span role="columnheader">Industry</span><span role="columnheader">${JOBS(ddata)}</span><span role="columnheader">×${esc(NATION.code)}</span>${
       pay ? `<span role="columnheader">Pay</span><span role="columnheader">1 yr</span>` : ""}</div>
     ${top.map((t) => {
-      const title = ddata.industries?.[t.naics]?.title || `NAICS ${t.naics}`;
+      const code = txt("cv.industry_code", { code: t.naics }); // "NAICS 54"; empty where the keys are not codes
+      const title = ddata.industries?.[t.naics]?.title || code || t.naics;
       const lb = !!t.lower_bound;
-      return `<div class="cv-top-r" role="row" title="${esc(title)} (NAICS ${esc(t.naics)})${lb ? `. ${esc(txt("cv.lower_bound_row", { n: t.suppressed, divisions: divisions(t.suppressed) }))}` : ""}">
+      return `<div class="cv-top-r" role="row" title="${esc(title)}${code ? ` (${esc(code)})` : ""}${lb ? `. ${esc(txt("cv.lower_bound_row", { n: t.suppressed, divisions: divisions(t.suppressed) }))}` : ""}">
         <span role="cell" class="cv-top-n">${esc(title)}<i style="width:${((Math.log(1 + (t.lq || 0)) / Math.log(1 + max)) * 100).toFixed(1)}%"></i></span>
         <span role="cell">${ge(lb)}${compact(t.emp)}</span>
         <span role="cell"><b>${t.lq != null ? `${ge(lb)}${t.lq.toFixed(1)}` : "–"}</b></span>${pay ? `
@@ -207,7 +210,7 @@ export function districtsHtml(m, ddata, mil) {
     lead = `<p class="cv-lead">${rich("cv.no_districts", { name: m.city.name })}</p>`;
   } else if (countsWorkers(ddata)) {
     lead = `<p class="cv-lead">${b?.district ? `<b class="cv-type-l" style="--tc:${esc(b.color)}">${esc(b.label)}</b> · ${esc(b.text || "")}. ` : ""}${
-      int(row.emp)} employed residents (${esc(ddata.vintage || "2021 Census")}).</p>`;
+      esc(txt("cv.district_workers", { n: int(row.emp), vintage: ddata.vintage || "2021 Census" }))}.</p>`;
   } else {
     const cnt = row.counties ? ` from ${row.counties[0]} of ${row.counties[1]} member count${row.counties[1] === 1 ? "y" : "ies"}` : "";
     lead = `<p class="cv-lead">${b?.district ? `<b class="cv-type-l" style="--tc:${esc(b.color)}">${esc(b.label)}</b> · ${esc(b.text || "")}. ` : ""}${

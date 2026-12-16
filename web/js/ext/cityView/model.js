@@ -1,6 +1,8 @@
 // City View data model: everything the city screen and its map layer show, derived from cities.json,
 // nation.json, lenses.json, world.json and resources.json. Pure functions over app.data / app.w (no DOM).
 
+import { nationJobs } from "../../app/years.js";
+
 // Industry → short label, district colour (the medallion behind its icon) and icon id (icons.js i-<key>).
 export const INDUSTRY = {
   agriculture: { short: "Agriculture", color: "#4f7a2a" },
@@ -40,7 +42,7 @@ const HEX_AREA = (R) => (3 * Math.sqrt(3) / 2) * R * R; // km² of one hex
 
 /** Industries by jobs (ACS C24030, where residents work) with location quotients vs the nation. */
 export function jobIndustries(city, nation) {
-  const n = nation.nation;
+  const n = nationJobs(city, nation.nation);
   const total = city.employed || sum(city.jobs) || 1;
   const nTotal = n.employed || sum(n.jobs) || 1;
   return Object.entries(city.jobs || {})

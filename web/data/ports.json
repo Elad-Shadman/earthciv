@@ -68,6 +68,25 @@
       "author_twitter_source": "https://github.com/earthciv/earthciv/pull/38#issuecomment-7229938110"
     },
     {
+      "id": "ro",
+      "name": "Romania",
+      "emblem": "🇷🇴",
+      "status": "merged",
+      "editionId": "ro",
+      "scope": "country",
+      "region": "Europe",
+      "countries": ["RO"],
+      "center": [26.1, 44.4],
+      "languages": ["ro", "en"],
+      "license": "MIT",
+      "repo": "earthciv/earthciv",
+      "author": "donciotironni-creator",
+      "author_github": "donciotironni-creator",
+      "url": null,
+      "embed": true,
+      "description": "Romania from INS, Eurostat and other open data: 41 counties and Bucharest, 3,181 communes and towns, 319 towns, City View, advisors and the 2024 elections, in Romanian with an English switch."
+    },
+    {
       "id": "europeciv",
       "name": "Europe Civilization",
       "emblem": "🇪🇺",

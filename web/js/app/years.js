@@ -13,6 +13,16 @@ export const employedYear = (nation) => nation?.employed_year ?? nation?.census_
 /** That year as the top bar and panels name it: "2021 Census", or the edition's own wording for its survey. */
 export const employedPeriod = (nation) => txt("report.employed_period", { year: employedYear(nation) ?? "" });
 
+/**
+ * The nation's jobs that a row's are compared with (location quotients): nation.json `area_jobs`, counted the way the
+ * row's are, where the row counts employees by workplace (`employed_kind: "employees"`, Romania's towns) and the nation
+ * has them; else the nation's own `jobs`. {jobs, employed, year}.
+ */
+export const nationJobs = (o, n) =>
+  o?.employed_kind === "employees" && n?.area_jobs
+    ? { jobs: n.area_jobs, employed: n.area_employed, year: n.area_jobs_year ?? null }
+    : { jobs: n?.jobs, employed: n?.employed, year: n?.employed_year ?? null };
+
 /** The residents a row's employed counts are a share of: its population in the counts' year, where the row gives it. */
 export const employedBase = (o) => o?.employed_population ?? o?.census_population ?? o?.population ?? null;
 

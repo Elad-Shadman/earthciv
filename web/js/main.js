@@ -1,4 +1,5 @@
 import { DATA_URL, DEFAULT_EDITION, EDITIONS, EDITION_ID, ON_EARTH, dataURL, declares, edition } from "./app/edition.js";
+import "./app/locale.js"; // the page's language: translates the page as it is drawn
 import { EARTH, declareCanonical, editionUrl, pinEditionInUrl, worldUrl } from "./app/home.js";
 import { formatHash } from "./app/urlstate.js";
 import { VIEW, defaults, txt } from "./app/text.js";
@@ -89,6 +90,15 @@ async function main() {
   if (edition.description && !ON_EARTH) document.querySelector('meta[name="description"]')?.setAttribute("content", edition.description);
   declareCanonical(ON_EARTH ? EARTH.id : EDITION_ID, DEFAULT_EDITION);
   document.getElementById("map").setAttribute("aria-label", edition.map_label || `Hex map of ${edition.name}`);
+  // The notices a map's sources ask for wherever it is shown (manifest map_credit; editions.json repeats it so Earth,
+  // which draws every edition, names them all).
+  const credits = [...new Set((ON_EARTH ? EDITIONS.map((e) => e.map_credit) : [edition.map_credit])
+    .filter(Boolean).flatMap((c) => c.split(" · ")))];
+  const creditEl = document.getElementById("map-credit");
+  if (creditEl && credits.length) {
+    creditEl.textContent = credits.join(" · ");
+    creditEl.hidden = false;
+  }
   const earthPreload = ON_EARTH ? import("./earth/around.js").catch(() => null) : null;
   const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
@@ -119,6 +129,9 @@ async function main() {
   const canvas = document.getElementById("map");
   const ctx = canvas.getContext("2d");
   const cam = new Camera(world.width, world.height);
+  // The closest zoom shows a hex at the same size on every map: 6 px/km on a 25 km grid is a 150 px hex, so a finer
+  // grid (5 km) may zoom in further. Never less than the default, so coarse grids keep the zoom they had.
+  cam.maxScale = Math.max(cam.maxScale, (6 * 25) / w.grid.R);
   let dpr = 1;
   let hits = [];
   let queued = false;

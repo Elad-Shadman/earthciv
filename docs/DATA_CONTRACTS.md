@@ -25,6 +25,12 @@ folder. What v3 adds is a way for the data to say what it means, so the browser 
   * Where areas' unemployment rates come from different years (Malaysia: states 2025, districts and cities 2024), each
     row's `unemployment_year` says which, and the national row's `unemployment_by_year` (`{"2024": 0.032, ...}`)
     gives the nation's rate in each of those years, so every area is compared with the nation in its own year.
+  * Where `population` is a census count rather than an estimate for the year that ends `growth_years` (Romania: the
+    2021 census, with growth by domicile to 2026), every row carries `population_year`, and `nation.json` gives
+    `population_year` and `population_period` (`"2021 Census"`). Panels, tooltips and the top bar name that year.
+  * `nation.json` `nation.area_jobs`, `area_employed` and `area_jobs_year`, when present, are the nation's jobs counted
+    the way its cities' `jobs` are (Romania: employees by section, while `jobs` is the whole employed population). The
+    Economy advisor's location quotients compare cities against them.
 * **Declared rules.** `districts.json` `rule.counts` is `"workers"` when its figures count residents who work rather
   than jobs, and `rule.military_encampments: false` turns off the Encampment district drawn from military jobs.
   `wonders.json` `rules[].measure` names what a ranking measures (`"attendance"`, `"doctoral"`) and `among` the set
@@ -146,6 +152,13 @@ A list sorted by population, descending:
   `gdp_per_capita` (`gdp / population`), `growth` (1 = fastest growing) and each yield key. `null` where the value is
   null; non-null ranks are a permutation of 1..N, ties broken by population.
 * **`peers`**: the 5 other cities whose population is closest to this one's, by ratio (|log(p / q)|), nearest first.
+* **`employed_kind`** (optional): `"employees"` when `employed` counts employees by workplace (Romania's towns, INS
+  FOM104D) rather than employed residents; panels then say "employees", and `employed_year` gives their year.
+* **`urban_area`** (optional, Romania): the functional urban area around a town whose own figures stay the town's.
+  `{id, name, vintage, source, uats, members: [counties.json geoid], states, population, population_year,
+  population_estimated, town_share, growth, growth_years, employed, employed_uats, employed_year, unemployment,
+  unemployment_year, footprint: [cells]}`; every figure sums the member UATs (null when a member has none). The City
+  View shows it under the town's headline; counties.json may carry the area's name in an `urban_area` column.
 
 **Growth** (cities, states and `nation.nation`): `growth = population(end) / population(2021) - 1`, a fraction
 (0.0174 = +1.74%), over `growth_years = [2021, end]`, where `end` equals nation.json `year` (the ACS year the panels

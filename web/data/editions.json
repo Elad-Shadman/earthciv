@@ -4,6 +4,8 @@
   "editions": [
     {"id": "us", "name": "United States", "emblem": "★"},
     {"id": "ca", "name": "Canada", "emblem": "🇨🇦"},
-    {"id": "my", "name": "Malaysia", "emblem": "🇲🇾"}
+    {"id": "my", "name": "Malaysia", "emblem": "🇲🇾"},
+    {"id": "ro", "name": "Romania", "emblem": "🇷🇴",
+     "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"}
   ]
 }

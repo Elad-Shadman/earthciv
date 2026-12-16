@@ -50,6 +50,9 @@ The map menu at the top left lists the editions in this order, before the commun
 lower case, the country's ISO 3166-1 alpha-2 code where there is one. `name` and `emblem` repeat the manifest's, so
 the menu can be built without loading every manifest.
 
+`map_credit`, where an edition has one, repeats its manifest's (see below), so Earth can show every edition's notices
+without loading each manifest.
+
 `emblem` is drawn on the round badge of the edition's row on the world map and of its share images. Beside the
 edition's name, in the menu and in lists, an emblem that is an emoji, such as a flag (🇨🇦, 🇲🇾), is the edition's
 icon. One that is not, such as the U.S. star, would read as no icon there, so the country's flag takes its place
@@ -67,6 +70,7 @@ maker's picture and account. Nothing in this index dresses one edition's row dif
 | `title` | yes | The page title: `"EarthCiv — Canada as a strategy game"`. Search engines list each edition as its own page, so it should differ from the world map's title and every other edition's. |
 | `description` | no | The page's description for search results. Without it the edition shows the world map's. |
 | `map_label` | yes | The map's accessible name: `"Hex map of Canada"`. |
+| `map_credit` | no | Notices the map's sources ask for wherever it is shown, joined with ` · ` (Romania: `"© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"`). They stand in small print above the lens dock on every view of the edition; `editions.json` repeats them so Earth, which draws every edition, shows them all. |
 | `files` | yes | The data files that exist, without `.json`. The app requests only these, so a missing optional file is not an error; a listed file that fails to load is. `world`, `cities` and `nation` are required. |
 | `text` | yes | The text pack's file name, `"text.json"`. |
 | `nation` | no | The country's name as sentences need it. Each form defaults to `name`. |
@@ -150,6 +154,31 @@ A flat object from keys to wording. Keys are dotted and grouped by the part of t
 - Most keys have neutral wording in the code (registered with `defaults({...})`), so a pack only needs the keys
   where its country differs. Write the country's own agencies, tables and spellings in its pack, not in the code.
 - A key the code reads only behind `hasText(key)` is optional: without it, that sentence or note is left out.
+
+## Languages
+
+The interface and the data are written in English. An edition may offer other languages in `edition.json`:
+
+```json
+"languages": ["ro", "en"],
+"locales": {"ro": "locale/ro.json"},
+"language_names": {"ro": "Română", "en": "English"}
+```
+
+The first language is the default. `?lang=en` or the switch added to the top bar picks another, and the choice is
+remembered per edition. An edition without `languages` is English only and shows no switch.
+
+A pack (`locale/<lang>.json`) is data, read by `web/js/app/locale.js`, which translates the page as it is drawn
+(text nodes and the `title`, `placeholder`, `aria-label` and `alt` attributes):
+
+- `strings`: exact English text → translation.
+- `patterns`: `[["^regex$", "replacement"]]`, tried in order on the whole text. In a replacement `$1` is the group as
+  it is (numbers localised) and `{1}` the group translated in turn. Keep broad catch-alls last.
+- `numbers`: `decimal`, `group` and `units` (`K M B T` → words), so `19.1M` reads `19,1 mil.` and `€353B` reads
+  `353 mld. €`.
+
+Text without a translation stays in English, with its numbers localised, and is listed in `window.__l10nMisses`.
+Elements marked `translate="no"` and text drawn on the map canvas are not translated.
 
 ## Data that replaces country checks
 

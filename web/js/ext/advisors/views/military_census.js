@@ -11,6 +11,9 @@ import { section, tiles, chips, segmented, mapPicker, sourcesHtml } from "../cor
 import { rowsHighlight } from "../core/data.js";
 import { stateLens } from "../core/lenses.js";
 import { frameBox, focusPoint } from "../core/frame.js";
+import { defaults, txt } from "../../../app/text.js";
+
+defaults({ "advisor.military.empty": "military.json is not built, so the General has nothing to report." });
 
 const COMP_COLOR = { army: "#7d9a46", navy: "#3f6fc2", air_force: "#6fb3e0", other: "#9a9aa8" };
 const COMP_SHORT = { army: "Army", navy: "Navy", air_force: "Air Force", other: "Joint & other" };
@@ -22,7 +25,7 @@ export async function mount(ctx) {
   const { app, data, el, link } = ctx;
   const mil = await app.loadData("military");
   if (!mil) {
-    el.innerHTML = `<p class="adv-empty pad">military.json is not built, so the General has nothing to report.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">${esc(txt("advisor.military.empty"))}</p>`;
     return {};
   }
   const { states: stLevel, metros } = data.levels;

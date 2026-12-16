@@ -34,9 +34,11 @@ export function mount(ctx) {
 
   // Broadband is a county column in the U.S. data; Canada's census has none, so its charts colour by density instead.
   const hasBroadband = !!counties?.field("broadband");
+  // Degrees by division are census figures some editions cannot read (Romania): no tile, map or chart then.
+  const hasDegrees = !!counties?.rows.some((r) => fin(r.v.bachelors));
   el.insertAdjacentHTML("beforeend", tiles([
     { label: "Science workers", value: count3(usSci), sub: `${pct(usShare)} of the employed`, color: sci?.color },
-    { label: "Degree holders", value: pct(wavg("bachelors")), sub: "adults 25+, BA or higher" },
+    hasDegrees && { label: "Degree holders", value: pct(wavg("bachelors")), sub: "adults 25+, BA or higher" },
     hasBroadband && { label: "Broadband", value: pct(wavg("broadband")), sub: "of homes subscribe" },
   ].filter(Boolean)));
 
@@ -45,9 +47,9 @@ export function mount(ctx) {
   mapRow.className = "adv-sec adv-mapsec";
   el.appendChild(mapRow);
   const picker = mapPicker(ctx, mapRow, {
-    value: counties ? "bachelors" : "science",
+    value: hasDegrees ? "bachelors" : "science",
     options: [
-      ...(counties ? [{ value: "bachelors", label: "Degrees", lens: () => "bachelors" }] : []),
+      ...(hasDegrees ? [{ value: "bachelors", label: "Degrees", lens: () => "bachelors" }] : []),
       { value: "science", label: "Science jobs", lens: () => scienceLens(data) },
       ...(counties && hasBroadband ? [{ value: "broadband", label: "Broadband", lens: () => "broadband" }] : []),
       { value: "terrain", label: "Terrain", lens: () => null },
@@ -86,6 +88,10 @@ export function mount(ctx) {
   }
 
   // --- degrees vs income ----------------------------------------------------------------------------------------
+  if (!hasDegrees) {
+    el.insertAdjacentHTML("beforeend", editionSources(data, "advisor.knowledge", { county_vintage: data.countyVintage }));
+    return {};
+  }
   const dBody = section(el, { title: "Degrees and income", note: rich("advisor.knowledge.degrees_note") });
   const dCtl = document.createElement("div");
   dCtl.className = "adv-row";

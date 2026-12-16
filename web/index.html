@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Explore every country in the world atlas and discover strategy-game maps built from real-world data.">
   <meta name="twitter:image" content="https://earthciv.org/og-world.jpg">
   <meta name="twitter:image:alt" content="The EarthCiv world atlas with country borders and markers for community maps">
-  <link rel="stylesheet" href="css/style.css?v=20261201a">
+  <link rel="stylesheet" href="css/style.css?v=20261210a">
 </head>
 <body>
   <header id="topbar">
@@ -55,7 +55,7 @@
     </div>
   </header>
 
-  <canvas id="map" role="img" aria-label="Hex map of the contiguous United States"></canvas>
+  <canvas id="map" role="img" aria-label="Hex map"></canvas>
 
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="city-panel" class="panel" hidden role="region" aria-label="Details"></aside>
@@ -68,6 +68,7 @@
     </div>
     <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Choose a lens"></div>
     <div id="legend" class="panel legend" hidden role="group" aria-label="Lens legend"></div>
+    <p id="map-credit" class="map-credit" hidden></p>
     <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map lenses">
       <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resources on tiles (R)" title="Show or hide resources on tiles (R)" hidden></button>
       <div id="lens-quick" class="lens-quick"></div>

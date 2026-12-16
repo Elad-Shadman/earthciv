@@ -1,0 +1,1944 @@
+{
+ "strings": {
+  "Advisors": "Sfetnici",
+  "Share": "Distribuie",
+  "Help": "Ajutor",
+  "Almanac": "Almanah",
+  "Maps": "Hărți",
+  "Share map": "Distribuie harta",
+  "Share this view": "Distribuie această vedere",
+  "Share Romania": "Distribuie România",
+  "Share: copy a link or download an image": "Distribuie: copiază un link sau descarcă o imagine",
+  "Copy link": "Copiază linkul",
+  "Download image": "Descarcă imaginea",
+  "Link to this view": "Link către această vedere",
+  "1600×900 PNG": "PNG 1600×900",
+  "Rate it or share it": "Evaluează sau distribuie",
+  "Rate or share Romania": "Evaluează sau distribuie România",
+  "Help (?)": "Ajutor (?)",
+  "Keyboard and mouse help": "Ajutor pentru tastatură și mouse",
+  "Close help": "Închide ajutorul",
+  "Open the Almanac": "Deschide Almanahul",
+  "Close the Almanac": "Închide Almanahul",
+  "Almanac pages": "Paginile Almanahului",
+  "Almanac ›": "Almanah ›",
+  "What every number means and where it comes from": "Ce înseamnă fiecare cifră și de unde vine",
+  "Menu: Advisors, Share, Help, Almanac": "Meniu: Sfetnici, Distribuie, Ajutor, Almanah",
+  "Map switcher": "Schimbă harta",
+  "Switch map": "Schimbă harta",
+  "National yields": "Randamente naționale",
+  "Search cities & states": "Caută orașe și județe",
+  "Search cities & regions": "Caută orașe și județe",
+  "Search cities and counties": "Caută orașe și județe",
+  "Search cities and states (/ or Ctrl K)": "Caută orașe și județe (/ sau Ctrl K)",
+  "Search cities and regions (/ or Ctrl K)": "Caută orașe și județe (/ sau Ctrl K)",
+  "Close search": "Închide căutarea",
+  "Search results": "Rezultatele căutării",
+  "Search metros": "Caută orașe",
+  "Search sites, counties, operators": "Caută amplasamente, județe, operatori",
+  "Search places": "Caută locuri",
+  "Search UATs": "Caută UAT-uri",
+  "Turn": "Tura",
+  "EarthCiv edition": "Ediție EarthCiv",
+  "Map maker: EarthCiv": "Autorul hărții: EarthCiv",
+  "🌍 All maps": "🌍 Toate hărțile",
+  "🌐 Earth: all editions": "🌐 Pământul: toate edițiile",
+  "Fly out to Earth: every edition on one map": "Zboară spre Pământ: toate edițiile pe o singură hartă",
+  "Open its edition at that spot": "Deschide ediția sa în acel loc",
+  "Beyond the borders": "Dincolo de granițe",
+  "Beyond the borders (not mapped)": "Dincolo de granițe (necartografiat)",
+  "Controls": "Comenzi",
+  "Pan the map": "Mută harta",
+  "Zoom in and out": "Mărește și micșorează",
+  "Zoom in on a spot": "Mărește un loc",
+  "Pinch to zoom, drag to pan (touch)": "Ciupește pentru zoom, trage pentru a muta (ecran tactil)",
+  "Click to inspect · double-click to zoom in": "Clic pentru detalii · dublu clic pentru a mări",
+  "Close help, search, Almanac, then the panel": "Închide ajutorul, căutarea, Almanahul, apoi panoul",
+  "This help": "Acest ajutor",
+  "Next / previous lens": "Lentila următoare / anterioară",
+  "All lenses (L cycles)": "Toate lentilele (L le parcurge)",
+  "Resources on tiles (R)": "Resurse pe hexagoane (R)",
+  "Show or hide resources on tiles (R)": "Arată sau ascunde resursele de pe hexagoane (R)",
+  "Show or hide resources": "Arată sau ascunde resursele",
+  "Panels": "Panouri",
+  "Origins": "Origini",
+  "Credits": "Mulțumiri",
+  "About this map": "Despre această hartă",
+  "How it's built": "Cum e construită",
+  "Original project:": "Proiectul original:",
+  "by Andrej Karpathy": "de Andrej Karpathy",
+  "homepage": "pagina principală",
+  "announcement": "anunțul",
+  "Minimap: click to jump": "Minimapă: clic pentru a sări",
+  "Minimap of the world: click to jump": "Minimapa lumii: clic pentru a sări",
+  "Click or drag to jump": "Clic sau trage pentru a sări",
+  "Show the minimap": "Arată minimapa",
+  "Show the whole map": "Arată toată harta",
+  "Show the map key": "Arată legenda hărții",
+  "Show the full legend": "Arată legenda completă",
+  "Map key": "Legenda hărții",
+  "What the symbols mean": "Ce înseamnă simbolurile",
+  "Lens legend": "Legenda lentilei",
+  "Back to the map (Esc)": "Înapoi la hartă (Esc)",
+  "Close (Esc)": "Închide (Esc)",
+  "Close panel (Esc)": "Închide panoul (Esc)",
+  "Close report (Esc)": "Închide raportul (Esc)",
+  "Close the City View (Esc)": "Închide vederea orașului (Esc)",
+  "Close the advisors (Esc)": "Închide sfetnicii (Esc)",
+  "Selection closed.": "Selecția a fost închisă.",
+  "Hex map": "Harta hexagonală",
+  "Hex map of Romania": "Harta hexagonală a României",
+  "Hex map of Romania, showing terrain": "Harta hexagonală a României, cu relieful",
+  "Rate it": "Evaluează",
+  "Leaderboards": "Clasamente",
+  "Ranking": "Clasament",
+  "Comparison": "Comparație",
+  "Compare": "Compară",
+  "Details": "Detalii",
+  "Explore": "Explorează",
+  "Show": "Arată",
+  "Show as": "Arată ca",
+  "Add": "Adaugă",
+  "Move": "Mută",
+  "Filter": "Filtru",
+  "Sort by": "Sortează după",
+  "Rank by": "Ordonează după",
+  "Level": "Nivel",
+  "Value": "Valoare",
+  "Name": "Nume",
+  "Kind": "Fel",
+  "Type": "Tip",
+  "Count": "Număr",
+  "Size": "Mărime",
+  "Chart": "Grafic",
+  "Table": "Tabel",
+  "Grid": "Grilă",
+  "Spread": "Distribuție",
+  "Colour": "Culoare",
+  "Map colour": "Culoarea hărții",
+  "None": "Niciuna",
+  "All": "Toate",
+  "Other": "Altele",
+  "No rows.": "Niciun rând.",
+  "no data": "fără date",
+  "No data.": "Fără date.",
+  "not": "nu",
+  "Highest": "Cel mai mare",
+  "Lowest": "Cel mai mic",
+  "Largest": "Cele mai mari",
+  "Fastest growing": "Cea mai rapidă creștere",
+  "Slowest growing": "Cea mai lentă creștere",
+  "Shrinking": "În scădere",
+  "Above norm": "Peste normă",
+  "Most workers": "Cei mai mulți lucrători",
+  "Per person": "Pe locuitor",
+  "Share of jobs": "Ponderea locurilor de muncă",
+  "log X": "X logaritmic",
+  "log Y": "Y logaritmic",
+  "Any size": "Orice mărime",
+  "Minimum size": "Mărimea minimă",
+  "▲ Higher is better": "▲ Mai mare e mai bine",
+  "▲ Higher is worse": "▲ Mai mare e mai rău",
+  "◆ On the map": "◆ Pe hartă",
+  "On the map": "Pe hartă",
+  "Read with care": "De citit cu atenție",
+  "Sources": "Surse",
+  "Source": "Sursă",
+  "All sources, files and checksums in the Almanac": "Toate sursele, fișierele și sumele de control sunt în Almanah",
+  "Every number traces back to public data: open the": "Fiecare cifră provine din date publice: deschide",
+  "Query result at build time": "Rezultatul interogării la construirea hărții",
+  "As retrieved": "Așa cum a fost descărcat",
+  "Latest year": "Ultimul an",
+  "Latest month": "Ultima lună",
+  "Latest annual map": "Ultima hartă anuală",
+  "Map": "Hartă",
+  "Terrain": "Relief",
+  "Terrain (no lens)": "Relief (fără lentilă)",
+  "Back to terrain": "Înapoi la relief",
+  "Turn the lens off (back to terrain)": "Oprește lentila (înapoi la relief)",
+  "Lenses": "Lentile",
+  "Map lenses": "Lentilele hărții",
+  "Choose a lens": "Alege o lentilă",
+  "Resources": "Resurse",
+  "Map layers": "Straturile hărții",
+  "Relief": "Relief",
+  "Hover or drag the scale to show only that range": "Treci cu mouse-ul sau trage pe scală pentru a arăta doar acel interval",
+  "Flat": "Șes",
+  "Hills": "Dealuri",
+  "Mountains": "Munți",
+  "Peaks": "Vârfuri",
+  "Coast": "Coastă",
+  "Ocean": "Mare",
+  "Lake": "Lac",
+  "Water": "Apă",
+  "Conifer forest": "Pădure de conifere",
+  "Deciduous forest": "Pădure de foioase",
+  "Mixed forest": "Pădure mixtă",
+  "Forest": "Pădure",
+  "Cropland": "Teren arabil",
+  "Grassland": "Pajiști",
+  "Built-up": "Construit",
+  "Wetland": "Zone umede",
+  "Scrub": "Tufărișuri",
+  "Scrub & desert": "Tufărișuri și deșert",
+  "Barren": "Teren gol",
+  "Ice & snow": "Gheață și zăpadă",
+  "Pasture & hay": "Pășuni și fânețe",
+  "Urban": "Urban",
+  "Farmland": "Teren agricol",
+  "cropland": "teren arabil",
+  "developed land": "teren construit",
+  "main land use": "folosința principală a terenului",
+  "Land cover": "Acoperirea terenului",
+  "Land cover by county": "Acoperirea terenului pe județe",
+  "Population": "Populație",
+  "Population change": "Schimbarea populației",
+  "Living here": "Locuiesc aici",
+  "Jobs here": "Locuri de muncă aici",
+  "Net wage": "Salariul net",
+  "GDP per person": "PIB pe locuitor",
+  "Unemployment": "Șomaj",
+  "Earthquakes": "Cutremure",
+  "Strongest earthquake": "Cel mai puternic cutremur",
+  "Median age": "Vârsta mediană",
+  "Growth by metro": "Creșterea pe orașe",
+  "Growth by state": "Creșterea pe județe",
+  "Science jobs": "Locuri de muncă în știință",
+  "Hazards": "Riscuri naturale",
+  "people / km²": "oameni / km²",
+  "% of labour resources": "% din resursele de muncă",
+  "% of land": "% din teren",
+  "employees per 1,000 residents": "angajați la 1.000 de locuitori",
+  "lei a month": "lei pe lună",
+  "euros per resident": "euro pe locuitor",
+  "€ per resident": "€ pe locuitor",
+  "magnitude": "magnitudine",
+  "quakes M4+ since 1973": "cutremure M4+ din 1973",
+  "residents ÷ domicile": "locuitori ÷ domiciliu",
+  "population change": "schimbarea populației",
+  "years": "ani",
+  "people": "oameni",
+  "residents": "locuitori",
+  "workers": "lucrători",
+  "residents per hex": "locuitori pe hexagon",
+  "of employed residents": "din populația ocupată",
+  "of employees": "din angajați",
+  "/km²": "/km²",
+  "(density × area)": "(densitate × suprafață)",
+  "of the land": "din teren",
+  "value in MW": "valoare în MW",
+  "Romania": "România",
+  "Romania:": "România:",
+  "County": "Județ",
+  "Counties": "Județe",
+  "UATs": "UAT-uri",
+  "UAT": "UAT",
+  "Town": "Oraș",
+  "City": "Oraș",
+  "Metro": "Oraș",
+  "Metros": "Orașe",
+  "Municipalities & towns": "Municipii și orașe",
+  "municipalities and towns": "municipii și orașe",
+  "Municipality (municipiu)": "Municipiu",
+  "Town (oraș)": "Oraș",
+  "National capital": "Capitala țării",
+  "Capital city": "Capitală",
+  "Member counties": "UAT-urile componente",
+  "Open that county": "Deschide acel județ",
+  "Open the city screen": "Deschide ecranul orașului",
+  "Click to open the city": "Clic pentru a deschide orașul",
+  "Click to open its City View": "Clic pentru a deschide vederea orașului",
+  "Open City View": "Deschide vederea orașului",
+  "Areas": "Zone",
+  "Large metros": "Orașe mari",
+  "Fastest-growing counties": "Județele cu cea mai rapidă creștere",
+  "Fastest-growing metros (250K+)": "Orașele cu cea mai rapidă creștere (250 mii+)",
+  "Shrinking counties": "Județe în scădere",
+  "Shrinking metros (250K+)": "Orașe în scădere (250 mii+)",
+  "Metros of 500K+ people.": "Orașe de peste 500 mii de oameni.",
+  "1M+ people": "peste 1 mil. de oameni",
+  "Ranks among 319 municipalities and towns": "Locul între cele 319 municipii și orașe",
+  "rank among municipalities and towns": "locul între municipii și orașe",
+  "Yields": "Randamente",
+  "Food": "Hrană",
+  "Production": "Producție",
+  "Gold": "Aur",
+  "Gold (GDP)": "Aur (PIB)",
+  "Science": "Știință",
+  "Culture": "Cultură",
+  "Food workers": "Lucrători în hrană",
+  "Production workers": "Lucrători în producție",
+  "Science workers": "Lucrători în știință",
+  "Culture workers": "Lucrători în cultură",
+  "Gold is GDP": "Aurul este PIB-ul",
+  "GDP": "PIB",
+  "GDP / person": "PIB / locuitor",
+  "GDP ÷ residents": "PIB ÷ locuitori",
+  "GDP ÷ residents at the 2021 census.": "PIB ÷ locuitorii de la recensământul din 2021.",
+  ": GDP ÷ residents at the 2021 census.": ": PIB ÷ locuitorii de la recensământul din 2021.",
+  "GDP by industry": "PIB pe ramuri",
+  "current euros": "euro curenți",
+  "Share of Romania's GDP": "Ponderea în PIB-ul României",
+  "Employed": "Ocupați",
+  "Employees ≈": "Angajați ≈",
+  "Workers": "Lucrători",
+  "Workers (census)": "Lucrători (recensământ)",
+  "Workers by industry": "Lucrători pe ramuri",
+  "Workforce": "Forța de muncă",
+  "Industry": "Ramură",
+  "Top industry": "Ramura principală",
+  "Most specialised industries": "Cele mai specializate ramuri",
+  "Most specialised industry": "Cea mai specializată ramură",
+  "Its location quotient": "Coeficientul ei de localizare",
+  "by location quotient": "după coeficientul de localizare",
+  "Specialisation": "Specializare",
+  "Specialisation (chosen industry)": "Specializare (ramura aleasă)",
+  "Income": "Venit",
+  "Unemployment rate": "Rata șomajului",
+  "Unemployed ÷ labour force.": "Șomeri ÷ forța de muncă.",
+  "Residents": "Locuitori",
+  "Residents.": "Locuitori.",
+  "National report": "Raport național",
+  "Size & wealth": "Mărime și bogăție",
+  "Housing & jobs": "Locuințe și locuri de muncă",
+  "Amenities & Housing": "Servicii și locuințe",
+  "Amenities & housing": "Servicii și locuințe",
+  "Metrics": "Indicatori",
+  "Agriculture": "Agricultură",
+  "Mining": "Minerit",
+  "Manufacturing": "Industrie prelucrătoare",
+  "Utilities": "Utilități",
+  "Construction": "Construcții",
+  "Retail": "Comerț",
+  "Logistics": "Logistică",
+  "Information": "Informații",
+  "Finance": "Finanțe",
+  "Professional": "Profesionale",
+  "Admin services": "Servicii administrative",
+  "Education": "Educație",
+  "Health care": "Sănătate",
+  "Arts": "Arte",
+  "Hospitality": "Ospitalitate",
+  "Other services": "Alte servicii",
+  "Government": "Administrație publică",
+  "Agriculture, forestry & fishing": "Agricultură, silvicultură și pescuit",
+  "Agriculture, forestry & fishing (A)": "Agricultură, silvicultură și pescuit (A)",
+  "Mining & quarrying": "Industrie extractivă",
+  "Mining & quarrying (B)": "Industrie extractivă (B)",
+  "Manufacturing (C)": "Industrie prelucrătoare (C)",
+  "Energy, water & waste": "Energie, apă și deșeuri",
+  "Energy, water & waste (D, E)": "Energie, apă și deșeuri (D, E)",
+  "Construction (F)": "Construcții (F)",
+  "Wholesale & retail trade": "Comerț cu ridicata și cu amănuntul",
+  "Wholesale & retail trade (G)": "Comerț cu ridicata și cu amănuntul (G)",
+  "Transport & storage": "Transport și depozitare",
+  "Transport & storage (H)": "Transport și depozitare (H)",
+  "Hotels & restaurants": "Hoteluri și restaurante",
+  "Hotels & restaurants (I)": "Hoteluri și restaurante (I)",
+  "Publishing, broadcasting, telecoms & IT": "Edituri, audiovizual, telecomunicații și IT",
+  "Publishing, broadcasting, telecoms & IT (J, K)": "Edituri, audiovizual, telecomunicații și IT (J, K)",
+  "Finance & insurance": "Finanțe și asigurări",
+  "Finance & insurance (L)": "Finanțe și asigurări (L)",
+  "Real estate": "Imobiliare",
+  "Real estate (M)": "Imobiliare (M)",
+  "Professional, scientific & technical": "Activități profesionale, științifice și tehnice",
+  "Professional, scientific & technical (N)": "Activități profesionale, științifice și tehnice (N)",
+  "Administrative & support services": "Servicii administrative și de suport",
+  "Administrative & support services (O)": "Servicii administrative și de suport (O)",
+  "Public administration & defence": "Administrație publică și apărare",
+  "Public administration & defence (P)": "Administrație publică și apărare (P)",
+  "Education (Q)": "Educație (Q)",
+  "Health & social work": "Sănătate și asistență socială",
+  "Health & social work (R)": "Sănătate și asistență socială (R)",
+  "Arts, culture, sport & recreation": "Arte, cultură, sport și recreere",
+  "Arts, culture, sport & recreation (S)": "Arte, cultură, sport și recreere (S)",
+  "Other services (T)": "Alte servicii (T)",
+  "Trade, transport, hotels & restaurants": "Comerț, transport, hoteluri și restaurante",
+  "Public administration, education & health": "Administrație publică, educație și sănătate",
+  "Professional & support services": "Servicii profesionale și de suport",
+  "Information & communication": "Informații și comunicații",
+  "Mining, energy & water": "Minerit, energie și apă",
+  "Arts, recreation & other services": "Arte, recreere și alte servicii",
+  "Farm, forestry and fishing workers": "Lucrători în agricultură, silvicultură și pescuit",
+  "No industry breakdown for this area.": "Nu există defalcare pe ramuri pentru această zonă.",
+  "Your council": "Consiliul tău",
+  "Council": "Consiliu",
+  "All advisors": "Toți sfetnicii",
+  "Wealth and work": "Bogăție și muncă",
+  "People and land": "Oameni și pământ",
+  "Defense": "Apărare",
+  "Your own questions": "Întrebările tale",
+  "Advisors: explore the data behind the map": "Sfetnici: explorează datele din spatele hărții",
+  "Each advisor opens a dashboard on one part of the real economy. Hover anything to see it on the map; hover the map to find it in the charts; click to drill in.": "Fiecare sfetnic deschide un tablou de bord despre o parte a economiei reale. Treci cu mouse-ul peste orice ca să-l vezi pe hartă; peste hartă ca să-l găsești în grafice; clic pentru detalii.",
+  "Energy & Resources": "Energie și resurse",
+  "Economy": "Economie",
+  "People": "Oameni",
+  "Prosperity & Housing": "Prosperitate și locuințe",
+  "Prosperity": "Prosperitate",
+  "Knowledge": "Cunoaștere",
+  "Land": "Pământ",
+  "Military": "Armată",
+  "Commerce": "Comerț",
+  "Explorer": "Explorator",
+  "Minister of Power": "Ministrul Energiei",
+  "Treasurer": "Vistiernicul",
+  "Keeper of the Census": "Păstrătorul Recensământului",
+  "Steward of the Hearth": "Ocrotitorul Căminului",
+  "Royal Scholar": "Cărturarul Regal",
+  "Surveyor General": "Marele Hotarnic",
+  "General": "Generalul",
+  "Master of Trade": "Mai-marele Negustorilor",
+  "Keeper of Wonders": "Păstrătorul Minunilor",
+  "Cartographer": "Cartograful",
+  "Energy & Resources: Minister of Power": "Energie și resurse: Ministrul Energiei",
+  "Economy: Treasurer": "Economie: Vistiernicul",
+  "People: Keeper of the Census": "Oameni: Păstrătorul Recensământului",
+  "Knowledge: Royal Scholar": "Cunoaștere: Cărturarul Regal",
+  "Land: Surveyor General": "Pământ: Marele Hotarnic",
+  "Military: General": "Armată: Generalul",
+  "Commerce: Master of Trade": "Comerț: Mai-marele Negustorilor",
+  "Culture: Keeper of Wonders": "Cultură: Păstrătorul Minunilor",
+  "Explorer: Cartographer": "Explorator: Cartograful",
+  "The minister of power is gathering the figures…": "Ministrul Energiei adună cifrele…",
+  "The treasurer is gathering the figures…": "Vistiernicul adună cifrele…",
+  "The master of trade is gathering the figures…": "Mai-marele Negustorilor adună cifrele…",
+  "The general is gathering the figures…": "Generalul adună cifrele…",
+  "Surveying the land…": "Se măsoară pământul…",
+  "Reading the disaster records…": "Se citesc datele despre dezastre…",
+  "Loading counties…": "Se încarcă UAT-urile…",
+  "Loading districts…": "Se încarcă cartierele…",
+  "Loading the citizen mix…": "Se încarcă structura cetățenilor…",
+  "Where the power comes from, and what lies underground.": "De unde vine energia și ce se află sub pământ.",
+  "Where people live, where they are moving, how old and how new.": "Unde trăiesc oamenii, încotro se mută, cât de bătrâni și cât de noi sunt.",
+  "Slice and dice every number: any level, any columns, any chart.": "Întoarce pe toate fețele fiecare cifră: orice nivel, orice coloane, orice grafic.",
+  "Who makes what: GDP by industry, and the municipalities and towns that lead it.": "Cine ce produce: PIB-ul pe ramuri și municipiile și orașele din frunte.",
+  "Wages and unemployment: the household incomes, home values and rents of the census cannot be read yet.": "Salarii și șomaj: veniturile gospodăriilor, valorile locuințelor și chiriile din recensământ nu pot fi citite încă.",
+  "The busiest airports and the port of Constanța, and the roads and railways that tie the map together.": "Cele mai aglomerate aeroporturi și portul Constanța, plus drumurile și căile ferate care leagă harta.",
+  "The science workforce: where IT, research and professional services work.": "Forța de muncă din știință: unde lucrează IT-ul, cercetarea și serviciile profesionale.",
+  "Forest, farmland, grassland and towns: what covers the country.": "Păduri, terenuri agricole, pajiști și orașe: ce acoperă țara.",
+  "Romania's World Heritage, and the earthquakes of Vrancea.": "Patrimoniul mondial al României și cutremurele din Vrancea.",
+  "Bases and defence: not built for Romania, as no open list of bases or defence staff by county was found.": "Baze și apărare: neconstruit pentru România, fiindcă nu există o listă deschisă a bazelor sau a personalului militar pe județe.",
+  "Not built for Romania: the Ministry of National Defence publishes no open list of bases, and INS no defence staff by county, so the General has nothing to report.": "Neconstruit pentru România: Ministerul Apărării Naționale nu publică o listă deschisă a bazelor, iar INS nu publică personalul din apărare pe județe, așa că Generalul nu are nimic de raportat.",
+  "Explore the data": "Explorează datele",
+  "Choose what to compare, filter it, sort the table, and plot any two columns. Hover a row or a point to see it on the map; drag across the chart to select a group.": "Alege ce compari, filtrează, sortează tabelul și desenează oricare două coloane. Treci peste un rând sau un punct ca să-l vezi pe hartă; trage peste grafic ca să selectezi un grup.",
+  "Tip: drag across the chart below to select a group.": "Sfat: trage peste graficul de mai jos ca să selectezi un grup.",
+  "No map lens for these columns: hover and brush to see places on the map.": "Nicio lentilă pentru aceste coloane: treci cu mouse-ul și selectează ca să vezi locurile pe hartă.",
+  "Columns": "Coloane",
+  "below": "sub",
+  "above": "peste",
+  "linear": "liniară",
+  "log": "logaritmică",
+  "crops": "culturi",
+  "built area": "zonă construită",
+  "trees": "copaci",
+  ", European Commission, Joint Research Centre": ", Comisia Europeană, Centrul Comun de Cercetare",
+  ", Eurostat": ", Eurostat",
+  ", Eurostat GISCO": ", Eurostat GISCO",
+  ", Impact Observatory, Microsoft and Esri": ", Impact Observatory, Microsoft și Esri",
+  ", Institutul Național de Statistică (INS)": ", Institutul Național de Statistică (INS)",
+  ", Institutul Național de Statistică (INS), from ANOFM": ", Institutul Național de Statistică (INS), după ANOFM",
+  ", NOAA National Centers for Environmental Information (via ERDDAP)": ", NOAA National Centers for Environmental Information (prin ERDDAP)",
+  ", Natural Earth": ", Natural Earth",
+  ", OurAirports (David Megginson)": ", OurAirports (David Megginson)",
+  ", U.S. Geological Survey": ", Serviciul Geologic al SUA (USGS)",
+  ", UNESCO World Heritage Centre": ", Centrul Patrimoniului Mondial UNESCO",
+  ", Wikidata contributors": ", contribuitorii Wikidata",
+  ", World Resources Institute": ", World Resources Institute",
+  "European Commission, Joint Research Centre": "Comisia Europeană, Centrul Comun de Cercetare",
+  "U.S. Geological Survey": "Serviciul Geologic al SUA (USGS)",
+  "UNESCO World Heritage Centre": "Centrul Patrimoniului Mondial UNESCO",
+  "Wikidata contributors": "Contribuitorii Wikidata",
+  "Institutul Național de Statistică (INS), from ANOFM": "Institutul Național de Statistică (INS), după ANOFM",
+  "Impact Observatory, Microsoft and Esri": "Impact Observatory, Microsoft și Esri",
+  "Eurostat re-use policy (CC BY 4.0)": "Politica de reutilizare Eurostat (CC BY 4.0)",
+  "INS open data (attribution)": "Date deschise INS (cu atribuire)",
+  "Public domain": "Domeniu public",
+  "Public listing": "Listă publică",
+  "ANSS Comprehensive Earthquake Catalog (ComCat)": "Catalogul cuprinzător de cutremure ANSS (ComCat)",
+  "Air passenger transport by reporting airport (avia_paoa)": "Transportul aerian de pasageri pe aeroporturi raportoare (avia_paoa)",
+  "Airport reference points; the passenger figures come from Eurostat.": "Punctele de referință ale aeroporturilor; cifrele de pasageri vin de la Eurostat.",
+  "Gross weight of goods handled in main ports (mar_mg_aa_pwhd)": "Greutatea brută a mărfurilor operate în porturile principale (mar_mg_aa_pwhd)",
+  "GDP and gross value added by NUTS 3 region (nama_10r_3gdp, nama_10r_3gva)": "PIB și valoarea adăugată brută pe regiuni NUTS 3 (nama_10r_3gdp, nama_10r_3gva)",
+  "FOM103G: civil employed population by CAEN Rev.3 section and county": "FOM103G: populația ocupată civilă pe secțiuni CAEN Rev.3 și județe",
+  "FOM104D and FOM104I: average number of employees by UAT, and by county and CAEN Rev.3": "FOM104D și FOM104I: numărul mediu de salariați pe UAT și pe județe și CAEN Rev.3",
+  "FOM106H: average net monthly earnings by CAEN Rev.3 and county": "FOM106H: câștigul salarial mediu lunar net pe CAEN Rev.3 și județe",
+  "POP107D: population by domicile on 1 January, by county and locality": "POP107D: populația după domiciliu la 1 ianuarie, pe județe și localități",
+  "POP107D: population by domicile on 1 January, by age group, sex and locality": "POP107D: populația după domiciliu la 1 ianuarie, pe grupe de vârstă, sexe și localități",
+  "SOM101E and SOM101F: registered unemployed and their share of labour resources, by UAT": "SOM101E și SOM101F: șomerii înregistrați și ponderea lor în resursele de muncă, pe UAT",
+  "Teachers, medical staff and cultural staff by locality (SCL104D, SAN104B, ART121A–ART123A)": "Personal didactic, medical și cultural pe localități (SCL104D, SAN104B, ART121A–ART123A)",
+  "JRC Open Power Plants Database (JRC-PPDB-OPEN)": "Baza de date deschisă a centralelor electrice JRC (JRC-PPDB-OPEN)",
+  "Global Power Plant Database": "Baza de date globală a centralelor electrice (WRI)",
+  "Local Administrative Units (LAU) 2024, 1:1 million": "Unități administrative locale (LAU) 2024, 1:1 milion",
+  "NUTS 2024 regions, 1:1 million": "Regiunile NUTS 2024, 1:1 milion",
+  "Natural Earth v5.1.2 roads and railroads": "Natural Earth v5.1.2: drumuri și căi ferate",
+  "Sentinel-2 10m Land Use/Land Cover": "Utilizarea și acoperirea terenului Sentinel-2, 10 m",
+  "ETOPO1 Global Relief Model": "Modelul global de relief ETOPO1",
+  "ETOPO1, 1 arc-minute": "ETOPO1, un minut de arc",
+  "Elevations and depths from ETOPO1 at every arc-minute.": "Altitudini și adâncimi din ETOPO1, la fiecare minut de arc.",
+  "UNESCO World Heritage List: Romania": "Lista Patrimoniului Mondial UNESCO: România",
+  "Wikidata: Romanian UATs and their 2021 census population": "Wikidata: UAT-urile României și populația lor la recensământul din 2021",
+  "Wikidata: World Heritage items in Romania": "Wikidata: elementele de patrimoniu mondial din România",
+  "Wikidata: mines, oil fields and gas fields in Romania": "Wikidata: mine, zăcăminte de petrol și de gaze din România",
+  "Wikidata: power stations in Romania": "Wikidata: centralele electrice din România",
+  "Eurostat regional accounts, 2024 (updated 2026-02-10)": "Conturile regionale Eurostat, 2024 (actualizate la 10.02.2026)",
+  "INS FOM103G, civil employed population": "INS FOM103G, populația ocupată civilă",
+  "INS SOM101, registered unemployment, September": "INS SOM101, șomaj înregistrat, septembrie",
+  "INS SOM101, registered unemployment, September 2026": "INS SOM101, șomaj înregistrat, septembrie 2026",
+  "INS employees 2024 (FOM104D, FOM104I) and staff by locality": "Salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități",
+  "RPL2021 census; INS population by domicile": "Recensământul RPL2021; populația INS după domiciliu",
+  "2021 census (RPL2021)": "Recensământul din 2021 (RPL2021)",
+  "2021 census; INS population by domicile (RPL2021; INS POP107D 2026).": "Recensământul din 2021; populația INS după domiciliu (RPL2021; INS POP107D 2026).",
+  "1 January": "1 ianuarie",
+  "1 January 2021, 2022 and": "1 ianuarie 2021, 2022 și",
+  "1 January 2021, 2022 and 2026": "1 ianuarie 2021, 2022 și 2026",
+  "1 January 2026": "1 ianuarie 2026",
+  "Events 1900 to November": "Evenimente din 1900 până în noiembrie",
+  "Events 1900 to November 2026": "Evenimente din 1900 până în noiembrie 2026",
+  "LAU": "LAU",
+  "LAU 2024": "LAU 2024",
+  "NUTS 2024": "NUTS 2024",
+  "Natural Earth v5.1.2": "Natural Earth v5.1.2",
+  "CC BY": "CC BY",
+  "CC0": "CC0",
+  "Danube Delta": "Delta Dunării",
+  "Churches of Moldavia": "Bisericile din Moldova",
+  "Painted Churches": "Biserici pictate",
+  "Monastery of Horezu": "Mănăstirea Horezu",
+  "Horezu Monastery": "Mănăstirea Horezu",
+  "Hurezi Monastery": "Mănăstirea Hurezi",
+  "Villages with Fortified Churches in Transylvania": "Satele cu biserici fortificate din Transilvania",
+  "Fortified Churches": "Biserici fortificate",
+  "Historic Centre of Sighişoara": "Centrul istoric Sighișoara",
+  "Sighișoara": "Sighișoara",
+  "Wooden Churches of Maramureş": "Bisericile de lemn din Maramureș",
+  "Wooden Churches": "Biserici de lemn",
+  "Dacian Fortresses of the Orastie Mountains": "Cetățile dacice din Munții Orăștiei",
+  "Dacian Fortresses": "Cetăți dacice",
+  "Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe": "Păduri seculare și virgine de fag din Carpați și alte regiuni ale Europei",
+  "Primeval Beech Forests": "Păduri virgine de fag",
+  "Roșia Montană Mining Landscape": "Peisajul minier Roșia Montană",
+  "Brâncuși Monumental Ensemble of Târgu Jiu": "Ansamblul monumental Brâncuși de la Târgu Jiu",
+  "Brâncuși Ensemble": "Ansamblul Brâncuși",
+  "Frontiers of the Roman Empire – Dacia": "Frontierele Imperiului Roman – Dacia",
+  "Roman Limes": "Limesul roman",
+  "World Heritage": "Patrimoniu mondial",
+  "11 World Heritage": "11 patrimoniu mondial",
+  "Wonders": "Minuni",
+  "Landmarks": "Repere",
+  "Nature": "Natură",
+  "Each chosen by a published rule": "Fiecare aleasă după o regulă publicată",
+  "inscribed": "înscris",
+  "since": "din",
+  "landmark.": "reper.",
+  "natural ·": "natural ·",
+  "university ·": "universitate ·",
+  "Map markers:": "Marcaje pe hartă:",
+  "Disasters": "Dezastre",
+  "Bucharest Henri Coandă International Airport": "Aeroportul Internațional Henri Coandă București",
+  "Avram Iancu Cluj International Airport": "Aeroportul Internațional Avram Iancu Cluj",
+  "Iaşi International Airport": "Aeroportul Internațional Iași",
+  "Timișoara Traian Vuia International Airport": "Aeroportul Internațional Traian Vuia Timișoara",
+  "Suceava Ștefan cel Mare International Airport": "Aeroportul Internațional Ștefan cel Mare Suceava",
+  "Sibiu International Airport": "Aeroportul Internațional Sibiu",
+  "Craiova International Airport": "Aeroportul Internațional Craiova",
+  "Bacău George Enescu International  Airport": "Aeroportul Internațional George Enescu Bacău",
+  "Oradea International Airport": "Aeroportul Internațional Oradea",
+  "Târgu Mureş Transilvania International Airport": "Aeroportul Internațional Transilvania Târgu Mureș",
+  "Port of Constanța": "Portul Constanța",
+  "Airports": "Aeroporturi",
+  "Ports": "Porturi",
+  "Ports & airports": "Porturi și aeroporturi",
+  "Airports (gold): boardings, hubs only": "Aeroporturi (auriu): îmbarcări, doar nodurile",
+  "Ports (blue): tonnage": "Porturi (albastru): tonaj",
+  "Busiest airport": "Cel mai aglomerat aeroport",
+  "Busiest airports by boardings": "Cele mai aglomerate aeroporturi după îmbarcări",
+  "Busiest port": "Cel mai aglomerat port",
+  "Busiest ports by tonnage": "Cele mai aglomerate porturi după tonaj",
+  "Passengers": "Pasageri",
+  "Cargo": "Marfă",
+  "Routes only": "Doar rutele",
+  "Roads and rails": "Drumuri și căi ferate",
+  "Main highway": "Autostradă",
+  "Major road": "Drum principal",
+  "Main line": "Magistrală",
+  "Secondary line": "Linie secundară",
+  "Map layers: roads, rail, military and more": "Straturile hărții: drumuri, căi ferate, armată și altele",
+  "roads, rail, military and more": "drumuri, căi ferate, armată și altele",
+  "Switch the road, rail and site art on or off from the": "Pornește sau oprește desenul drumurilor, căilor ferate și amplasamentelor din",
+  "menu beside Resources.": "meniul de lângă Resurse.",
+  "to show or hide them.": "ca să le arăți sau să le ascunzi.",
+  "Coal power plant": "Centrală pe cărbune",
+  "Gas power plant": "Centrală pe gaze",
+  "Hydro power plant": "Hidrocentrală",
+  "Nuclear power plant": "Centrală nucleară",
+  "Oil power plant": "Centrală pe păcură",
+  "Wind farm": "Parc eolian",
+  "Solar farm": "Parc solar",
+  "Biomass power plant": "Centrală pe biomasă",
+  "Coal mine": "Mină de cărbune",
+  "Copper mine": "Mină de cupru",
+  "Gold mine": "Mină de aur",
+  "Iron mine": "Mină de fier",
+  "Salt mine": "Salină",
+  "Uranium mine": "Mină de uraniu",
+  "Mine": "Mină",
+  "Mines": "Mine",
+  "Gas field": "Zăcământ de gaze",
+  "Oil field": "Zăcământ de petrol",
+  "Oil & gas fields": "Zăcăminte de petrol și gaze",
+  "Oil & gas plays": "Bazine de petrol și gaze",
+  "Minerals": "Minerale",
+  "Energy": "Energie",
+  "Hydro": "Hidro",
+  "Wind, solar & batteries": "Eolian, solar și baterii",
+  "Power plants": "Centrale electrice",
+  "Mapped power": "Putere cartografiată",
+  "Mapped capacity by type": "Putere cartografiată pe tipuri",
+  "Mapped power capacity by county": "Puterea cartografiată pe județe",
+  "Mapped resource sites": "Amplasamente de resurse cartografiate",
+  "Mapped sites above thresholds": "Amplasamente cartografiate peste praguri",
+  "Power by county": "Energia pe județe",
+  "The national power mix": "Mixul energetic național",
+  "Resource types": "Tipuri de resurse",
+  "Filter the map": "Filtrează harta",
+  "Site": "Amplasament",
+  "Sites": "Amplasamente",
+  "named in Wikidata": "numite în Wikidata",
+  "Circle area = capacity": "Aria cercului = puterea",
+  "Minimum power-site capacity in MW": "Puterea minimă a amplasamentelor energetice, în MW",
+  "Sites not measured in MW are hidden while a minimum is set.": "Amplasamentele nemăsurate în MW sunt ascunse cât timp e setat un minim.",
+  "capacity (MW; other units sort last)": "putere (MW; celelalte unități la final)",
+  "Deleni gas field": "Zăcământul de gaze Deleni",
+  "· Gas field": "· Zăcământ de gaze",
+  "City View": "Vederea orașului",
+  "City View sections": "Secțiunile vederii orașului",
+  "Citizens": "Cetățeni",
+  "Districts": "Cartiere",
+  "Districts ›": "Cartiere ›",
+  "Economy ›": "Economie ›",
+  "Workforce ›": "Forța de muncă ›",
+  "Growth": "Creștere",
+  "Generations": "Generații",
+  "by domicile": "după domiciliu",
+  "by occupation": "după ocupație",
+  "how workers get to work": "cum ajung lucrătorii la muncă",
+  "where residents were born": "unde s-au născut locuitorii",
+  "Commute": "Navetă",
+  "Age": "Vârstă",
+  "Under 15": "Sub 15 ani",
+  "Under": "Sub",
+  "Children under": "Copii sub",
+  "Children under 15": "Copii sub 15 ani",
+  "Children (0-14)": "Copii (0-14)",
+  "Young adults (15-34)": "Tineri (15-34)",
+  "Middle-aged (35-64)": "Vârstă mijlocie (35-64)",
+  "Elders (65+)": "Vârstnici (65+)",
+  "Elders 65+": "Vârstnici 65+",
+  "Aged 15-34": "Cu vârsta 15-34",
+  "median age": "vârsta mediană",
+  "Median age (town)": "Vârsta mediană (oraș)",
+  "Median age ≈": "Vârsta mediană ≈",
+  "Most over-represented citizen": "Cetățeanul cel mai suprareprezentat",
+  "≈ residents": "≈ locuitori",
+  "District positions are schematic": "Pozițiile cartierelor sunt schematice",
+  "How districts are chosen": "Cum sunt alese cartierele",
+  "districts: real specialisations": "cartiere: specializări reale",
+  "On the map each town hex shows": "Pe hartă, fiecare hexagon al orașului arată",
+  "Number of districts": "Numărul de cartiere",
+  "How many districts pass the rule (up to 5).": "Câte cartiere trec regula (cel mult 5).",
+  "City type": "Tipul orașului",
+  "Campus": "Campus",
+  "Commercial hub": "Centru financiar",
+  "Industrial zone": "Zonă industrială",
+  "Harbor": "Port",
+  "Theater square": "Piața teatrului",
+  "Entertainment complex": "Complex de agrement",
+  "Aerodrome": "Aerodrom",
+  "Government plaza": "Piața guvernului",
+  "Encampment": "Tabără militară",
+  "Aqueduct": "Apeduct",
+  "Aqueduct & dam": "Apeduct și baraj",
+  "Knowledge city": "Oraș al cunoașterii",
+  "Resort city": "Oraș-stațiune",
+  "Arts city": "Oraș al artelor",
+  "Factory town": "Oraș industrial",
+  "Finance city": "Oraș financiar",
+  "Utility town": "Oraș al utilităților",
+  "Government town": "Oraș administrativ",
+  "Port city": "Oraș-port",
+  "Garrison town": "Oraș de garnizoană",
+  "This town fits inside one map hex (about 65 km²), shown with its city.": "Orașul încape într-un singur hexagon (circa 65 km²), arătat împreună cu orașul.",
+  "Romania's mix, same order": "Structura României, în aceeași ordine",
+  "tick = Romania's share": "liniuță = ponderea României",
+  "compares an industry's share of jobs with its Romanian share.": "compară ponderea unei ramuri în locurile de muncă cu ponderea ei în România.",
+  "Green ×N = this industry's share of jobs is N× the national share.": "Verde ×N = ponderea acestei ramuri în locurile de muncă este de N× cea națională.",
+  "No yearly estimates for this metro.": "Nu există estimări anuale pentru acest oraș.",
+  "(estimated from county employees)": "(estimat din angajații județului)",
+  "Population growth": "Creșterea populației",
+  "Population estimates": "Estimări ale populației",
+  "population by domicile": "populația după domiciliu",
+  "Age and change": "Vârstă și schimbare",
+  "Who is growing, who is shrinking": "Cine crește, cine scade",
+  "How crowded": "Cât de aglomerat",
+  "Colour the map by": "Colorează harta după",
+  "Colour the map by density": "Colorează harta după densitate",
+  "Colour the map by science jobs": "Colorează harta după locurile de muncă în știință",
+  "People per km²": "Oameni pe km²",
+  "Density": "Densitate",
+  "change": "schimbare",
+  "Land area": "Suprafața terenului",
+  "Metro economies on the map": "Economiile orașelor pe hartă",
+  "Show GDP circles": "Arată cercurile PIB",
+  "Circle area = GDP (at the home zoom)": "Aria cercului = PIB (la zoomul inițial)",
+  "Leading metros": "Orașele din frunte",
+  "Largest GDP": "Cel mai mare PIB",
+  "Metros by GDP": "Orașele după PIB",
+  "Metros table": "Tabelul orașelor",
+  "Who specialises in what": "Cine în ce se specializează",
+  "Most specialised metros": "Cele mai specializate orașe",
+  "Specialisation in manufacturing": "Specializarea în industria prelucrătoare",
+  "Growth vs output": "Creștere față de producție",
+  "LQ": "CL",
+  "Science leaders": "Liderii în știință",
+  "The Science yield": "Randamentul Știință",
+  "What covers the country": "Ce acoperă țara",
+  "The counties' make-up": "Componența județelor",
+  "Who works the land": "Cine lucrează pământul",
+  "Forest:": "Pădure:",
+  "Farmland:": "Teren agricol:",
+  "Built-up:": "Construit:",
+  "forest": "pădure",
+  "What counts": "Ce se numără",
+  "higher is better": "mai mare e mai bine",
+  "higher is worse": "mai mare e mai rău",
+  "Rent burden (rent ÷ income)": "Povara chiriei (chirie ÷ venit)",
+  "Rent ÷ income": "Chirie ÷ venit",
+  "Median home value": "Valoarea mediană a locuinței",
+  "Median household income": "Venitul median al gospodăriei",
+  "Median rent / mo": "Chiria mediană / lună",
+  "Median rent / month": "Chiria mediană / lună",
+  "Unemployed ÷ labour force": "Șomeri ÷ forța de muncă",
+  "adults 25 and over": "adulți de 25 de ani și peste",
+  "of": "din",
+  "of 319 metros": "din 319 orașe",
+  "Population (people). Click to sort.": "Populație (oameni). Clic pentru sortare.",
+  "GDP per person (€ per resident). Click to sort.": "PIB pe locuitor (€ pe locuitor). Clic pentru sortare.",
+  "Growth (population change). Click to sort.": "Creștere (schimbarea populației). Clic pentru sortare.",
+  "Lenses recolour the map by one measure, built from division data.": "Lentilele recolorează harta după o singură măsură, construită din datele pe UAT.",
+  "Neighbouring land is shaded for geographic context.": "Terenul vecin e umbrit pentru context geografic.",
+  "Black Sea averaging more than 200 m deep and not beside land.": "Marea Neagră, cu adâncimea medie de peste 200 m și nu lângă uscat.",
+  "Sea beside land, or averaging up to 200 m deep.": "Mare lângă uscat sau cu adâncimea medie de până la 200 m.",
+  "The largest class among the hex's 19 Sentinel-2 land-cover samples.": "Clasa cea mai mare dintre cele 19 eșantioane Sentinel-2 de acoperire a terenului ale hexagonului.",
+  "752 small UATs own no hex of their own and have no land share.": "752 de UAT-uri mici nu au un hexagon propriu și nu au pondere de teren.",
+  "Municipiu (municipality) or oraș (town), the legal rank of the UAT.": "Municipiu sau oraș, rangul legal al UAT-ului.",
+  "Average net monthly earnings of employees, in lei.": "Câștigul salarial mediu lunar net al salariaților, în lei.",
+  "Arts, culture, sport and recreation (S).": "Arte, cultură, sport și recreere (S).",
+  "Finance and insurance (L).": "Finanțe și asigurări (L).",
+  "Hotels and restaurants (I).": "Hoteluri și restaurante (I).",
+  "Electricity, gas, water supply, sewerage and waste (D, E).": "Energie electrică, gaze, apă, canalizare și deșeuri (D, E).",
+  "Employed residents, where they live.": "Populația ocupată, după locul de reședință.",
+  "Change in the population by domicile 2021–2026 (INS POP107D).": "Schimbarea populației după domiciliu 2021–2026 (INS POP107D).",
+  ": Change in the population by domicile 2021–2026 (INS POP107D).": ": Schimbarea populației după domiciliu 2021–2026 (INS POP107D).",
+  ": Residents at the 2021 census (RPL2021, 1 December 2021).": ": Locuitorii de la recensământul din 2021 (RPL2021, 1 decembrie 2021).",
+  ": output per year, counted where the work is done.": ": producția pe an, socotită acolo unde se face munca.",
+  "Growth is the population by domicile, 1 January 2021 to": "Creșterea este a populației după domiciliu, de la 1 ianuarie 2021 până la",
+  "(UAT population density × hex area, an estimate) and its": "(densitatea populației UAT × suprafața hexagonului, o estimare) și",
+  "UATs by residents per km² (2021 census, log scale). Switch to": "UAT-urile după locuitori pe km² (recensământul din 2021, scară logaritmică). Treci la",
+  "Density:": "Densitate:",
+  "Earthquakes:": "Cutremure:",
+  "GDP per person:": "PIB pe locuitor:",
+  "Jobs here:": "Locuri de muncă aici:",
+  "Living here:": "Locuiesc aici:",
+  "Median age:": "Vârsta mediană:",
+  "Net wage:": "Salariul net:",
+  "Population change:": "Schimbarea populației:",
+  "Population:": "Populație:",
+  "Science jobs:": "Locuri de muncă în știință:",
+  "Strongest earthquake:": "Cel mai puternic cutremur:",
+  "Unemployment:": "Șomaj:",
+  "Growth by metro:": "Creșterea pe orașe:",
+  "The cartographer is gathering the figures…": "Cartograful adună cifrele…",
+  "The keeper of the census is gathering the figures…": "Păstrătorul Recensământului adună cifrele…",
+  "The keeper of wonders is gathering the figures…": "Păstrătorul Minunilor adună cifrele…",
+  "The royal scholar is gathering the figures…": "Cărturarul Regal adună cifrele…",
+  "The steward of the hearth is gathering the figures…": "Ocrotitorul Căminului adună cifrele…",
+  "The surveyor general is gathering the figures…": "Marele Hotarnic adună cifrele…",
+  "EarthCiv": "EarthCiv",
+  "EarthCiv — The real world, mapped like a strategy game": "EarthCiv — lumea reală, cartografiată ca un joc de strategie",
+  "a link that shows it and asks people to rate it": "un link care o arată și le cere oamenilor să o evalueze",
+  "RO": "RO",
+  "×RO": "×RO",
+  "Romania ·": "România ·",
+  "Scale:": "Scară:",
+  "(MIT; run it with uv, see its README).\n      Original project by Andrej Karpathy:": "(MIT; se rulează cu uv, vezi README-ul).\n      Proiectul original, de Andrej Karpathy:",
+  "). This copy extends it with a Canada\n      edition: switch between the two with the menu at the top left.": "). Această copie îl extinde cu o ediție pentru Canada:\n      treci de la una la alta din meniul din stânga sus.",
+  "A district appears when the employees in its industries have a location quotient (the town's share of employees in them divided by Romania's share of employees, FOM104I) of at least 1.25 and number at least 1,000 or 1% of the town's employees. Districts are ranked by how many employees they have above the national norm (employees minus employees divided by the quotient); up to 5 per town. The town type is named after the strongest district, or after a listed district with a quotient of at least 6 and at least 3% of the town's employees when there is one; 'Capital city' goes only to Bucharest. These are the U.S. edition's rules, on estimates: INS publishes employees by CAEN section for counties only (2024, FOM104I). Education, health and culture are shared among a county's towns by INS counts by locality (teachers, medical staff, and the staff of libraries, theatres and museums), so they are the town's own; every other section is the county's mix scaled to the town's employees (FOM104D). No Harbor, Aerodrome or Encampment: INS publishes no port, aviation or defence employees by place.": "Un cartier apare când angajații din ramurile lui au un coeficient de localizare (ponderea lor în angajații orașului împărțită la ponderea din angajații României, FOM104I) de cel puțin 1,25 și sunt cel puțin 1.000 sau 1% din angajații orașului. Cartierele sunt ordonate după câți angajați au peste norma națională (angajații minus angajații împărțiți la coeficient); cel mult 5 pe oraș. Tipul orașului poartă numele celui mai puternic cartier sau al unui cartier listat cu un coeficient de cel puțin 6 și cel puțin 3% din angajații orașului, când există unul; „Capitală” primește doar Bucureștiul. Sunt regulile ediției SUA, aplicate pe estimări: INS publică angajații pe secțiuni CAEN doar pentru județe (2024, FOM104I). Educația, sănătatea și cultura sunt împărțite între orașele unui județ după numărătorile INS pe localități (personal didactic, personal medical și personalul bibliotecilor, teatrelor și muzeelor), deci sunt ale orașului; orice altă secțiune urmează structura județului, scalată la angajații orașului (FOM104D). Fără port, aerodrom sau tabără militară: INS nu publică angajați din porturi, aviație sau apărare pe localități.",
+  "A real country drawn like a strategy game. Every tile, city and number comes from public data, listed under": "O țară reală desenată ca un joc de strategie. Fiecare hexagon, oraș și cifră vine din date publice, enumerate în",
+  "A town's GDP is ≈ its county's GDP × the town's share of the county's employees, so it says where the jobs are, not what each town produces.": "PIB-ul unui oraș este ≈ PIB-ul județului × ponderea orașului în angajații județului, deci arată unde sunt locurile de muncă, nu ce produce fiecare oraș.",
+  "Airports: only those with a passenger figure for the latest year in Eurostat; Brașov, Constanța and the small ones are missing that year and are not shown (the map layer's rule names them).": "Aeroporturi: doar cele cu o cifră de pasageri pentru ultimul an la Eurostat; Brașov, Constanța și cele mici nu au cifra pentru acel an și nu sunt afișate (regula stratului de pe hartă le numește).",
+  "All figures are public data: the 2021 census (RPL2021), INS TEMPO-Online tables, Eurostat regional accounts, the JRC power-plant database, UNESCO, USGS and Wikidata. Each dashboard lists its sources and caveats at the bottom; estimates are marked ≈.": "Toate cifrele sunt date publice: recensământul din 2021 (RPL2021), tabelele INS TEMPO-Online, conturile regionale Eurostat, baza de date JRC a centralelor, UNESCO, USGS și Wikidata. Fiecare tablou de bord își enumeră sursele și rezervele la final; estimările sunt marcate cu ≈.",
+  "Average employees of the units in the UAT (2024, INS FOM104D) per 1,000 residents at the 2021 census. High where people commute in to work (towns, industrial platforms), low in dormitory suburbs and farming villages; the self-employed are not counted, and a firm's staff may be counted at its registered office. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Numărul mediu de salariați ai unităților din UAT (2024, INS FOM104D) la 1.000 de locuitori de la recensământul din 2021. Mare unde oamenii vin la muncă (orașe, platforme industriale), mic în suburbiile-dormitor și în satele agricole; lucrătorii pe cont propriu nu sunt numărați, iar salariații unei firme pot fi numărați la sediul ei social. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Average net monthly earnings of employees in the county (2025, INS FOM106H), one value per county. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Câștigul salarial mediu lunar net al salariaților din județ (2025, INS FOM106H), o singură valoare pe județ. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Boundaries of Romania's 3,181 UATs (municipii, orașe, comune). GISCO's id is RO_ followed by the SIRUTA code, the join key to every INS table. Its POP_2024 column is the population by domicile and is not used.": "Limitele celor 3.181 de UAT-uri ale României (municipii, orașe, comune). Codul GISCO este RO_ urmat de codul SIRUTA, cheia de legătură cu fiecare tabel INS. Coloana POP_2024 este populația după domiciliu și nu este folosită.",
+  "Capacity of the mapped power plants of 25 MW or more (JRC, status of 2019): not the total generating capacity.": "Puterea centralelor cartografiate de 25 MW sau mai mult (JRC, situația din 2019): nu puterea instalată totală.",
+  "Capacity of the power sites on the map, by type. Small plants are not mapped, so this is": "Puterea amplasamentelor de pe hartă, pe tipuri. Centralele mici nu sunt cartografiate, deci aceasta nu este",
+  "Change in the population by domicile 2021–2026 (INS POP107D), on the same UAT borders both years. Towns of 250K+ people.": "Schimbarea populației după domiciliu 2021–2026 (INS POP107D), pe aceleași limite de UAT în ambii ani. Orașe de peste 250 mii de oameni.",
+  "Change in the population by domicile 2021–2026 by municipality and town (INS POP107D). Grey hexes lie outside them.": "Schimbarea populației după domiciliu 2021–2026 pe municipii și orașe (INS POP107D). Hexagoanele gri sunt în afara lor.",
+  "Change in the population by domicile from 1 January 2021 to 1 January 2026 (INS POP107D) in the UAT that covers most of the hex. Domicile counts people at their identity-card address, including those who have moved abroad, so it understates the fall in the people who actually live there. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Schimbarea populației după domiciliu de la 1 ianuarie 2021 la 1 ianuarie 2026 (INS POP107D) în UAT-ul care acoperă cea mai mare parte a hexagonului. Domiciliul numără oamenii la adresa din cartea de identitate, inclusiv pe cei plecați în străinătate, deci subestimează scăderea celor care trăiesc efectiv acolo. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Change is the population by domicile (INS POP107D), 1 January 2021 to 2026: it counts people at their identity-card address, including many who live abroad, so it understates the fall in the people who actually live there.": "Schimbarea este a populației după domiciliu (INS POP107D), 1 ianuarie 2021–2026: numără oamenii la adresa din cartea de identitate, inclusiv mulți care trăiesc în străinătate, deci subestimează scăderea celor care trăiesc efectiv acolo.",
+  "Children (0-14): share of people by age (ins, domicile on 1 january 2026) (INS population by domicile, 1 January 2026). Blank where INS publishes no figure by town.": "Copii (0-14): ponderea în oameni după vârstă (INS, domiciliu la 1 ianuarie 2026). Gol unde INS nu publică o cifră pe oraș.",
+  "Civilization's yields mapped onto real measures. Job-based yields count": "Randamentele din Civilization puse pe măsuri reale. Randamentele bazate pe locuri de muncă numără",
+  "Click a land hex to see its region. Its numbers are the region's own totals and medians, not the sum of its cities.": "Clic pe un hexagon de uscat ca să-i vezi județul. Cifrele sunt totalurile și medianele județului, nu suma orașelor lui.",
+  "Coal power plant 40%, Hydro power plant 24%, Gas power plant 23%, Nuclear power plant 9%, Wind farm": "Centrale pe cărbune 40%, hidrocentrale 24%, centrale pe gaze 23%, centrală nucleară 9%, parcuri eoliene",
+  "Columns with no published figure for Romania (incomes, rents, home values, degrees) are left out.": "Coloanele fără cifre publicate pentru România (venituri, chirii, valori ale locuințelor, studii) sunt omise.",
+  "County GDP in 2024 (Eurostat, current prices) ÷ its residents at the 2021 census, one value per county. Counted where the work is done, so Ilfov's and Bucharest's commuters raise Bucharest's figure. Lei are converted at the ECB's 2024 average rate, 1 € = 4.9746 lei, the one Eurostat uses (1 lei ≈ 0.2010 €). Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "PIB-ul județului în 2024 (Eurostat, prețuri curente) ÷ locuitorii lui de la recensământul din 2021, o singură valoare pe județ. Socotit acolo unde se face munca, așa că navetiștii din Ilfov și București ridică cifra Bucureștiului. Leii sunt convertiți la cursul mediu BCE din 2024, 1 € = 4,9746 lei, cel folosit de Eurostat (1 leu ≈ 0,2010 €). Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Degrees by UAT exist only in the 2021 census tables, which cannot be read from here, so there is no degree chart.": "Studiile pe UAT există doar în tabelele recensământului din 2021, care nu pot fi citite de aici, deci nu există un grafic al studiilor.",
+  "Departing passengers as reported to Eurostat (avia_paoa, PAS_CRD_DEP) in the year; change on the year before.": "Pasagerii îmbarcați raportați la Eurostat (avia_paoa, PAS_CRD_DEP) în anul respectiv; schimbarea față de anul anterior.",
+  "Each circle is a metro area: its area is the metro's GDP, its colour GDP per person. Hover a circle for numbers; click to open the metro.": "Fiecare cerc este un oraș: aria lui este PIB-ul orașului, culoarea PIB-ul pe locuitor. Treci peste un cerc pentru cifre; clic ca să deschizi orașul.",
+  "Each county's land by cover type. Sort by any cover; hover one to outline it, click to open it.": "Terenul fiecărui județ pe tipuri de acoperire. Sortează după oricare; treci peste unul ca să-l conturezi, clic ca să-l deschizi.",
+  "Each dot is a UAT: median age across, population change up, size = population, colour = density. Drag a rectangle to select UATs; they light up on the map. Hover the map to find a UAT here.": "Fiecare punct este un UAT: vârsta mediană pe orizontală, schimbarea populației pe verticală, mărimea = populația, culoarea = densitatea. Trage un dreptunghi ca să selectezi UAT-uri; se aprind pe hartă. Treci peste hartă ca să găsești aici un UAT.",
+  "Each dot is a metro: GDP per person across, population growth up, size = population. Drag a rectangle to select metros and outline them on the map.": "Fiecare punct este un oraș: PIB-ul pe locuitor pe orizontală, creșterea populației pe verticală, mărimea = populația. Trage un dreptunghi ca să selectezi orașe și să le conturezi pe hartă.",
+  "Each hex averages the ETOPO1 elevation samples inside it. Relief comes from the mean elevation and roughness\n      (standard deviation) of those samples; shading comes from elevation differences with neighbouring hexes, lit from the\n      north-west.": "Fiecare hexagon face media eșantioanelor de altitudine ETOPO1 din interiorul lui. Relieful vine din altitudinea medie și asperitatea\n      (abaterea standard) acelor eșantioane; umbrirea vine din diferențele de altitudine față de hexagoanele vecine, luminate dinspre\n      nord-vest.",
+  "Each resource type, the threshold a site must pass to be mapped, and where the data comes from.": "Fiecare tip de resursă, pragul pe care un amplasament trebuie să-l treacă pentru a fi cartografiat și de unde vin datele.",
+  "Earthquakes of magnitude 4 or more from 1973 to November 2026 whose epicentre lies within 50 km of the hex (USGS catalogue; complete at M4 from 1973). Epicentres, not shaking: Vrancea's earthquakes are 60–200 km deep and are felt far away (the 1977 one did most of its damage in Bucharest, 160 km from its epicentre).": "Cutremure cu magnitudinea 4 sau mai mare din 1973 până în noiembrie 2026 al căror epicentru se află la cel mult 50 km de hexagon (catalogul USGS; complet pentru M4 din 1973). Epicentre, nu intensitatea resimțită: cutremurele vrâncene au loc la 60–200 km adâncime și se simt departe (cel din 1977 a făcut cele mai multe pagube la București, la 160 km de epicentru).",
+  "Earthquakes of magnitude 4 or more in and around Romania since 1900, with time, epicentre, depth and magnitude. Romania's own catalogue (INFP's ROMPLUS) cannot be read from here.": "Cutremure cu magnitudinea 4 sau mai mare în România și în jur din 1900, cu ora, epicentrul, adâncimea și magnitudinea. Catalogul românesc (ROMPLUS, al INFP) nu poate fi citit de aici.",
+  "Elders (65+): share of people by age (ins, domicile on 1 january 2026) (INS population by domicile, 1 January 2026). Blank where INS publishes no figure by town.": "Vârstnici (65+): ponderea în oameni după vârstă (INS, domiciliu la 1 ianuarie 2026). Gol unde INS nu publică o cifră pe oraș.",
+  "Employed residents, all industries (INS employees 2024 (FOM104D, FOM104I) and staff by locality).": "Angajații ≈, toate ramurile (salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități).",
+  "Employed residents, where they live (INS FOM103G, civil employed population 2025).": "Populația ocupată, după locul de reședință (INS FOM103G, populația ocupată civilă 2025).",
+  "Employees (not the self-employed) of the units in each UAT, and of each county by CAEN section.": "Salariații (fără lucrătorii pe cont propriu) unităților din fiecare UAT și ai fiecărui județ pe secțiuni CAEN.",
+  "Eurostat GDP, 2024, current prices in euros (ECB average rate), counted where the work is done. For a town: ≈ its county's GDP × its share of the county's employees.": "PIB Eurostat, 2024, prețuri curente în euro (cursul mediu BCE), socotit acolo unde se face munca. Pentru un oraș: ≈ PIB-ul județului × ponderea lui în angajații județului.",
+  "Every Romanian airport with a passenger figure for 2025 in Eurostat (avia_paoa), placed by ICAO code with OurAirports. Boardings are departing passengers as reported, not an estimate. Hub classes by passengers carried: large 5,000,000+, medium 1,000,000+, small the rest. No 2025 figure, so not shown: Arad International Airport, Maramureș International Airport, Bucharest Băneasa Aurel Vlaicu International Airport, Brașov-Ghimbav International Airport, Mihail Kogălniceanu International Airport, Caransebeş Airport, Satu Mare International Airport, Tulcea Danube Delta Airport.": "Fiecare aeroport românesc cu o cifră de pasageri pentru 2025 la Eurostat (avia_paoa), plasat după codul ICAO cu OurAirports. Îmbarcările sunt pasagerii plecați așa cum au fost raportați, nu o estimare. Clasele de nod după pasagerii transportați: mare 5.000.000+, mediu 1.000.000+, mic restul. Fără cifră pentru 2025, deci neafișate: Aeroportul Internațional Arad, Aeroportul Internațional Maramureș, Aeroportul Internațional Aurel Vlaicu București Băneasa, Aeroportul Internațional Brașov-Ghimbav, Aeroportul Internațional Mihail Kogălniceanu, Aeroportul Caransebeș, Aeroportul Internațional Satu Mare, Aeroportul Delta Dunării Tulcea.",
+  "Every Romanian property on UNESCO's World Heritage List (11), one point each. A property made of many sites (the painted churches, the fortified churches, the wooden churches, the beech forests, the Roman frontier) is drawn at its own Wikidata point or at one of its Romanian parts. Ordered by name, not ranked.": "Fiecare bun românesc de pe Lista Patrimoniului Mondial UNESCO (11), câte un punct. Un bun format din mai multe situri (bisericile pictate, bisericile fortificate, bisericile de lemn, pădurile de fag, frontiera romană) e desenat în punctul lui din Wikidata sau într-una dintre părțile lui din România. Ordonate după nume, nu clasate.",
+  "Every item in Romania with coordinates that is a power station of any kind.": "Fiecare element din România cu coordonate care este o centrală electrică de orice fel.",
+  "Every item with a SIRUTA code (P843) that is a commune, town or municipality of Romania; its Romanian label, county (P131) and coordinates (P625), and its population (P1082) dated 1 December 2021, the RPL2021 census moment. The census figures are INS's, copied into Wikidata; the build checks their sum against INS's national total and will switch to INS's own UAT file when it is in the pipeline.": "Fiecare element cu cod SIRUTA (P843) care este o comună, un oraș sau un municipiu din România; eticheta lui românească, județul (P131) și coordonatele (P625), plus populația (P1082) datată 1 decembrie 2021, momentul recensământului RPL2021. Cifrele recensământului sunt ale INS, copiate în Wikidata; construcția hărții verifică suma lor față de totalul național INS și va trece la fișierul INS pe UAT când va fi în pipeline.",
+  "Every mapped site that passes the filters. Hover to find it on the map; click to fly there.": "Fiecare amplasament cartografiat care trece filtrele. Treci peste el ca să-l găsești pe hartă; clic ca să zbori acolo.",
+  "Faith by county exists only in the 2021 census tables, which cannot be read from here.": "Religia pe județe există doar în tabelele recensământului din 2021, care nu pot fi citite de aici.",
+  "Farmland is cropland only: the map has no separate pasture class, and pasture falls into grassland.": "Terenul agricol înseamnă doar terenul arabil: harta nu are o clasă separată de pășuni, iar pășunile intră la pajiști.",
+  "GDP at current prices in euros (Eurostat regional accounts, NUTS 3), counted where the work is done. Towns: ≈ the county's GDP × the town's share of the county's employees. Lei are converted at the ECB's 2024 average rate, 1 € = 4.9746 lei, the one Eurostat uses (1 lei ≈ 0.2010 €)": "PIB la prețuri curente în euro (conturile regionale Eurostat, NUTS 3), socotit acolo unde se face munca. Orașe: ≈ PIB-ul județului × ponderea orașului în angajații județului. Leii sunt convertiți la cursul mediu BCE din 2024, 1 € = 4,9746 lei, cel folosit de Eurostat (1 leu ≈ 0,2010 €)",
+  "GDP at current prices in euros (Eurostat regional accounts, NUTS 3), counted where the work is done. Towns: ≈ the county's GDP × the town's share of the county's employees. Lei are converted at the ECB's 2024 average rate, 1 € = 4.9746 lei, the one Eurostat uses (1 lei ≈ 0.2010 €).": "PIB la prețuri curente în euro (conturile regionale Eurostat, NUTS 3), socotit acolo unde se face munca. Orașe: ≈ PIB-ul județului × ponderea orașului în angajații județului. Leii sunt convertiți la cursul mediu BCE din 2024, 1 € = 4,9746 lei, cel folosit de Eurostat (1 leu ≈ 0,2010 €).",
+  "GDP at current prices in euros, counted where the work is done: Eurostat for counties (2024); towns ≈ their county's GDP × their share of its employees.": "PIB la prețuri curente în euro, socotit acolo unde se face munca: Eurostat pentru județe (2024); orașe ≈ PIB-ul județului × ponderea lor în angajații lui.",
+  "GDP is Eurostat's NUTS 3 accounts at current prices: counties and Romania for 2024, gross value added by industry for 2023 (the latest year Eurostat publishes it). Euros are Eurostat's: lei converted at the ECB's annual average rate of the year (2024: 1 € = 4.9746 lei), the rate in nation.json.": "PIB-ul provine din conturile NUTS 3 ale Eurostat, la prețuri curente: județe și România pentru 2024, valoarea adăugată brută pe ramuri pentru 2023 (ultimul an publicat de Eurostat). Sumele în euro sunt ale Eurostat: lei convertiți la cursul mediu anual BCE (2024: 1 € = 4,9746 lei), cursul din nation.json.",
+  "GDP per person ranks only metros of 250K+ people (small areas with one big plant or mine swing wildly).": "PIB-ul pe locuitor clasează doar orașele de peste 250 mii de oameni (zonele mici cu o singură fabrică sau mină mare variază foarte mult).",
+  "Goods loaded and unloaded in the EU's main maritime ports, in thousand tonnes a year. Constanța is the only Romanian port in it; inland Danube ports are not covered.": "Mărfurile încărcate și descărcate în principalele porturi maritime ale UE, în mii de tone pe an. Constanța este singurul port românesc inclus; porturile dunărene nu sunt acoperite.",
+  "Gross value added by each industry at basic prices, where the work is done (Eurostat, the 42 counties summed). Hover an industry to light up the counties where it is the biggest share of the economy; click it to rank the towns that specialise in it.": "Valoarea adăugată brută a fiecărei ramuri la prețuri de bază, acolo unde se face munca (Eurostat, suma celor 42 de județe). Treci peste o ramură ca să aprinzi județele în care are cea mai mare pondere în economie; clic ca să clasezi orașele specializate în ea.",
+  "Household income, home values, rents and poverty by county or UAT exist only in the 2021 census and the household budget survey tables, which cannot be read from here, so those charts are left out rather than drawn empty.": "Venitul gospodăriilor, valorile locuințelor, chiriile și sărăcia pe județe sau UAT există doar în tabelele recensământului din 2021 și ale anchetei bugetelor de familie, care nu pot fi citite de aici, așa că acele grafice sunt omise în loc să fie desenate goale.",
+  "Hover a wonder to find it on the map; click to fly there. All 11 Romanian properties on UNESCO's World Heritage List, one point each.": "Treci peste o minune ca s-o găsești pe hartă; clic ca să zbori acolo. Toate cele 11 bunuri românești de pe Lista Patrimoniului Mondial UNESCO, câte un punct.",
+  "INS FOM103G, civil employed population 2025 (workers); Eurostat regional accounts, 2024 (updated 2026-02-10) (GDP)": "INS FOM103G, populația ocupată civilă 2025 (lucrători); conturile regionale Eurostat, 2024 (actualizate la 10.02.2026) (PIB)",
+  "INS employees 2024 (FOM104D, FOM104I) and staff by locality. ×N = location quotient against Romania: estimates, not counts. INS publishes no port, aviation or defence employees by place, so there are no Harbor, Aerodrome or Encampment districts.": "Salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități. ×N = coeficientul de localizare față de România: estimări, nu numărători. INS nu publică angajați din porturi, aviație sau apărare pe localități, deci nu există cartiere de port, aerodrom sau tabără militară.",
+  "INS employees by CAEN section for the county (FOM104I), shared with the town by locality counts for education, health and culture and by its employees for the rest: an estimate, counted where people work.": "Salariații INS pe secțiuni CAEN ai județului (FOM104I), împărțiți cu orașul după numărătorile pe localități pentru educație, sănătate și cultură și după angajații lui pentru rest: o estimare, socotită acolo unde lucrează oamenii.",
+  "INS population by domicile, 1 January 2026. Age: INS's population by domicile (POP107D) in five-year groups, so children are 0-14. Domicile counts people registered in the town who live abroad, so it leans older than the residents. Education, occupation, commuting and place of birth by town are only in the 2021 census tables, which the map cannot read yet. Figures are rounded (largest remainder) so the row adds up; hover or tap a figure for its share. ▲▼ = at least 1.5× or at most 0.67× Romania's share.": "Populația INS după domiciliu, 1 ianuarie 2026. Vârsta: populația după domiciliu a INS (POP107D) pe grupe de cinci ani, deci copiii sunt cei de 0-14 ani. Domiciliul numără și oamenii înregistrați în oraș care trăiesc în străinătate, deci înclină spre vârste mai mari decât locuitorii. Studiile, ocupația, naveta și locul nașterii pe oraș sunt doar în tabelele recensământului din 2021, pe care harta nu le poate citi încă. Figurile sunt rotunjite (metoda celui mai mare rest) ca rândul să dea totalul; treci sau atinge o figură pentru ponderea ei. ▲▼ = cel puțin 1,5× sau cel mult 0,67× ponderea României.",
+  "INS publishes employees by industry for counties, not towns. Each county's employees in education, health and culture are shared among its towns by INS counts by locality (teachers, medical staff, staff of libraries, theatres and museums), so those are the town's own; the other industries are the county's mix, scaled to the town's employees. Read those as the county's industry concentrated in this town, not as a count of its own workers.": "INS publică angajații pe ramuri pentru județe, nu pentru orașe. Angajații fiecărui județ din educație, sănătate și cultură sunt împărțiți între orașele lui după numărătorile INS pe localități (personal didactic, personal medical, personalul bibliotecilor, teatrelor și muzeelor), deci aceia sunt ai orașului; celelalte ramuri urmează structura județului, scalată la angajații orașului. Citește-le ca ramurile județului concentrate în acest oraș, nu ca o numărătoare a lucrătorilor lui.",
+  "INS publishes this by town only in the 2021 census tables, which the map cannot read yet (education, occupation, how people get to work and where people were born), so this row is left out.": "INS publică acest lucru pe oraș doar în tabelele recensământului din 2021, pe care harta nu le poate citi încă (studiile, ocupația, cum ajung oamenii la muncă și unde s-au născut), așa că rândul este omis.",
+  "Industry districts the city qualifies for, strongest first. A district appears when the employees in its industries have a location quotient (the town's share of employees in them divided by Romania's share of employees, FOM104I) of at least 1.25 and number at least 1,000 or 1% of the town's employees. Districts are ranked by how many employees they have above the national norm (employees minus employees divided by the quotient); up to 5 per town. The town type is named after the strongest district, or after a listed district with a quotient of at least 6 and at least 3% of the town's employees when there is one; 'Capital city' goes only to Bucharest. These are the U.S. edition's rules, on estimates: INS publishes employees by CAEN section for counties only (2024, FOM104I). Education, health and culture are shared among a county's towns by INS counts by locality (teachers, medical staff, and the staff of libraries, theatres and museums), so they are the town's own; every other section is the county's mix scaled to the town's employees (FOM104D). No Harbor, Aerodrome or Encampment: INS publishes no port, aviation or defence employees by place.": "Cartierele de ramură pentru care se califică orașul, de la cel mai puternic. Un cartier apare când angajații din ramurile lui au un coeficient de localizare (ponderea lor în angajații orașului împărțită la ponderea din angajații României, FOM104I) de cel puțin 1,25 și sunt cel puțin 1.000 sau 1% din angajații orașului. Cartierele sunt ordonate după câți angajați au peste norma națională (angajații minus angajații împărțiți la coeficient); cel mult 5 pe oraș. Tipul orașului poartă numele celui mai puternic cartier sau al unui cartier listat cu un coeficient de cel puțin 6 și cel puțin 3% din angajații orașului, când există unul; „Capitală” primește doar Bucureștiul. Sunt regulile ediției SUA, aplicate pe estimări: INS publică angajații pe secțiuni CAEN doar pentru județe (2024, FOM104I). Educația, sănătatea și cultura sunt împărțite între orașele unui județ după numărătorile INS pe localități (personal didactic, personal medical și personalul bibliotecilor, teatrelor și muzeelor), deci sunt ale orașului; orice altă secțiune urmează structura județului, scalată la angajații orașului (FOM104D). Fără port, aerodrom sau tabără militară: INS nu publică angajați din porturi, aviație sau apărare pe localități.",
+  "Inland water (lakes, the Danube Delta's open water) from Natural Earth and the land-cover map.": "Ape interioare (lacuri, apele deschise din Delta Dunării) din Natural Earth și din harta acoperirii terenului.",
+  "Items in Romania with a World Heritage Site id (P757): the properties and their component parts, with coordinates.": "Elementele din România cu un identificator de Patrimoniu Mondial (P757): bunurile și părțile lor componente, cu coordonate.",
+  "Items in Romania with coordinates that are mines (with what they produce, when stated) or oil and gas fields.": "Elementele din România cu coordonate care sunt mine (cu ce produc, când e precizat) sau zăcăminte de petrol și gaze.",
+  "Knowledge work: professional, scientific and technical services (CAEN Rev.3 N), publishing, telecoms and IT (J, K) and education (Q), universities included.": "Muncă intelectuală: activități profesionale, științifice și tehnice (CAEN Rev.3 N), edituri, telecomunicații și IT (J, K) și educație (Q), inclusiv universitățile.",
+  "Land cover is the Sentinel-2 10 m map sampled 19 times per hex, so small features blur into their surroundings. Trees are one class: about 37% of the land is under trees seen from space, more than the legal forest fund (about 29%), which excludes orchards, parks and scattered woodland.": "Acoperirea terenului este harta Sentinel-2 de 10 m eșantionată de 19 ori pe hexagon, deci detaliile mici se pierd în ce le înconjoară. Copacii sunt o singură clasă: circa 37% din teren e sub copaci văzuți din spațiu, mai mult decât fondul forestier legal (circa 29%), care nu include livezile, parcurile și pâlcurile de copaci.",
+  "Land shares are from the Sentinel-2 land-cover map sampled 19 times per hex; 752 small UATs own no hex of their own and have no land share.": "Ponderile terenului provin din harta Sentinel-2 a acoperirii terenului, eșantionată de 19 ori pe hexagon; 752 de UAT-uri mici nu au un hexagon propriu și nu au pondere de teren.",
+  "Location quotient of the most specialised industry: its share of the city's workers ÷ its share of Romania's workers.": "Coeficientul de localizare al celei mai specializate ramuri: ponderea ei în lucrătorii orașului ÷ ponderea ei în lucrătorii României.",
+  "Location quotient: the share of a metro's employees in the industry ÷ the Romanian share. ×2 means twice as concentrated as the country. Metros of 250K+ people; the 15 most specialised are outlined on the map.": "Coeficient de localizare: ponderea unei ramuri în angajații orașului ÷ ponderea ei în România. ×2 înseamnă de două ori mai concentrată decât în țară. Orașe de peste 250 mii de oameni; cele mai specializate 15 sunt conturate pe hartă.",
+  "Mapped capacity per county, by type. Click one to filter everything to it; click it again to clear.": "Puterea cartografiată pe județe, pe tipuri. Clic pe unul ca să filtrezi totul după el; clic din nou ca să ștergi filtrul.",
+  "Median age is of the population by domicile on 1 January 2026 (INS POP107D, five-year groups, interpolated), so it leans older than the residents. No figures for people born abroad by UAT can be read, so age is plotted against change instead.": "Vârsta mediană este a populației după domiciliu la 1 ianuarie 2026 (INS POP107D, grupe de cinci ani, interpolată), deci înclină spre vârste mai mari decât locuitorii. Nu pot fi citite cifre despre oamenii născuți în străinătate pe UAT, așa că vârsta e pusă față în față cu schimbarea populației.",
+  "Median age of the people with their domicile in the UAT that covers most of the hex on 1 January 2026 (INS POP107D, five-year age groups; the median is interpolated inside its group). Domicile includes people registered there who live abroad, so it leans older than the residents. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Vârsta mediană a oamenilor cu domiciliul în UAT-ul care acoperă cea mai mare parte a hexagonului, la 1 ianuarie 2026 (INS POP107D, grupe de vârstă de cinci ani; mediana e interpolată în grupa ei). Domiciliul include oamenii înregistrați acolo care trăiesc în străinătate, deci înclină spre vârste mai mari decât locuitorii. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Median age of the population by domicile on 1 January 2026 (INS POP107D, interpolated in five-year groups).": "Vârsta mediană a populației după domiciliu la 1 ianuarie 2026 (INS POP107D, interpolată în grupe de cinci ani).",
+  "Median age of the population by domicile on 1 January 2026 (interpolated in five-year groups). Rolled up from UATs as a population-weighted mean (an approximation: not the area's own figure).": "Vârsta mediană a populației după domiciliu la 1 ianuarie 2026 (interpolată în grupe de cinci ani). Agregată din UAT-uri ca medie ponderată cu populația (o aproximare, nu cifra proprie a zonei).",
+  "Median age, interpolated from INS's five-year age groups (domicile on 1 January)": "Vârsta mediană, interpolată din grupele de vârstă de cinci ani ale INS (domiciliu la 1 ianuarie)",
+  "Mines and oil and gas fields are the named items Wikidata places in Romania, many of them closed or now museums: not an inventory.": "Minele și zăcămintele de petrol și gaze sunt elementele cu nume pe care Wikidata le plasează în România, multe dintre ele închise sau devenite muzee: nu un inventar.",
+  "Named mines that Wikidata places in Romania with coordinates, many of them closed or now museums. Not an inventory: Romania publishes no open list of mines with positions.": "Mine cu nume pe care Wikidata le plasează în România, cu coordonate, multe închise sau devenite muzee. Nu un inventar: România nu publică o listă deschisă a minelor cu poziții.",
+  "Named oil and gas fields that Wikidata places in Romania with coordinates. Not an inventory: most of Romania's fields have no open coordinates.": "Zăcăminte de petrol și gaze cu nume pe care Wikidata le plasează în România, cu coordonate. Nu un inventar: majoritatea zăcămintelor României nu au coordonate deschise.",
+  "Natural Earth 1:10m railroads, sampled every 4 km and snapped to hex-centre links; tier 0 (main line) is scale rank 5 or less, as in the other editions.": "Căile ferate Natural Earth 1:10m, eșantionate la fiecare 4 km și lipite de legăturile dintre centrele hexagoanelor; nivelul 0 (magistrală) are rangul de scară 5 sau mai mic, ca în celelalte ediții.",
+  "Natural Earth 1:10m roads at scale rank 8 or less, sampled every 4 km and snapped to hex-centre links. Class 0 (main highways) is what Natural Earth flags as an expressway, class 1 the rest; ferry routes are left out. Natural Earth is map art, not a survey: motorways opened since its release, and smaller national roads, are missing.": "Drumurile Natural Earth 1:10m cu rangul de scară 8 sau mai mic, eșantionate la fiecare 4 km și lipite de legăturile dintre centrele hexagoanelor. Clasa 0 (autostrăzi) este ce Natural Earth marchează drept drum expres, clasa 1 restul; rutele de feribot sunt omise. Natural Earth este artă cartografică, nu o măsurătoare: lipsesc autostrăzile deschise după lansarea lui și drumurile naționale mai mici.",
+  "Neighbouring countries, lakes and rivers (with the European supplement for smaller rivers).": "Țările vecine, lacurile și râurile (cu suplimentul european pentru râurile mai mici).",
+  "Net wages (INS FOM106H, 2025) are one value per county; they are in the Net wage lens and the county panels.": "Salariile nete (INS FOM106H, 2025) sunt o singură valoare pe județ; apar în lentila Salariul net și în panourile județelor.",
+  "No disaster records: Romania publishes no open event-by-event database of disasters with losses. The map's Earthquakes and Strongest earthquake lenses (USGS catalogue) stand in for the main hazard.": "Fără date despre dezastre: România nu publică o bază de date deschisă, eveniment cu eveniment, a dezastrelor și pagubelor. Lentilele Cutremure și Cel mai puternic cutremur (catalogul USGS) țin locul principalului risc natural.",
+  "No freight routes: Romania publishes no open freight flows between counties.": "Fără rute de marfă: România nu publică fluxuri deschise de marfă între județe.",
+  "No mapped resource sites in this town. Only large sites are mapped (each type has a size threshold).": "Niciun amplasament de resurse cartografiat în acest oraș. Doar amplasamentele mari sunt cartografiate (fiecare tip are un prag de mărime).",
+  "Passengers carried (arrivals plus departures) and departing passengers by reporting airport, annual, as transmitted by the Romanian Civil Aeronautical Authority. Eurostat covers airports with more than 15,000 passengers a year that reported; Brașov-Ghimbav (opened 2023) and Constanța have no recent figures.": "Pasagerii transportați (sosiri plus plecări) și pasagerii plecați pe aeroporturi raportoare, anual, așa cum i-a transmis Autoritatea Aeronautică Civilă Română. Eurostat acoperă aeroporturile cu peste 15.000 de pasageri pe an care au raportat; Brașov-Ghimbav (deschis în 2023) și Constanța nu au cifre recente.",
+  "People registered as unemployed with ANOFM at the end of the month, and their share of the labour resources (people of working age). Registered unemployment is lower than the ILO survey rate, which counts people who look for work without registering.": "Oamenii înregistrați ca șomeri la ANOFM la sfârșitul lunii și ponderea lor în resursele de muncă (oamenii în vârstă de muncă). Șomajul înregistrat este mai mic decât rata din ancheta BIM, care îi numără și pe cei care își caută de lucru fără să se înregistreze.",
+  "People registered as unemployed with ANOFM ÷ the labour resources of the UAT that covers most of the hex (September 2026, INS SOM101F). Registered unemployment misses people who look for work without registering, and people working abroad count in the labour resources of their domicile, which lowers rates in places many have left. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Oamenii înregistrați ca șomeri la ANOFM ÷ resursele de muncă ale UAT-ului care acoperă cea mai mare parte a hexagonului (septembrie 2026, INS SOM101F). Șomajul înregistrat îi ratează pe cei care își caută de lucru fără să se înregistreze, iar cei care lucrează în străinătate intră în resursele de muncă ale domiciliului, ceea ce scade ratele în locurile de unde au plecat mulți. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "People with their domicile in each UAT by five-year age group and sex. Domicile includes people who live abroad, so the mix leans older than the residents'.": "Oamenii cu domiciliul în fiecare UAT, pe grupe de vârstă de cinci ani și sexe. Domiciliul îi include pe cei care trăiesc în străinătate, deci structura înclină spre vârste mai mari decât a locuitorilor.",
+  "People with their legal domicile (address in the identity card) in each UAT on 1 January. It counts people who live abroad or elsewhere in Romania, so it is higher than the resident population. Read from TEMPO-Online (matrix POP107D) one county at a time.": "Oamenii cu domiciliul legal (adresa din cartea de identitate) în fiecare UAT la 1 ianuarie. Îi numără și pe cei care trăiesc în străinătate sau în altă parte a României, deci e mai mare decât populația rezidentă. Citit din TEMPO-Online (matricea POP107D), câte un județ odată.",
+  "Plants closed since 2019 still show, and most of Romania's wind and solar parks are not in the database, so the mix understates wind and solar.": "Centralele închise după 2019 apar încă, iar majoritatea parcurilor eoliene și solare ale României nu sunt în baza de date, deci mixul subestimează eolianul și solarul.",
+  "Plants of at least 25 MW in the JRC Open Power Plants Database (European Commission, v1.0, status of 2019), units summed; positions checked against WRI and Wikidata. Plants closed since 2019 are still shown, and most of Romania's wind and solar parks are not in the database. Left out because neither WRI nor Wikidata confirms the JRC position: WPP Stupina (177 MW), WPP Facaeni (130 MW), WPP Crucea Nord (108 MW).": "Centrale de cel puțin 25 MW din baza de date deschisă a centralelor JRC (Comisia Europeană, v1.0, situația din 2019), cu grupurile însumate; pozițiile sunt verificate cu WRI și Wikidata. Centralele închise după 2019 apar încă, iar majoritatea parcurilor eoliene și solare ale României nu sunt în baza de date. Omise fiindcă nici WRI, nici Wikidata nu confirmă poziția JRC: parcul eolian Stupina (177 MW), parcul eolian Facaeni (130 MW), parcul eolian Crucea Nord (108 MW).",
+  "Ports: Eurostat's main-ports table lists only Constanța for Romania. The Danube ports (Galați, Brăila, Giurgiu and others) have no open port-level figures and are not shown.": "Porturi: tabelul Eurostat al porturilor principale conține doar Constanța pentru România. Porturile dunărene (Galați, Brăila, Giurgiu și altele) nu au cifre deschise la nivel de port și nu sunt afișate.",
+  "Power generating units in the EU with their capacity, technology and position (ENTSO-E transparency data completed by the JRC). Units of a plant are summed; plants of 25 MW or more are shown.": "Grupurile de producere a energiei din UE, cu puterea, tehnologia și poziția lor (datele de transparență ENTSO-E completate de JRC). Grupurile unei centrale sunt însumate; sunt afișate centralele de 25 MW sau mai mult.",
+  "Power plants are those of 25 MW or more in the JRC Open Power Plants Database (status of 2019), units summed by plant. Each point is checked against WRI's database and Wikidata; three Dobrogea wind farms that neither confirms are left out and named in the wind type's description.": "Centralele sunt cele de 25 MW sau mai mult din baza de date deschisă a centralelor JRC (situația din 2019), cu grupurile însumate pe centrală. Fiecare punct e verificat cu baza WRI și cu Wikidata; trei parcuri eoliene din Dobrogea pe care nu le confirmă niciuna sunt omise și numite în descrierea tipului eolian.",
+  "RPL2021 resident population (1 Dec 2021); growth by domicile 1 Jan 2021–2026": "Populația rezidentă RPL2021 (1 dec. 2021); creșterea după domiciliu 1 ian. 2021–2026",
+  "Regional accounts transmitted by INS: GDP at current market prices and gross value added at basic prices by NACE Rev.2 A*10 industries, in million euros. INS reports in lei; Eurostat converts at the ECB's annual average exchange rate (ert_bil_eur_a), and the build checks that GDP in lei ÷ GDP in euros equals that rate.": "Conturile regionale transmise de INS: PIB la prețuri curente de piață și valoarea adăugată brută la prețuri de bază pe ramurile NACE Rev.2 A*10, în milioane de euro. INS raportează în lei; Eurostat convertește la cursul mediu anual BCE (ert_bil_eur_a), iar construcția hărții verifică dacă PIB-ul în lei ÷ PIB-ul în euro este egal cu acel curs.",
+  "Registered unemployed ÷ labour resources (INS SOM101, registered unemployment, September 2026).": "Șomeri înregistrați ÷ resursele de muncă (INS SOM101, șomaj înregistrat, septembrie 2026).",
+  "Registered unemployed ÷ labour resources by county, INS SOM101, registered unemployment, September 2026 (SOM101E and SOM101F). Lower than the survey (ILO) rate, which also counts people looking for work without registering.": "Șomeri înregistrați ÷ resursele de muncă pe județe, INS SOM101, șomaj înregistrat, septembrie 2026 (SOM101E și SOM101F). Mai mic decât rata din anchetă (BIM), care îi numără și pe cei care își caută de lucru fără să se înregistreze.",
+  "Rent ÷ income = median rent × 12 ÷ median household income: a rough affordability signal, not a household-level burden rate.": "Chirie ÷ venit = chiria mediană × 12 ÷ venitul median al gospodăriei: un semnal aproximativ de accesibilitate, nu o rată a poverii pe gospodărie.",
+  "Residents at the 2021 census (RPL2021) per km² of the UAT that covers most of the hex, measured on the GISCO boundary. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Locuitorii de la recensământul din 2021 (RPL2021) pe km² ai UAT-ului care acoperă cea mai mare parte a hexagonului, măsurat pe limita GISCO. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Residents at the 2021 census (RPL2021); change by domicile, 1 January 2021 to": "Locuitorii de la recensământul din 2021 (RPL2021); schimbarea după domiciliu, 1 ianuarie 2021 până la",
+  "Residents at the 2021 census ÷ people with their domicile there on 1 January 2022 (INS POP107D). Below 100%: people registered in the UAT live abroad or elsewhere in Romania; above 100%: more people live there than are registered (students, workers, suburbs). The two counts are a month apart. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Locuitorii de la recensământul din 2021 ÷ oamenii cu domiciliul acolo la 1 ianuarie 2022 (INS POP107D). Sub 100%: oameni înregistrați în UAT trăiesc în străinătate sau în altă parte a României; peste 100%: acolo trăiesc mai mulți oameni decât sunt înregistrați (studenți, lucrători, suburbii). Cele două numărători sunt la o lună distanță. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Residents ÷ land area, summed over member UATs (RPL2021; INS POP107D 2026).": "Locuitori ÷ suprafața terenului, însumate pe UAT-urile componente (RPL2021; INS POP107D 2026).",
+  "Resources mark power plants, mines and oil & gas fields on the tiles where they are. Press": "Resursele marchează centralele, minele și zăcămintele de petrol și gaze pe hexagoanele unde se află. Apasă",
+  "Roads and rail are Natural Earth's 1:10 million lines: map art, not a network. Motorways opened in recent years are missing.": "Drumurile și căile ferate sunt liniile Natural Earth la 1:10 milioane: artă cartografică, nu o rețea. Lipsesc autostrăzile deschise în ultimii ani.",
+  "Roads and railroads at 1:10m as map art, read from the shapefiles of the pinned release.": "Drumuri și căi ferate la 1:10m ca artă cartografică, citite din fișierele shapefile ale versiunii fixate.",
+  "Romania's inscribed properties and their inscription years, read from UNESCO's page for the country; positions from Wikidata (P757, the World Heritage id).": "Bunurile înscrise ale României și anii înscrierii, citite din pagina UNESCO a țării; pozițiile din Wikidata (P757, identificatorul de Patrimoniu Mondial).",
+  "Romania's ports in Eurostat's main-ports table (goods handled, 2025): only Constanța. The Danube ports (Galați, Brăila, Giurgiu and others) are in no open port-level table and are not shown.": "Porturile României din tabelul Eurostat al porturilor principale (mărfuri operate, 2025): doar Constanța. Porturile dunărene (Galați, Brăila, Giurgiu și altele) nu apar în niciun tabel deschis la nivel de port și nu sunt afișate.",
+  "Science workers are the CAEN Rev.3 sections J, K (publishing, telecoms, IT) and N (professional, scientific and technical): INS's employed population for counties and Romania (2025). Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality.": "Lucrătorii din știință sunt secțiunile CAEN Rev.3 J, K (edituri, telecomunicații, IT) și N (activități profesionale, științifice și tehnice): populația ocupată INS pentru județe și România (2025). Locurile de muncă și PIB-ul orașelor sunt estimări (≈): INS publică angajații pe secțiuni CAEN doar pentru județe. Fiecare oraș primește structura județului scalată la propriii angajați (FOM104D), cu educația, sănătatea și cultura împărțite după numărătorile INS ale personalului pe localități.",
+  "Science workers as a share of employees (≈, estimated from county figures), by municipality and town. Grey hexes lie outside them.": "Lucrătorii din știință ca pondere în angajați (≈, estimat din cifrele județului), pe municipii și orașe. Hexagoanele gri sunt în afara lor.",
+  "Share of the hex's 19 Sentinel-2 land samples that are trees. This is tree cover seen from space (37% of Romania's land on this map), which includes orchards, wooded pastures and trees outside the forest fund; the legal forest fund is about 29% of the country (INS).": "Ponderea din cele 19 eșantioane Sentinel-2 de uscat ale hexagonului care sunt copaci. Este acoperirea cu copaci văzută din spațiu (37% din terenul României pe această hartă), care include livezi, pășuni împădurite și copaci din afara fondului forestier; fondul forestier legal este de circa 29% din țară (INS).",
+  "Share of the land in each cover type (Sentinel-2 10 m land cover, 19 samples per hex, averaged over every hex). Hover a type to light up the hexes where it is the largest cover; click to keep them lit.": "Ponderea terenului pe fiecare tip de acoperire (acoperirea terenului Sentinel-2 de 10 m, 19 eșantioane pe hexagon, medie pe toate hexagoanele). Treci peste un tip ca să aprinzi hexagoanele unde e acoperirea dominantă; clic ca să rămână aprinse.",
+  "Sites on the town's hexes. Mapped sites only, not the town's full capacity.": "Amplasamentele de pe hexagoanele orașului. Doar amplasamentele cartografiate, nu toată puterea orașului.",
+  "Teaching staff of all levels (universities included), doctors, dentists, pharmacists and nurses of all ownership forms, and the staff of libraries, theatres and concert halls and museums, by UAT. They share each county's employees in education, health and culture among its towns.": "Personalul didactic de toate nivelurile (inclusiv universitățile), medicii, stomatologii, farmaciștii și personalul sanitar mediu din toate formele de proprietate, plus personalul bibliotecilor, teatrelor și instituțiilor muzicale și muzeelor, pe UAT. Ele împart angajații fiecărui județ din educație, sănătate și cultură între orașele lui.",
+  "The 41 counties and Bucharest (NUTS 3) and the 8 development regions (NUTS 2).": "Cele 41 de județe și Bucureștiul (NUTS 3) și cele 8 regiuni de dezvoltare (NUTS 2).",
+  "The 5 municipalities and towns closest in population. Click one to open it.": "Cele 5 municipii și orașe cele mai apropiate ca populație. Clic pe unul ca să-l deschizi.",
+  "The annual 10 m land-cover map, exported as one ~250 m image and grouped into the renderer's terrain classes. Forest is one class there; a forest hex is drawn deciduous below 800 m mean elevation, mixed up to 1200 m and conifer above (a rule of thumb for the Carpathians, not a measurement).": "Harta anuală de acoperire a terenului de 10 m, exportată ca o singură imagine de ~250 m și grupată în clasele de teren ale randării. Pădurea este acolo o singură clasă; un hexagon de pădure e desenat cu foioase sub 800 m altitudine medie, mixt până la 1200 m și cu conifere deasupra (o regulă empirică pentru Carpați, nu o măsurătoare).",
+  "The base colour of each hex is its dominant land-cover group: the largest group among the land samples inside it.\n           Small symbols show the mix: trees scale with the forest share, and fields, reeds, shrubs and grass tufts mark farmland,\n           wetland, scrub and grassland.": "Culoarea de bază a fiecărui hexagon este grupa dominantă de acoperire a terenului: cea mai mare grupă dintre eșantioanele de uscat din el.\n           Simbolurile mici arată amestecul: copacii cresc cu ponderea pădurii, iar câmpurile, stuful, tufele și smocurile de iarbă marchează terenul agricol,\n           zonele umede, tufărișurile și pajiștile.",
+  "The category most over-represented against the national share (at least 1.5×). Figures are rounded with the largest-remainder method so the row adds up exactly. A specialist is a category whose share is at least 1.5× or at most 0.67× Romania's (categories under 1% both here and nationally are skipped). Age: INS's population by domicile on 1 January 2026 (POP107D), in five-year groups, so children are 0-14; the median age is interpolated inside its group. Domicile counts people registered in the town who live abroad, so it leans older than the residents. Education, occupation and commuting by town are only in the 2021 census tables, which the map cannot read yet.": "Categoria cea mai suprareprezentată față de ponderea națională (cel puțin 1,5×). Figurile sunt rotunjite cu metoda celui mai mare rest, ca rândul să dea exact totalul. Un specialist este o categorie a cărei pondere este de cel puțin 1,5× sau cel mult 0,67× cea a României (categoriile sub 1% atât aici, cât și național sunt omise). Vârsta: populația INS după domiciliu la 1 ianuarie 2026 (POP107D), pe grupe de cinci ani, deci copiii sunt cei de 0-14 ani; vârsta mediană e interpolată în grupa ei. Domiciliul numără și oamenii înregistrați în oraș care trăiesc în străinătate, deci înclină spre vârste mai mari decât locuitorii. Studiile, ocupația și naveta pe oraș sunt doar în tabelele recensământului din 2021, pe care harta nu le poate citi încă.",
+  "The city's badge: named after its strongest district, by its speciality when one is at least 3× Romania's share of workers (INS employees 2024 (FOM104D, FOM104I) and staff by locality). Blank: no district passes (a diversified economy).": "Insigna orașului: poartă numele celui mai puternic cartier, după specialitatea lui când una are cel puțin 3× ponderea României în lucrători (salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități). Gol: niciun cartier nu trece regula (o economie diversificată).",
+  "The detailed industry (of those this project fetches) with the highest location quotient and at least 1,000 workers.": "Ramura detaliată (dintre cele aduse de proiect) cu cel mai mare coeficient de localizare și cel puțin 1.000 de lucrători.",
+  "The districts are real (industries with a high share of the town's employees), but their positions are schematic: they are not where the jobs are.": "Cartierele sunt reale (ramuri cu o pondere mare în angajații orașului), dar pozițiile lor sunt schematice: nu arată unde sunt locurile de muncă.",
+  "The labour-force balance: everyone in work, employees and self-employed, including people farming their own land, by the section of the economy.": "Balanța forței de muncă: toți cei care muncesc, salariați și lucrători pe cont propriu, inclusiv cei care își lucrează propriul pământ, pe secțiuni ale economiei.",
+  "The largest earthquake since 1900 with its epicentre within 100 km of the hex (USGS catalogue, moment magnitude where known). Romania's M7+ earthquakes: 1940 M7.7 at 150 km; 1977 M7.5 at 94 km; 1986 M7.2 at 132 km; 1990 M7.0 at 89 km. Epicentres, not shaking: Vrancea's earthquakes are 60–200 km deep and are felt far away (the 1977 one did most of its damage in Bucharest, 160 km from its epicentre).": "Cel mai mare cutremur din 1900 cu epicentrul la cel mult 100 km de hexagon (catalogul USGS, magnitudinea de moment unde e cunoscută). Cutremurele de M7+ ale României: 1940 M7,7 la 150 km; 1977 M7,5 la 94 km; 1986 M7,2 la 132 km; 1990 M7,0 la 89 km. Epicentre, nu intensitatea resimțită: cutremurele vrâncene au loc la 60–200 km adâncime și se simt departe (cel din 1977 a făcut cele mai multe pagube la București, la 160 km de epicentru).",
+  "The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map.": "Legenda arată câte hexagoane au fiecare valoare. Treci sau trage peste ea ca să arăți pe hartă doar acel interval.",
+  "These are residents' industries. The town's specialised districts are in the City View.": "Acestea sunt ramurile angajaților (≈). Cartierele specializate ale orașului sunt în vederea orașului.",
+  "Toggle types (Alt-click to show only one). The map dims the terrain and draws each power site as a circle sized by its capacity.": "Comută tipurile (Alt-clic ca să-l arăți doar pe unul). Harta estompează relieful și desenează fiecare amplasament energetic ca un cerc pe măsura puterii lui.",
+  "Totals of the mapped sites only: power plants of 25 MW or more in the JRC database (2019) and the mines and fields Wikidata places; not a county's or Romania's full capacity or output.": "Totaluri doar pentru amplasamentele cartografiate: centralele de 25 MW sau mai mult din baza de date JRC (2019) și minele și zăcămintele plasate de Wikidata; nu toată puterea sau producția unui județ ori a României.",
+  "Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality.": "Locurile de muncă și PIB-ul orașelor sunt estimări (≈): INS publică angajații pe secțiuni CAEN doar pentru județe. Fiecare oraș primește structura județului scalată la propriii angajați (FOM104D), cu educația, sănătatea și cultura împărțite după numărătorile INS ale personalului pe localități.",
+  "Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality. Their location quotients compare against Romania's employees by section (FOM104I, 2024), not the employed population, which counts about a million and a half people farming their own land.": "Locurile de muncă și PIB-ul orașelor sunt estimări (≈): INS publică angajații pe secțiuni CAEN doar pentru județe. Fiecare oraș primește structura județului scalată la propriii angajați (FOM104D), cu educația, sănătatea și cultura împărțite după numărătorile INS ale personalului pe localități. Coeficienții lor de localizare se raportează la angajații României pe secțiuni (FOM104I, 2024), nu la populația ocupată, care include circa un milion și jumătate de oameni care își lucrează propriul pământ.",
+  "Unemployment is registered unemployment (people on ANOFM's lists) ÷ labour resources (INS SOM101, registered unemployment, September 2026). People working abroad count in the labour resources of their domicile, which lowers the rate where many have left.": "Șomajul este șomajul înregistrat (oamenii de pe listele ANOFM) ÷ resursele de muncă (INS SOM101, șomaj înregistrat, septembrie 2026). Cei care lucrează în străinătate intră în resursele de muncă ale domiciliului, ceea ce scade rata acolo de unde au plecat mulți.",
+  "Used only to check the JRC positions: a JRC plant with no WRI or Wikidata power station near it is moved to WRI's point of the same name, or left out.": "Folosită doar pentru verificarea pozițiilor JRC: o centrală JRC fără o centrală WRI sau Wikidata în apropiere e mutată în punctul WRI cu același nume sau e omisă.",
+  "Wikidata: mines, oil fields and gas fields in Romania (Query result at build time)": "Wikidata: mine, zăcăminte de petrol și de gaze din România (rezultatul interogării la construirea hărții)",
+  "Wonders are UNESCO's World Heritage List and nothing else, so none is picked by hand.": "Minunile sunt Lista Patrimoniului Mondial UNESCO și nimic altceva, deci niciuna nu e aleasă de mână.",
+  "Workers above the national norm: workers − workers ÷ LQ (how districts are ranked)": "Lucrătorii peste norma națională: lucrători − lucrători ÷ CL (după asta sunt ordonate cartierele)",
+  "Workers in IT, telecoms, publishing and broadcasting (CAEN Rev.3 J, K) and in professional, scientific and technical activities (N). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count": "Lucrătorii din IT, telecomunicații, edituri și audiovizual (CAEN Rev.3 J, K) și din activitățile profesionale, științifice și tehnice (N). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare",
+  "Workers in IT, telecoms, publishing and broadcasting (CAEN Rev.3 J, K) and in professional, scientific and technical activities (N). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count.": "Lucrătorii din IT, telecomunicații, edituri și audiovizual (CAEN Rev.3 J, K) și din activitățile profesionale, științifice și tehnice (N). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare.",
+  "Workers in IT, telecoms, publishing and broadcasting (CAEN Rev.3 J, K) and in professional, scientific and technical activities (N). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count. Metros of 250K+ people for the share ranking.": "Lucrătorii din IT, telecomunicații, edituri și audiovizual (CAEN Rev.3 J, K) și din activitățile profesionale, științifice și tehnice (N). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare. Orașe de peste 250 mii de oameni pentru clasamentul după pondere.",
+  "Workers in agriculture, forestry and fishing (CAEN A). Counties count the civil employed population, which includes about a million and a half people farming their own land; towns count employees only. Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count": "Lucrătorii din agricultură, silvicultură și pescuit (CAEN A). Județele numără populația ocupată civilă, care include circa un milion și jumătate de oameni care își lucrează propriul pământ; orașele numără doar angajații. Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare",
+  "Workers in agriculture, forestry and fishing (CAEN A). Counties count the civil employed population, which includes about a million and a half people farming their own land; towns count employees only. Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count.": "Lucrătorii din agricultură, silvicultură și pescuit (CAEN A). Județele numără populația ocupată civilă, care include circa un milion și jumătate de oameni care își lucrează propriul pământ; orașele numără doar angajații. Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare.",
+  "Workers in agriculture, forestry and fishing (CAEN A). Counties count the civil employed population, which includes about a million and a half people farming their own land; towns count employees only. Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count. Ranked by share of the employed.": "Lucrătorii din agricultură, silvicultură și pescuit (CAEN A). Județele numără populația ocupată civilă, care include circa un milion și jumătate de oameni care își lucrează propriul pământ; orașele numără doar angajații. Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare. Ordonate după ponderea în populația ocupată.",
+  "Workers in arts, culture, sport and recreation (CAEN Rev.3 S). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count": "Lucrătorii din arte, cultură, sport și recreere (CAEN Rev.3 S). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare",
+  "Workers in arts, culture, sport and recreation (CAEN Rev.3 S). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count.": "Lucrătorii din arte, cultură, sport și recreere (CAEN Rev.3 S). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare.",
+  "Workers in manufacturing, construction and mining (CAEN C, F, B). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count": "Lucrătorii din industria prelucrătoare, construcții și industria extractivă (CAEN C, F, B). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare",
+  "Workers in manufacturing, construction and mining (CAEN C, F, B). Counties and Romania: INS civil employed population by CAEN Rev.3 section, 2025 (FOM103G). Towns: ≈ the county's employees in each section (2024, FOM104I) shared out by INS counts by locality where they exist (teachers for education, medical staff for health, staff of libraries, theatres and museums for culture), and the rest of the town's employees (FOM104D) in the county's mix of the other sections. An estimate, not a count.": "Lucrătorii din industria prelucrătoare, construcții și industria extractivă (CAEN C, F, B). Județe și România: populația ocupată civilă INS pe secțiuni CAEN Rev.3, 2025 (FOM103G). Orașe: ≈ angajații județului din fiecare secțiune (2024, FOM104I), împărțiți după numărătorile INS pe localități unde există (personal didactic pentru educație, personal medical pentru sănătate, personalul bibliotecilor, teatrelor și muzeelor pentru cultură), iar restul angajaților orașului (FOM104D) după structura județului pe celelalte secțiuni. O estimare, nu o numărătoare.",
+  "Young adults (15-34): share of people by age (ins, domicile on 1 january 2026) (INS population by domicile, 1 January 2026). Blank where INS publishes no figure by town.": "Tineri (15-34): ponderea în oameni după vârstă (INS, domiciliu la 1 ianuarie 2026). Gol unde INS nu publică o cifră pe oraș.",
+  "each district stands as a plaque on a metro hex near the city. The positions are schematic: they show what the metro specialises in, not where the jobs are.": "fiecare cartier stă ca o placă pe un hexagon al orașului, lângă oraș. Pozițiile sunt schematice: arată în ce e specializat orașul, nu unde sunt locurile de muncă.",
+  "employed in an industry\n      (where workers live, not where they work).": "angajați într-o ramură\n      (unde locuiesc lucrătorii, nu unde lucrează).",
+  "for sources.\n      The link in the address bar always reopens this exact view.\n      Source code:": "pentru surse.\n      Linkul din bara de adrese redeschide mereu exact această vedere.\n      Codul sursă:",
+  "the country's total generating capacity: it shows where the large sites are and what they run on.": "puterea instalată totală a țării: arată unde sunt amplasamentele mari și cu ce funcționează.",
+  "to weight each UAT by its population. Hover a bar to see those UATs; click to keep them outlined.": "ca să cântărești fiecare UAT după populația lui. Treci peste o bară ca să vezi acele UAT-uri; clic ca să rămână conturate.",
+  "© EuroGeographics for the administrative boundaries; Eurostat re-use policy (attribution)": "© EuroGeographics pentru limitele administrative; politica de reutilizare Eurostat (cu atribuire)",
+  "· Campus: 1.4× Romania's share of employees. ≈ 195,025 employees (INS employees 2024 (FOM104D, FOM104I) and staff by locality).": "· Campus: 1,4× ponderea angajaților din România. ≈ 195.025 de angajați (salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități).",
+  "· Campus: 1.5× Romania's share of employees. ≈ 1,053,348 employees (INS employees 2024 (FOM104D, FOM104I) and staff by locality).": "· Campus: 1,5× ponderea angajaților din România. ≈ 1.053.348 de angajați (salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități).",
+  "· Entertainment complex: 1.8× Romania's share of employees. ≈ 131,444 employees (INS employees 2024 (FOM104D, FOM104I) and staff by locality).": "· Complex de agrement: 1,8× ponderea angajaților din România. ≈ 131.444 de angajați (salariații INS 2024 (FOM104D, FOM104I) și personalul pe localități).",
+  "INS population by domicile, 1 January 2026": "Populația INS după domiciliu, 1 ianuarie 2026",
+  "Blank where INS publishes no figure by town.": "Gol unde INS nu publică o cifră pe oraș.",
+  "These are the industries of the town's employees (≈). Its specialised districts are in the City View.": "Acestea sunt ramurile angajaților orașului (≈). Cartierele lui specializate sunt în vederea orașului.",
+  "employees": "salariați",
+  "Residents at the 2021 census (RPL2021, 1 December 2021).": "Locuitorii de la recensământul din 2021 (RPL2021, 1 decembrie 2021).",
+  "age": "vârstă",
+  "); this copy adds the Canada edition.": "); această copie adaugă ediția pentru Canada.",
+  "by Andrej Karpathy\n      (": "de Andrej Karpathy\n      (",
+  "Eurostat": "Eurostat",
+  "Eurostat GISCO": "Eurostat GISCO",
+  "Natural Earth": "Natural Earth",
+  "OurAirports": "OurAirports",
+  "OurAirports (David Megginson)": "OurAirports (David Megginson)",
+  "World Resources Institute": "World Resources Institute",
+  "Institutul Național de Statistică (INS)": "Institutul Național de Statistică (INS)",
+  "NOAA National Centers for Environmental Information": "NOAA National Centers for Environmental Information",
+  "usaciv": "usaciv",
+  "karpathy.ai/usaciv": "karpathy.ai/usaciv",
+  "usaciv-source.zip": "usaciv-source.zip",
+  "agriculture, forestry & fishing": "agricultură, silvicultură și pescuit",
+  "mining & quarrying": "industria extractivă",
+  "manufacturing": "industria prelucrătoare",
+  "energy, water & waste": "energie, apă și deșeuri",
+  "construction": "construcții",
+  "wholesale & retail trade": "comerț cu ridicata și cu amănuntul",
+  "transport & storage": "transport și depozitare",
+  "hotels & restaurants": "hoteluri și restaurante",
+  "publishing, broadcasting, telecoms & it": "edituri, audiovizual, telecomunicații și IT",
+  "finance & insurance": "finanțe și asigurări",
+  "real estate": "imobiliare",
+  "professional, scientific & technical": "activități profesionale, științifice și tehnice",
+  "administrative & support services": "servicii administrative și de suport",
+  "public administration & defence": "administrație publică și apărare",
+  "education": "educație",
+  "health & social work": "sănătate și asistență socială",
+  "arts, culture, sport & recreation": "arte, cultură, sport și recreere",
+  "other services": "alte servicii",
+  "Urban areas": "Zone urbane funcționale",
+  "Urban area": "Zonă urbană",
+  "Residents at the 2021 census of the functional urban area (Urban Audit 2024) that the UAT covering most of the hex belongs to: a city and the UATs from which at least 15% of the employed commute to it. Blank outside the 32 areas. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Locuitorii de la recensământul din 2021 ai zonei urbane funcționale (Urban Audit 2024) din care face parte UAT-ul care acoperă cea mai mare parte a hexagonului: un oraș și UAT-urile din care cel puțin 15% dintre persoanele ocupate fac naveta spre el. Gol în afara celor 32 de zone. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "The functional urban area the UAT belongs to (Urban Audit 2024): a city and the UATs that commute to it.": "Zona urbană funcțională din care face parte UAT-ul (Urban Audit 2024): un oraș și UAT-urile care fac naveta spre el.",
+  "Urban Audit 2024: cities and functional urban areas": "Urban Audit 2024: orașe și zone urbane funcționale",
+  "Urban Audit 2024": "Urban Audit 2024",
+  "Boundaries of Romania's 32 functional urban areas (FUA: a city and the UATs from which at least 15 % of the employed commute to it, per the EU-OECD definition) and of their cities, built by Eurostat from LAUs with the 2021 census and commuting data. A UAT is a member when at least half of its LAU polygon lies inside the FUA.": "Granițele celor 32 de zone urbane funcționale ale României (FUA: un oraș și UAT-urile din care cel puțin 15% dintre persoanele ocupate fac naveta spre el, după definiția UE-OCDE) și ale orașelor lor, trasate de Eurostat din LAU-uri pe baza recensământului din 2021 și a datelor despre navetă. Un UAT face parte dintr-o zonă când cel puțin jumătate din poligonul său LAU se află în interiorul ei.",
+  "Functional urban areas (city and commuting zone)": "Zone urbane funcționale (orașul și zona de navetă)",
+  "Urban area of every UAT": "Zona urbană a fiecărui UAT",
+  "Work & output": "Muncă și producție",
+  "% of valid votes": "% din voturile valabile",
+  "% of voters on the lists": "% din alegătorii de pe liste",
+  "9 June 2024": "9 iunie 2024",
+  "AEP final reports: local and European Parliament elections of 9 June 2024": "Procesele-verbale finale AEP: alegerile locale și europarlamentare din 9 iunie 2024",
+  "AEP public data; Code for Romania's copy under MPL-2.0": "Date publice AEP; copia Code for Romania sub licența MPL-2.0",
+  "AUR": "AUR",
+  "AUR (EU)": "AUR (europarlamentare)",
+  "Autoritatea Electorală Permanentă (AEP), via Code for Romania": "Autoritatea Electorală Permanentă (AEP), prin Code for Romania",
+  "Elections": "Alegeri",
+  "European Parliament vote by list": "Votul la europarlamentare pe liste",
+  "Independent": "Independent",
+  "Mayor": "Primar",
+  "Mayor's party": "Partidul primarului",
+  "Mayors": "Primari",
+  "Mayors' parties": "Partidele primarilor",
+  "Other parties": "Alte partide",
+  "PNL": "PNL",
+  "PSD": "PSD",
+  "PSD–PNL (EU)": "PSD–PNL (europarlamentare)",
+  "PSD–PNL alliance": "Alianța PSD–PNL",
+  "S.O.S. România (EU)": "S.O.S. România (europarlamentare)",
+  "Share of the valid votes in the European Parliament election of 9 June 2024.": "Ponderea în voturile valabil exprimate la alegerile europarlamentare din 9 iunie 2024.",
+  "The final reports (procese-verbale) of the 2024 local elections, one row per UAT (mayors; Bucharest's general mayor by precinct), and of the European Parliament election, one row per precinct with the UAT's SIRUTA code. Read from Code for Romania's public copy of prezenta.roaep.ro, which refuses automated clients (commit c0b5885); the national totals match the official result vote for vote.": "Procesele-verbale finale ale alegerilor locale din 2024, câte un rând pe UAT (primari; primarul general al Capitalei pe secții), și ale alegerilor europarlamentare, câte un rând pe secție de votare, cu codul SIRUTA al UAT-ului. Citite din copia publică Code for Romania a site-ului prezenta.roaep.ro, care refuză clienții automați (commit c0b5885); totalurile naționale coincid vot cu vot cu rezultatul oficial.",
+  "The party of the mayor elected on 9 June 2024 (Bucharest: the general mayor), as on the ballot; mayors who changed party since, and later by-elections, are not shown. Two communes where the leaders tied (Poșaga, Chețani) are blank: a repeat vote decided. PSD–PNL alliance: the two parties ran jointly there.": "Partidul primarului ales pe 9 iunie 2024 (la București, primarul general), așa cum apărea pe buletin; schimbările de partid de după alegeri și alegerile parțiale ulterioare nu apar. Două comune unde primii doi candidați au avut voturi egale (Poșaga, Chețani) sunt goale: a decis un vot repetat. Alianța PSD–PNL: cele două partide au candidat împreună acolo.",
+  "The party or alliance the winner ran for, as on the ballot.": "Partidul sau alianța pentru care a candidat câștigătorul, ca pe buletin.",
+  "Turnout": "Participare",
+  "Turnout (EU)": "Participare (europarlamentare)",
+  "Turnout (local)": "Participare (locale)",
+  "UDMR": "UDMR",
+  "UDMR (EU)": "UDMR (europarlamentare)",
+  "USR and its alliances": "USR și alianțele sale",
+  "United Right (USR–PMP–FD) (EU)": "Alianța Dreapta Unită (europarlamentare)",
+  "Voters ÷ voters on the lists, European Parliament election of 9 June 2024; people voting away from home on supplementary lists count where they voted.": "Votanți ÷ alegători pe liste, la europarlamentarele din 9 iunie 2024; cei care au votat pe liste suplimentare sunt numărați unde au votat.",
+  "Voters ÷ voters on the lists, mayoral election of 9 June 2024.": "Votanți ÷ alegători pe liste, la alegerea primarului din 9 iunie 2024.",
+  "Winner of the mayoral election of 9 June 2024 (Bucharest: the general mayor). Blank where two candidates tied and a repeat vote decided.": "Câștigătorul alegerii pentru primar din 9 iunie 2024 (la București, primarul general). Gol unde doi candidați au avut voturi egale și a decis un vot repetat.",
+  "party": "partid",
+  "AUR's share of the valid votes in the European Parliament election. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea AUR în voturile valabil exprimate la alegerile europarlamentare. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "PSD–PNL's share of the valid votes in the European Parliament election. PSD and PNL ran on one list. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea listei PSD–PNL în voturile valabil exprimate la alegerile europarlamentare. PSD și PNL au candidat pe o listă comună. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "S.O.S. România's share of the valid votes in the European Parliament election. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea S.O.S. România în voturile valabil exprimate la alegerile europarlamentare. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "UDMR's share of the valid votes in the European Parliament election. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea UDMR în voturile valabil exprimate la alegerile europarlamentare. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "United Right (USR–PMP–FD)'s share of the valid votes in the European Parliament election. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea Alianței Dreapta Unită (USR–PMP–FD) în voturile valabil exprimate la alegerile europarlamentare. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Voters in the European Parliament election ÷ voters on the precincts' lists. Anyone could vote away from home on a supplementary list and is counted where they voted, so university towns and resorts run high. The lists hold everyone with their domicile in the UAT, including people living abroad, so turnout is low where many have left (compare the Living here lens). Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Votanții la europarlamentare ÷ alegătorii de pe listele secțiilor. Oricine putea vota în altă localitate, pe liste suplimentare, și e numărat unde a votat, așa că orașele universitare și stațiunile ies mari. Listele cuprind toți cei cu domiciliul în UAT, inclusiv cei care locuiesc în străinătate, așa că participarea e mică acolo de unde au plecat mulți (comparați cu lentila „Locuiesc aici”). Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Voters in the mayoral election ÷ voters on the precincts' lists. The lists hold everyone with their domicile in the UAT, including people living abroad, so turnout is low where many have left (compare the Living here lens). Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Votanții la alegerea primarului ÷ alegătorii de pe listele secțiilor. Listele cuprind toți cei cu domiciliul în UAT, inclusiv cei care locuiesc în străinătate, așa că participarea e mică acolo de unde au plecat mulți (comparați cu lentila „Locuiesc aici”). Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Click a category to show only it": "Clic pe o categorie ca s-o vezi doar pe ea",
+  "Daily life": "Viața de zi cu zi",
+  "Births": "Nașteri",
+  "Natural change": "Spor natural",
+  "Migration abroad": "Migrație externă",
+  "Tourism": "Turism",
+  "Living space": "Suprafață locuibilă",
+  "Running water": "Apă curentă",
+  "Doctors": "Medici",
+  "Motorway": "Autostradă",
+  "National road": "Drum național",
+  "National parks": "Parcuri naționale",
+  "births a year per 1,000 residents": "nașteri pe an la 1.000 de locuitori",
+  "births − deaths a year per 1,000 residents": "nașteri − decese pe an la 1.000 de locuitori",
+  "immigrants − emigrants a year per 1,000 residents": "imigranți − emigranți pe an la 1.000 de locuitori",
+  "doctors per 1,000 residents": "medici la 1.000 de locuitori",
+  "litres a day per resident": "litri pe zi de locuitor",
+  "m² per resident": "m² pe locuitor",
+  "tourist nights per resident": "înnoptări turistice pe locuitor",
+  "Daily extract, as downloaded": "Extras zilnic, la data descărcării",
+  "Latest published year": "Ultimul an publicat",
+  "ODbL 1.0 (© OpenStreetMap contributors)": "ODbL 1.0 (© contributorii OpenStreetMap)",
+  "OpenStreetMap contributors, via Geofabrik": "Contributorii OpenStreetMap, prin Geofabrik",
+  ", OpenStreetMap contributors, via Geofabrik": ", contributorii OpenStreetMap, prin Geofabrik",
+  "Wikidata contributors (LMI codes from the Ministry of Culture's List of Historical Monuments)": "Contributorii Wikidata (coduri LMI din Lista monumentelor istorice a Ministerului Culturii)",
+  ", Wikidata contributors (LMI codes from the Ministry of Culture's List of Historical Monuments)": ", contributorii Wikidata (coduri LMI din Lista monumentelor istorice a Ministerului Culturii)",
+  "OpenStreetMap: Romania extract": "OpenStreetMap: extrasul pentru România",
+  "Wikidata: class-A historical monuments of Romania": "Wikidata: monumentele istorice de clasă A ale României",
+  "Wikidata: national parks of Romania": "Wikidata: parcurile naționale ale României",
+  "POP201D: live births by county and locality": "POP201D: născuți vii pe județe și localități",
+  "POP206D: deaths by county and locality": "POP206D: decedați pe județe și localități",
+  "POP309E: definitive emigrants by county and locality of departure": "POP309E: emigranți definitivi pe județe și localități de plecare",
+  "POP310E: definitive immigrants by county and locality of destination": "POP310E: imigranți definitivi pe județe și localități de destinație",
+  "TUR105H: overnight stays in tourist accommodation, by locality and month": "TUR105H: înnoptări în structuri de primire turistică, pe localități și luni",
+  "LOC103B: living floor area at the end of the year, by county and locality": "LOC103B: suprafața locuibilă la sfârșitul anului, pe județe și localități",
+  "GOS108A: drinking water distributed to consumers, by county and locality": "GOS108A: apa potabilă distribuită consumatorilor, pe județe și localități",
+  "SAN104B: medical staff by category and ownership, by county and locality": "SAN104B: personalul medico-sanitar pe categorii și forme de proprietate, pe județe și localități",
+  "Items that are a national park (Q46169) in Romania, with their coordinates.": "Elementele care sunt parc național (Q46169) în România, cu coordonatele lor.",
+  "Items with a class-A code (national and universal value) of the List of Historical Monuments (LMI, P1770), with coordinates, their World Heritage id (P757) and the number of Wikimedia sites with a page on them.": "Elementele cu un cod de clasă A (valoare națională și universală) din Lista monumentelor istorice (LMI, P1770), cu coordonate, codul UNESCO (P757) și numărul de site-uri Wikimedia care au o pagină despre ele.",
+  "The whole of Romania in OpenStreetMap. The map draws motorways, trunk and primary roads (highway=motorway, trunk, primary) and railways in use as main or branch lines (railway=rail, usage=main or branch, no service tag).": "Toată România din OpenStreetMap. Harta desenează autostrăzile, drumurile trunk și primare (highway=motorway, trunk, primary) și căile ferate folosite ca linii principale sau secundare (railway=rail, usage=main sau branch, fără eticheta service).",
+  "OpenStreetMap roads, sampled every 4 km and snapped to hex-centre links. Class 0: motorways (highway=motorway, the autostrăzi open to traffic); class 1: trunk and primary roads (national roads and expressways). Slip roads and roads under construction are left out.": "Drumuri din OpenStreetMap, eșantionate la fiecare 4 km și legate între centrele hexagoanelor. Clasa 0: autostrăzile deschise circulației (highway=motorway); clasa 1: drumurile trunk și primare (drumuri naționale și drumuri expres). Bretelele și drumurile în construcție sunt lăsate deoparte.",
+  "OpenStreetMap railways (railway=rail) used as main or branch lines, sampled every 4 km and snapped to hex-centre links; tier 0 is usage=main, tier 1 usage=branch. Sidings, yards and disused lines are left out.": "Căi ferate din OpenStreetMap (railway=rail) folosite ca linii principale sau secundare, eșantionate la fiecare 4 km și legate între centrele hexagoanelor; nivelul 0 este usage=main, nivelul 1 usage=branch. Liniile de garare, triajele și liniile dezafectate sunt lăsate deoparte.",
+  "Romania's 13 national parks, at their Wikidata point. Romania publishes no visitor counts by park, so they are ordered by name, not ranked.": "Cele 13 parcuri naționale ale României, în punctul lor din Wikidata. România nu publică numărul de vizitatori pe parc, așa că sunt ordonate după nume, nu clasate.",
+  "Deaths by the deceased's domicile, per locality and year. Read from TEMPO-Online (matrix POP206D) one county at a time.": "Decedații după domiciliul lor, pe localități și ani. Citit din TEMPO-Online (matricea POP206D), câte un județ odată.",
+  "Live births by the mother's domicile, per locality and year. Read from TEMPO-Online (matrix POP201D) one county at a time.": "Născuții vii după domiciliul mamei, pe localități și ani. Citit din TEMPO-Online (matricea POP201D), câte un județ odată.",
+  "Doctors working in public, mixed and private units at the end of the year, by the locality of the unit. Read from TEMPO-Online (matrix SAN104B) one county at a time.": "Medicii care lucrează în unități publice, mixte și private la sfârșitul anului, după localitatea unității. Citit din TEMPO-Online (matricea SAN104B), câte un județ odată.",
+  "Drinking water the public networks delivered to consumers in the year, for household use. Localities without a public water network are not listed. Read from TEMPO-Online (matrix GOS108A) one county at a time.": "Apa potabilă livrată consumatorilor de rețelele publice în cursul anului, pentru uz casnic. Localitățile fără rețea publică de apă nu apar. Citit din TEMPO-Online (matricea GOS108A), câte un județ odată.",
+  "Living floor area (arie desfășurată) of the housing stock at the end of the year, public and private. Read from TEMPO-Online (matrix LOC103B) one county at a time.": "Suprafața locuibilă (arie desfășurată) a fondului de locuințe la sfârșitul anului, publică și privată. Citit din TEMPO-Online (matricea LOC103B), câte un județ odată.",
+  "Nights spent by tourists in registered accommodation (hotels, guesthouses, campsites…) of ten beds or more, monthly; the twelve months of a year are added. Localities with no such accommodation are not listed. Read from TEMPO-Online (matrix TUR105H) one county at a time.": "Înnoptările turiștilor în structuri de primire înregistrate (hoteluri, pensiuni, campinguri…) de cel puțin zece locuri, lunar; se adună cele douăsprezece luni ale anului. Localitățile fără astfel de structuri nu apar. Citit din TEMPO-Online (matricea TUR105H), câte un județ odată.",
+  "People who gave up their domicile in Romania to settle abroad (definitive emigration), by the locality they left. Temporary emigration, by far the larger flow, is not in it. Read from TEMPO-Online (matrix POP309E) one county at a time.": "Persoanele care au renunțat la domiciliul din România pentru a se stabili în străinătate (emigrare definitivă), după localitatea părăsită. Emigrarea temporară, de departe fluxul mai mare, nu e inclusă. Citit din TEMPO-Online (matricea POP309E), câte un județ odată.",
+  "People who settled in Romania from abroad and took a domicile here, by locality. Read from TEMPO-Online (matrix POP310E) one county at a time.": "Persoanele venite din străinătate care și-au stabilit domiciliul în România, pe localități. Citit din TEMPO-Online (matricea POP310E), câte un județ odată.",
+  "Live births by the mother's domicile (the mean of 2023–2025, INS POP201D). Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Blank where INS lists no figure for the UAT. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Născuții vii după domiciliul mamei (media 2023–2025, INS POP201D). Raportat la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Gol unde INS nu are o cifră pentru UAT. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Live births minus deaths, both by domicile (the mean of 2023–2025, INS POP201D and POP206D). Below zero almost everywhere: Romania has more deaths than births. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Blank where INS lists no figure for the UAT. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Născuții vii minus decedații, ambii după domiciliu (media 2023–2025, INS POP201D și POP206D). Sub zero aproape peste tot: în România mor mai mulți oameni decât se nasc. Raportat la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Gol unde INS nu are o cifră pentru UAT. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Definitive immigrants minus definitive emigrants (the mean of 2023–2025, INS POP310E and POP309E): people who moved their legal domicile to or from abroad. Most Romanians abroad keep their domicile at home and are not in it, so this is the tip of emigration; the Living here lens shows the rest. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Blank where INS lists no figure for the UAT. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Imigranții definitivi minus emigranții definitivi (media 2023–2025, INS POP310E și POP309E): persoanele care și-au mutat domiciliul legal din sau în străinătate. Cei mai mulți români plecați își păstrează domiciliul acasă și nu apar aici, deci e doar vârful emigrării; lentila „Locuiesc aici” arată restul. Raportat la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Gol unde INS nu are o cifră pentru UAT. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Nights tourists spent in registered accommodation in 2025 (INS TUR105H, the twelve months added). Only places with ten beds or more report; a UAT without any is blank. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Înnoptările turiștilor în structuri de primire înregistrate în 2025 (INS TUR105H, cele douăsprezece luni adunate). Raportează doar structurile de cel puțin zece locuri; un UAT fără niciuna e gol. Raportat la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Living floor area of all homes at the end of 2025 (INS LOC103B). Empty homes count too, so places many have left look roomier than they live. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Blank where INS lists no figure for the UAT. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Suprafața locuibilă a tuturor locuințelor la sfârșitul lui 2025 (INS LOC103B). Se numără și locuințele goale, așa că locurile de unde au plecat mulți par mai spațioase decât trăiesc oamenii. Raportată la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Gol unde INS nu are o cifră pentru UAT. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Drinking water the public network delivered for household use in 2025 (INS GOS108A), per day. Blank where the UAT has no public water network: homes there rely on wells. Low values mean a network few homes are on yet. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Apa potabilă livrată de rețeaua publică pentru uz casnic în 2025 (INS GOS108A), pe zi. Gol unde UAT-ul nu are rețea publică de apă: acolo casele folosesc fântâni. Valorile mici arată o rețea la care sunt racordate încă puține case. Raportată la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "Doctors in public, mixed and private units at the end of 2025 (INS SAN104B), counted where the unit is: county hospitals make towns high, and a commune with no practice is blank. Per resident at the 2021 census (RPL2021), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Medicii din unități publice, mixte și private la sfârșitul lui 2025 (INS SAN104B), numărați unde e unitatea: spitalele județene ridică orașele, iar o comună fără cabinet e goală. Raportat la locuitorii de la recensământul din 2021 (RPL2021), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "The 20 class-A historical monuments (national and universal value, in the Ministry of Culture's List of Historical Monuments) with pages in the most Wikipedia editions and other Wikimedia sites: a measure of fame abroad, not of value. World Heritage sites are left out (drawn above), and so is a monument in a hex that already holds a wonder; at most 2 per UAT. Skipped by those limits: Arcul de Triumf din București, Marea Moschee din Constanța, Parcul Herăstrău, Catedrala Patriarhală din București, Muzeul Țăranului Român, Biserica Stavropoleos, Palatul C.E.C., Calea Victoriei, Catedrala Încoronării din Alba Iulia, Muzeul Național al Satului „Dimitrie Gusti”.": "Cele 20 de monumente istorice de clasă A (valoare națională și universală, din Lista monumentelor istorice a Ministerului Culturii) cu pagini în cele mai multe ediții Wikipedia și alte site-uri Wikimedia: o măsură a faimei în străinătate, nu a valorii. Siturile UNESCO sunt lăsate deoparte (apar mai sus), la fel un monument dintr-un hexagon care are deja un obiectiv; cel mult 2 într-un UAT. Lăsate deoparte din cauza acestor limite: Arcul de Triumf din București, Marea Moschee din Constanța, Parcul Herăstrău, Catedrala Patriarhală din București, Muzeul Țăranului Român, Biserica Stavropoleos, Palatul C.E.C., Calea Victoriei, Catedrala Încoronării din Alba Iulia, Muzeul Național al Satului „Dimitrie Gusti”.",
+  "Wonders follow published lists, none picked by hand: UNESCO's World Heritage List, Romania's 13 national parks and the class-A historical monuments with pages in the most Wikipedia editions (fame abroad, not value). No visitor counts by park or monument are published.": "Minunile urmează liste publicate, niciuna nu e aleasă de mână: Lista Patrimoniului Mondial UNESCO, cele 13 parcuri naționale ale României și monumentele istorice de clasă A cu pagini în cele mai multe ediții Wikipedia (faimă în străinătate, nu valoare). Nu se publică numărul de vizitatori pe parc sau monument.",
+  "Romania's World Heritage, national parks and great monuments, and the earthquakes of Vrancea.": "Patrimoniul mondial, parcurile naționale și marile monumente ale României, și cutremurele din Vrancea.",
+  "Hover a wonder to find it on the map; click to fly there. The 11 Romanian properties on UNESCO's World Heritage List, the 13 national parks and 20 class-A historical monuments, one point each.": "Treci peste o minune ca s-o găsești pe hartă; clic ca să zbori acolo. Cele 11 bunuri românești de pe Lista Patrimoniului Mondial UNESCO, cele 13 parcuri naționale și 20 de monumente istorice de clasă A, câte un punct.",
+  "Roads and rail are OpenStreetMap's: motorways, national roads and main and branch railways, snapped to the hexes. Smaller roads are left out, and OpenStreetMap is as current as its volunteers.": "Drumurile și căile ferate sunt din OpenStreetMap: autostrăzile, drumurile naționale și liniile de cale ferată principale și secundare, așezate pe hexagoane. Drumurile mai mici sunt lăsate deoparte, iar OpenStreetMap e la zi cât îl țin la zi voluntarii.",
+  "Population is the resident population at the 2021 census (RPL2021, 1 December 2021), from INS's own table of every UAT (table 1.22); UATs, counties and Romania add up exactly to INS's totals.": "Populația este populația rezidentă la recensământul din 2021 (RPL2021, 1 decembrie 2021), din tabelul INS cu fiecare UAT (tabelul 1.22); UAT-urile, județele și România dau exact totalurile INS.",
+  "© EuroGeographics for the administrative boundaries": "© EuroGeographics pentru limitele administrative",
+  "© OpenStreetMap contributors": "© contributorii OpenStreetMap",
+  "registered unemployed ÷ labour resources": "șomeri înregistrați ÷ resurse de muncă",
+  "1 December 2021 (definitive results)": "1 decembrie 2021 (rezultate definitive)",
+  "County GDP in 2024 (Eurostat, current prices) ÷ its average population that year (Eurostat nama_10r_3popgdp, the one its own per-person figures use), one value per county. Counted where the work is done, so Ilfov's and Bucharest's commuters raise Bucharest's figure. Lei are converted at the ECB's 2024 average rate, 1 € = 4.9746 lei, the one Eurostat uses (1 lei ≈ 0.2010 €). Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "PIB-ul județului în 2024 (Eurostat, prețuri curente) ÷ populația lui medie din acel an (Eurostat nama_10r_3popgdp, cea folosită de cifrele pe locuitor ale Eurostat), o singură valoare pe județ. Socotit acolo unde se face munca, așa că navetiștii din Ilfov și București ridică cifra Bucureștiului. Leii sunt convertiți la cursul mediu BCE din 2024, 1 € = 4,9746 lei, cel folosit de Eurostat (1 leu ≈ 0,2010 €). Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afară sunt desenate cu culorile de la capete.",
+  "Wikidata: Romanian UATs": "Wikidata: UAT-urile României",
+  "Every item with a SIRUTA code (P843) that is a commune, town or municipality of Romania; its Romanian label, county (P131) and coordinates (P625).": "Fiecare element cu cod SIRUTA (P843) care este o comună, un oraș sau un municipiu din România; eticheta lui românească, județul (P131) și coordonatele (P625).",
+  "GDP, gross value added and average population by NUTS 3 region (nama_10r_3gdp, nama_10r_3gva, nama_10r_3popgdp)": "PIB, valoarea adăugată brută și populația medie pe regiuni NUTS 3 (nama_10r_3gdp, nama_10r_3gva, nama_10r_3popgdp)",
+  "Regional accounts transmitted by INS: GDP at current market prices and gross value added at basic prices by NACE Rev.2 A*10 industries, in million euros. INS reports in lei; Eurostat converts at the ECB's annual average exchange rate (ert_bil_eur_a), and the build checks that GDP in lei ÷ GDP in euros equals that rate. GDP per person divides by the average population of the GDP's year (nama_10r_3popgdp), the one Eurostat's own EUR_HAB figures use; towns have no per-person GDP, since theirs is an estimate by where people work.": "Conturile regionale transmise de INS: PIB la prețuri curente de piață și valoarea adăugată brută la prețuri de bază pe ramurile NACE Rev.2 A*10, în milioane de euro. INS raportează în lei; Eurostat convertește la cursul mediu anual BCE (ert_bil_eur_a), iar construcția hărții verifică dacă PIB-ul în lei ÷ PIB-ul în euro este egal cu acel curs. PIB-ul pe locuitor împarte la populația medie a anului PIB-ului (nama_10r_3popgdp), cea folosită de cifrele EUR_HAB ale Eurostat; orașele nu au PIB pe locuitor, fiindcă al lor e o estimare după locul de muncă.",
+  "Nicolae Ștefănuță (independent) (EU)": "Nicolae Ștefănuță (independent, europarlamentare)",
+  "Nicolae Ștefănuță's share of the valid votes in the European Parliament election. An independent candidate, elected with 3.08% nationally. Results of 9 June 2024 (AEP final reports, via Code for Romania's copy), in the UAT that covers most of the hex. Colours span the 2nd–98th percentile of hexes; values beyond are drawn at the end colours.": "Ponderea lui Nicolae Ștefănuță în voturile valabil exprimate la alegerile europarlamentare. Candidat independent, ales cu 3,08% la nivel național. Rezultatele din 9 iunie 2024 (procesele-verbale finale AEP, din copia Code for Romania), în UAT-ul care acoperă cea mai mare parte a hexagonului. Culorile acoperă percentilele 2–98 ale hexagoanelor; valorile din afara lor sunt desenate cu culorile de la capete.",
+  "RPL2021 table 1.22: resident population by county, municipality, town, commune and village": "RPL2021 tabelul 1.22: populația rezidentă pe județe, municipii, orașe, comune și sate",
+  "The resident population at the 2021 census, from INS's own table. Its UAT rows (the villages indented under each UAT are skipped) are joined by SIRUTA code; the build stops unless every UAT has a figure, every county adds up to its row and Romania to the national total.": "Populația rezidentă la recensământul din 2021, din tabelul INS. Rândurile UAT-urilor (satele de sub fiecare UAT sunt sărite) sunt legate prin codul SIRUTA; construcția hărții se oprește dacă un UAT nu are cifră, dacă un județ nu dă exact rândul lui sau România totalul național.",
+  "© EuroGeographics for the administrative boundaries. GISCO's terms: non-commercial use only, with this notice on the map and its opening page": "© EuroGeographics pentru limitele administrative. Condițiile GISCO: doar utilizare necomercială, cu această mențiune pe hartă și pe pagina ei de deschidere",
+  "Residents at the 2021 census (INS, RPL2021 table 1.22).": "Locuitorii de la recensământul din 2021 (INS, RPL2021 tabelul 1.22).",
+  "Population of UATs, towns, counties and Romania": "Populația UAT-urilor, orașelor, județelor și a României",
+  "Every per-resident figure": "Fiecare cifră pe locuitor"
+ },
+ "patterns": [
+  [
+   "^((?:\\p{RI}\\p{RI}|🌍|🌏|🌐|⚡|🚆|🏴\\S*) .+)$",
+   "$1"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) births a year per 1,000 residents$",
+   "$1 nașteri pe an la 1.000 de locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) births − deaths a year per 1,000 residents$",
+   "$1 nașteri − decese pe an la 1.000 de locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) immigrants − emigrants a year per 1,000 residents$",
+   "$1 imigranți − emigranți pe an la 1.000 de locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) doctors per 1,000 residents$",
+   "$1 medici la 1.000 de locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) tourist nights per resident$",
+   "$1 înnoptări turistice pe locuitor"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m² per resident$",
+   "$1 m² pe locuitor"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) litres a day per resident$",
+   "$1 litri pe zi de locuitor"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) Wikipedia editions$",
+   "$1 ediții Wikipedia"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) park units$",
+   "$1 parcuri"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) landmarks$",
+   "$1 monumente"
+  ],
+  [
+   "^Open (.+) \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "Deschide $1 ($2)"
+  ],
+  [
+   "^Open (.+) in the City View$",
+   "Deschide $1 în vederea orașului"
+  ],
+  [
+   "^Open (.+) in the City View: its metro on the map, citizens, economy, workforce, resources and peers$",
+   "Deschide $1 în vederea orașului: orașul pe hartă, cetățenii, economia, forța de muncă, resursele și orașele asemănătoare"
+  ],
+  [
+   "^Open advisor: (.+?)(?: \\((.+)\\))?$",
+   "Deschide sfetnicul: {1}"
+  ],
+  [
+   "^Open the (.+) advisor: charts, tables and the map linked together$",
+   "Deschide sfetnicul {1}: grafice, tabele și harta, legate între ele"
+  ],
+  [
+   "^Click to open (.+)$",
+   "Clic pentru a deschide $1"
+  ],
+  [
+   "^Fly to (.+)$",
+   "Zboară la $1"
+  ],
+  [
+   "^Sort by (.+)$",
+   "Sortează după {1}"
+  ],
+  [
+   "^Location quotient: this share is ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× Romania's share$",
+   "Coeficient de localizare: ponderea aceasta este de $1× cea a României"
+  ],
+  [
+   "^Location quotient: the metro's share of jobs in these industries is ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× the national share\\.$",
+   "Coeficient de localizare: ponderea locurilor de muncă ale orașului în aceste ramuri este de $1× cea națională."
+  ],
+  [
+   "^Share of jobs is ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× the national share$",
+   "Ponderea locurilor de muncă este de $1× cea națională"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) – ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) UATs$",
+   "$1 – $2: $3 UAT-uri"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) on (\\d{4})$",
+   "$1 față de $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) workers$",
+   "$1 lucrători"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of the town$",
+   "$1 din oraș"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of the (([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)) employed$",
+   "$1 din cei $2 ocupați"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of all jobs$",
+   "$1 din toate locurile de muncă"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of residents$",
+   "$1 din locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of people$",
+   "$1 din oameni"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of the land$",
+   "$1 din teren"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of the employed$",
+   "$1 din populația ocupată"
+  ],
+  [
+   "^GDP ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "PIB $1"
+  ],
+  [
+   "^#(\\d+) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "locul $1 din $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "$1 din $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) metros · ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people$",
+   "$1 din $2 orașe · $3 oameni"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) /km²$",
+   "$1 /km²"
+  ],
+  [
+   "^≤ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) /km²$",
+   "≤ $1 /km²"
+  ],
+  [
+   "^≥ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) /km²$",
+   "≥ $1 /km²"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) mapped$",
+   "$1 cartografiate"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) sites?$",
+   "$1 amplasamente"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) mapped · ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) (MW|GW) · measured in (MW|GW)$",
+   "$1 cartografiate · $2 $3 · măsurate în $4"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) mapped sites · ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) (MW|GW) of mapped generating capacity\\. Click one to fly there\\.$",
+   "$1 amplasamente cartografiate · $2 $3 putere instalată cartografiată. Clic pe unul pentru a zbura acolo."
+  ],
+  [
+   "^inscribed (\\d{4})$",
+   "înscris în $1"
+  ],
+  [
+   "^since (\\d{4})$",
+   "din $1"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) quakes M4\\+ since (\\d{4})$",
+   "$1 cutremure M4+ din $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) magnitude$",
+   "magnitudine $1"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) years$",
+   "$1 ani"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) lei a month$",
+   "$1 lei pe lună"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) euros per resident$",
+   "$1 euro pe locuitor"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees per 1,000 residents$",
+   "$1 angajați la 1.000 de locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) per 1,000 residents \\((\\d{4})\\)$",
+   "$1 la 1.000 de locuitori ($2)"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) per person$",
+   "$1 pe locuitor"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) per person \\(GDP ÷ residents\\)$",
+   "$1 pe locuitor (PIB ÷ locuitori)"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) points · drag to select$",
+   "$1 puncte · trage pentru a selecta"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) UATs$",
+   "$1 UAT-uri"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people$",
+   "$1 oameni"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) hexes$",
+   "$1 hexagoane"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) hex$",
+   "$1 hexagon"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) t$",
+   "$1 t"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) (MW|GW|MB|km|m)$",
+   "$1 $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) in Romania\\.$",
+   "$1 în România."
+  ],
+  [
+   "^(Under 15|15–34|35–64|65\\+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) in Romania\\.$",
+   "{1}: $2 în România."
+  ],
+  [
+   "^City View: (.+)$",
+   "Vederea orașului: $1"
+  ],
+  [
+   "^City: (.+)$",
+   "Oraș: $1"
+  ],
+  [
+   "^County: (.+)$",
+   "Județ: $1"
+  ],
+  [
+   "^Highest: (.+)$",
+   "Cel mai mare: $1"
+  ],
+  [
+   "^Lowest: (.+)$",
+   "Cel mai mic: $1"
+  ],
+  [
+   "^Median: (.+)$",
+   "Median: $1"
+  ],
+  [
+   "^Hex map of Romania, showing terrain, (.+) selected$",
+   "Harta hexagonală a României, cu relieful, $1 selectat"
+  ],
+  [
+   "^Hex map of Romania, coloured by the (.+) lens$",
+   "Harta hexagonală a României, colorată după lentila {1}"
+  ],
+  [
+   "^Highlight a range of (.+) values\\. Hover or drag; arrow keys move the highlight, Escape clears it\\.$",
+   "Evidențiază un interval de valori pentru {1}. Treci cu mouse-ul sau trage; săgețile mută evidențierea, Escape o șterge."
+  ],
+  [
+   "^Related map: (.+)$",
+   "Hartă înrudită: {1}"
+  ],
+  [
+   "^Scatter plot of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) points: (.+) against (.+)$",
+   "Grafic de dispersie cu $1 puncte: {2} față de {3}"
+  ],
+  [
+   "^Histogram of (.+)$",
+   "Histograma: $1"
+  ],
+  [
+   "^All ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) maps: pick any country on the world map$",
+   "Toate cele $1 hărți: alege orice țară de pe harta lumii"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) community maps available$",
+   "$1 hărți ale comunității disponibile"
+  ],
+  [
+   "^Map layers \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) on\\)$",
+   "Straturi ale hărții ($1 din $2 active)"
+  ],
+  [
+   "^Columns \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "Coloane ($1)"
+  ],
+  [
+   "^Show all ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "Arată toate cele $1"
+  ],
+  [
+   "^Top ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) ports\\.$",
+   "Primele $1 din $2 porturi."
+  ],
+  [
+   "^and ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) more\\.$",
+   "și încă $1."
+  ],
+  [
+   "^Ranks among ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) municipalities and towns$",
+   "Locul între cele $1 municipii și orașe"
+  ],
+  [
+   "^(GDP|GDP / person|Population): #(\\d+) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) municipalities and towns \\(1 = highest\\)$",
+   "{1}: locul $2 din $3 municipii și orașe (1 = cel mai mare)"
+  ],
+  [
+   "^Growth: #(\\d+) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) \\(1 = fastest growing\\)$",
+   "Creștere: locul $1 din $2 (1 = cea mai rapidă creștere)"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of all jobs · GDP ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "$1 din toate locurile de muncă · PIB $2"
+  ],
+  [
+   "^Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "România $1"
+  ],
+  [
+   "^×([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) Romania$",
+   "×$1 România"
+  ],
+  [
+   "^▼ Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "▼ România $1"
+  ],
+  [
+   "^▲ Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "▲ România $1"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of residents · Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "$1 din locuitori · România $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) since (\\d{4})$",
+   "$1 din $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) since (\\d{4}) \\((.+)\\)$",
+   "$1 din $2 ({3})"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employed in (\\d{4}), ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of residents then$",
+   "$1 ocupați în $2, $3 din locuitorii de atunci"
+  ],
+  [
+   "^people in (\\d{4})$",
+   "oameni în $1"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employed in (\\d{4})$",
+   "$1 ocupați în $2"
+  ],
+  [
+   "^Each figure ≈ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) registered residents$",
+   "Fiecare figură ≈ $1 locuitori cu domiciliul"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) in all$",
+   "$1 în total"
+  ],
+  [
+   "^median age ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) \\(Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "vârsta mediană $1 (România $2)"
+  ],
+  [
+   "^Population change (\\d{4})–(\\d{4}), (.+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) \\(Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "Schimbarea populației $1–$2, {3}: $4 (România $5)"
+  ],
+  [
+   "^Population change (\\d{4})–(\\d{4}), (.+)\\. Romania: ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "Schimbarea populației $1–$2, {3}. România: $4"
+  ],
+  [
+   "^Generations: (.+)$",
+   "Generații: $1"
+  ],
+  [
+   "^(\\d+) of 10 (Under 15|15–34|35–64|65\\+)$",
+   "$1 din 10 {2}"
+  ],
+  [
+   "^About 1 in ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people in the labour force is out of work$",
+   "Cam 1 din $1 oameni din forța de muncă nu are de lucru"
+  ],
+  [
+   "^Counties range from ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) to ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "Județele variază între $1 și $2"
+  ],
+  [
+   "^National report · (\\d{4})$",
+   "Raport național · $1"
+  ],
+  [
+   "^National report · (\\d{4}) Census$",
+   "Raport național · recensământul din $1"
+  ],
+  [
+   "^Yields · (\\d{4}), GDP (\\d{4})$",
+   "Randamente · $1, PIB $2"
+  ],
+  [
+   "^Industries · where people work, (\\d{4})$",
+   "Ramuri · unde lucrează oamenii, $1"
+  ],
+  [
+   "^Top industries · where people work, (\\d{4})$",
+   "Ramurile principale · unde lucrează oamenii, $1"
+  ],
+  [
+   "^Biggest cities · (\\d{4})$",
+   "Cele mai mari orașe · $1"
+  ],
+  [
+   "^Population (\\d{4})$",
+   "Populația $1"
+  ],
+  [
+   "^GDP (\\d{4})$",
+   "PIB $1"
+  ],
+  [
+   "^GDP \\((\\d{4})\\)$",
+   "PIB ($1)"
+  ],
+  [
+   "^Growth (\\d{4})–(\\d{4})$",
+   "Creștere $1–$2"
+  ],
+  [
+   "^Change (\\d{4})–(\\d{4}):?$",
+   "Schimbare $1–$2"
+  ],
+  [
+   "^Population change (\\d{4})–(\\d{4})$",
+   "Schimbarea populației $1–$2"
+  ],
+  [
+   "^Unemployment \\((\\d{4})\\)$",
+   "Șomaj ($1)"
+  ],
+  [
+   "^Employed residents \\((\\d{4})\\)$",
+   "Populație ocupată ($1)"
+  ],
+  [
+   "^Employees ≈ \\((\\d{4})\\)$",
+   "Angajați ≈ ($1)"
+  ],
+  [
+   "^OTP boardings (\\d{4})$",
+   "Îmbarcări OTP $1"
+  ],
+  [
+   "^(\\w{3}) boardings (\\d{4})$",
+   "Îmbarcări $1 $2"
+  ],
+  [
+   "^Eurostat, goods handled (\\d{4})$",
+   "Eurostat, mărfuri operate $1"
+  ],
+  [
+   "^Eurostat, passengers (\\d{4})$",
+   "Eurostat, pasageri $1"
+  ],
+  [
+   "^Year (\\d{4}), current euros$",
+   "Anul $1, euro curenți"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of GDP \\((\\d{4})\\)$",
+   "$1 din PIB ($2)"
+  ],
+  [
+   "^Romania: ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of employees \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people\\) work in (.+)\\.$",
+   "România: $1 dintre angajați ($2 oameni) lucrează în {3}."
+  ],
+  [
+   "^Romania: ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of employed residents \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people\\) work in (.+)\\.$",
+   "România: $1 din populația ocupată ($2 oameni) lucrează în {3}."
+  ],
+  [
+   "^How the ≈ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees of the town's units \\((\\d{4})\\) split by industry\\.$",
+   "Cum se împart pe ramuri cei ≈ $1 angajați ai unităților din oraș ($2)."
+  ],
+  [
+   "^≈ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees \\((.+)\\)$",
+   "≈ $1 angajați ({2})"
+  ],
+  [
+   "^City type: (.+)$",
+   "Tipul orașului: {1}"
+  ],
+  [
+   "^No mapped power site: (.+)\\.$",
+   "Niciun amplasament energetic cartografiat: $1."
+  ],
+  [
+   "^TPP (.+)$",
+   "CTE $1"
+  ],
+  [
+   "^HPP (.+)$",
+   "CHE $1"
+  ],
+  [
+   "^NPP (.+)$",
+   "CNE $1"
+  ],
+  [
+   "^WPP (.+)$",
+   "Parcul eolian $1"
+  ],
+  [
+   "^: (\\d+) hex links ·$",
+   ": $1 legături între hexagoane ·"
+  ],
+  [
+   "^: ([\\d,]+) hex links$",
+   ": $1 legături între hexagoane"
+  ],
+  [
+   "^\\(share of the hex's land\\)\\. Together the ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) hexes hold about ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people by that estimate\\.$",
+   "(ponderea din terenul hexagonului). Împreună, cele $1 hexagoane au circa $2 oameni după această estimare."
+  ],
+  [
+   "^· ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people \\((\\d{4})\\)$",
+   "· $1 oameni ($2)"
+  ],
+  [
+   "^· ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) hexes$",
+   "· $1 hexagoane"
+  ],
+  [
+   "^· ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) hex$",
+   "· $1 hexagon"
+  ],
+  [
+   "^· ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m deep$",
+   "· $1 m adâncime"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) MB$",
+   "$1 MB"
+  ],
+  [
+   "^Scale: (linear|log), (\\S+)–(\\S+?)(?: (.+))?$",
+   "Scară: {1}, $2–$3 {4}"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) on (\\d{4})$",
+   "$1 față de $2"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employed in (\\d{4})$",
+   "$1 ocupați în $2"
+  ],
+  [
+   "^of employees \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people\\) work in (.+)\\.$",
+   "dintre angajați ($1 oameni) lucrează în {2}."
+  ],
+  [
+   "^of employed residents \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) people\\) work in (.+)\\.$",
+   "din populația ocupată ($1 oameni) lucrează în {2}."
+  ],
+  [
+   "^The industry produces ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of GDP \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), (\\d{4}), at basic prices\\)$",
+   "Ramura produce $1 din PIB ($2, $3, la prețuri de bază)"
+  ],
+  [
+   "^These industries produce ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of GDP \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), (\\d{4}), at basic prices\\)$",
+   "Aceste ramuri produc $1 din PIB ($2, $3, la prețuri de bază)"
+  ],
+  [
+   "^Top ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) ports in Eurostat's main-ports table \\(tonnes\\)\\.$",
+   "Primele $1 din $2 porturi din tabelul Eurostat al porturilor principale (tone)."
+  ],
+  [
+   "^Rank among the ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) mapped counties \\(1 = largest\\)$",
+   "Locul între cele $1 județe de pe hartă (1 = cel mai mare)"
+  ],
+  [
+   "^Ranks are among all ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) municipalities and towns on the map\\.$",
+   "Locurile sunt între toate cele $1 municipii și orașe de pe hartă."
+  ],
+  [
+   "^Ranks are among the ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) mapped regions \\(1 = largest\\)\\.$",
+   "Locurile sunt între cele $1 județe de pe hartă (1 = cel mai mare)."
+  ],
+  [
+   "^Related measure, not this total: (.+)\\.$",
+   "Măsură înrudită, nu acest total: {1}."
+  ],
+  [
+   "^The country is cut into (\\d+)×(\\d+) hexes, each ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) km corner to corner\\.$",
+   "Țara e împărțită în $1×$2 hexagoane, fiecare de $3 km de la un colț la celălalt."
+  ],
+  [
+   "^Trees are the largest class; mean elevation (below|above) ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m\\.$",
+   "Copacii sunt clasa cea mai mare; altitudinea medie {1} $2 m."
+  ],
+  [
+   "^Trees are the largest class; mean elevation ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)–([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m\\.$",
+   "Copacii sunt clasa cea mai mare; altitudinea medie între $1 și $2 m."
+  ],
+  [
+   "^Mean height ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m or more \\(alpine\\)\\.$",
+   "Altitudinea medie de $1 m sau mai mult (alpin)."
+  ],
+  [
+   "^Mean height ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m or more, or spread ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m or more\\.$",
+   "Altitudinea medie de $1 m sau mai mult, ori diferența de nivel de $2 m sau mai mult."
+  ],
+  [
+   "^Mean height under ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m and spread under ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) m\\.$",
+   "Altitudinea medie sub $1 m și diferența de nivel sub $2 m."
+  ],
+  [
+   "^Share of the hex's (\\d+) Sentinel-2 land samples that are (.+)\\.$",
+   "Ponderea din cele $1 eșantioane Sentinel-2 de uscat ale hexagonului care sunt {2}."
+  ],
+  [
+   "^Built-up is at least ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) of the hex's land samples\\.$",
+   "Construitul reprezintă cel puțin $1 din eșantioanele de uscat ale hexagonului."
+  ],
+  [
+   "^Cropland ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), Forest ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), Grassland ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), Built-up ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?), Wetland$",
+   "Teren arabil $1, pădure $2, pajiști $3, construit $4, zone umede"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) on (\\d{4}) ·$",
+   "$1 față de $2 ·"
+  ],
+  [
+   "^×([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) Romania ·$",
+   "×$1 România ·"
+  ],
+  [
+   "^((?:(?! · ).)+)'s share$",
+   "ponderea din {1}"
+  ],
+  [
+   "^· (.+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× Romania's share of employees\\. ≈ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees \\((.+)\\)\\.$",
+   "· {1}: $2× ponderea angajaților din România. ≈ $3 angajați ({4})."
+  ],
+  [
+   "^Employees of the town's units, all industries \\(≈; (.+)\\)\\.$",
+   "Angajații unităților din oraș, toate ramurile (≈; {1})."
+  ],
+  [
+   "^The city's badge: named after its strongest district, by its speciality when one is at least ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× Romania's share of workers \\((.+)\\)\\. Blank: no district passes \\(a diversified economy\\)\\.$",
+   "Insigna orașului: poartă numele celui mai puternic cartier, după specialitatea lui când una are cel puțin $1× ponderea României în lucrători ({2}). Gol: niciun cartier nu trece regula (o economie diversificată)."
+  ],
+  [
+   "^([A-Z]{1,2})$",
+   "$1"
+  ],
+  [
+   "^((?:OTP|CLJ|IAS|TSR|SCV|SBZ|CRA|BCM|OMR|TGM|ARW|BAY|BBU|GHV|CND|CSB|SUJ|TCE) .+)$",
+   "$1"
+  ],
+  [
+   "^★ (.+)$",
+   "★ $1"
+  ],
+  [
+   "^Functional urban area (.+?)( \\d{4})?$",
+   "Zona urbană funcțională $1$2"
+  ],
+  [
+   "^(\\d[\\d,]*) UATs \\((.+)\\)$",
+   "$1 UAT-uri ($2)"
+  ],
+  [
+   "^the town holds (.+)$",
+   "orașul are $1"
+  ],
+  [
+   "^(\\d[\\d,]*) employees$",
+   "$1 salariați"
+  ],
+  [
+   "^The town and the UATs from which at least 15% of the employed commute to it \\(Eurostat, (.+?)\\)\\. Residents at the 2021 census; change by domicile; employees by workplace \\(INS FOM104D\\)\\.$",
+   "Orașul și UAT-urile din care cel puțin 15% dintre persoanele ocupate fac naveta spre el (Eurostat, $1). Locuitori la recensământul din 2021; evoluția după domiciliu; salariați după locul de muncă (INS FOM104D)."
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) residents$",
+   "$1 locuitori"
+  ],
+  [
+   "^([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees in (\\d{4})$",
+   "$1 salariați în $2"
+  ],
+  [
+   "^((?:(?! · ).)+) \\((\\d[\\d,]*) hexes\\)$",
+   "{1} ($2 hexagoane)"
+  ],
+  [
+   "^((?:(?! · ).)+) categories: click one to show only it$",
+   "Categoriile {1}: clic pe una ca s-o vezi doar pe ea"
+  ],
+  [
+   "^Showing only ((?:(?! · ).)+)$",
+   "Doar {1}"
+  ],
+  [
+   "^((?:(?! · ).)+):$",
+   "{1}:"
+  ],
+  [
+   "^Open (.+)$",
+   "Deschide $1"
+  ],
+  [
+   "^((?:(?! · ).)+) selected\\.$",
+   "$1 selectat."
+  ],
+  [
+   "^((?:(?! · ).)+) selected\\. (.+)$",
+   "$1 selectat. $2"
+  ],
+  [
+   "^((?:(?! · ).)+) metro on the map$",
+   "$1 pe hartă"
+  ],
+  [
+   "^((?:(?! · ).)+) and its peers$",
+   "$1 și orașele asemănătoare"
+  ],
+  [
+   "^((?:(?! · ).)+): use the arrow keys to move between rows and Enter to open one$",
+   "{1}: folosește săgețile pentru a te muta între rânduri și Enter pentru a deschide unul"
+  ],
+  [
+   "^((?:(?! · ).)+) lens$",
+   "Lentila {1}"
+  ],
+  [
+   "^((?:(?! · ).)+) \\((\\d{4}) Census\\): (.+)\\. Open the report$",
+   "{1} (recensământul din $2): $3. Deschide raportul"
+  ],
+  [
+   "^((?:(?! · ).)+) \\((\\d{4})\\): (.+)\\. Open the report$",
+   "{1} ($2): $3. Deschide raportul"
+  ],
+  [
+   "^((?:(?! · ).)+) \\((\\d{4})\\): (.+)\\. Click for the report\\.$",
+   "{1} ($2): {3} Clic pentru raport."
+  ],
+  [
+   "^((?:(?! · ).)+) \\((\\d{4}) Census\\): (.+)\\. Click for the report\\.$",
+   "{1} (recensământul din $2): {3} Clic pentru raport."
+  ],
+  [
+   "^((?:(?! · ).)+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) \\(Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "{1}: $2 (România $3)"
+  ],
+  [
+   "^((?:(?! · ).)+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "{1}: $2 ($3)"
+  ],
+  [
+   "^((?:(?! · ).)+) ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)$",
+   "{1} $2"
+  ],
+  [
+   "^((?:(?! · ).)+): ≈ ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?) employees work here \\(([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?); Romania ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)\\)$",
+   "{1}: ≈ $2 angajați lucrează aici ($3; România $4)"
+  ],
+  [
+   "^((?:(?! · ).)+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× Romania's share of employees$",
+   "{1}: $2× ponderea angajaților din România"
+  ],
+  [
+   "^((?:(?! · ).)+): ([−+\\-]?(?:[€$]\\s?)?\\d[\\d,.]*(?:\\s?[KMBT])?%?)× Romania's share of employees \\((.+)\\)$",
+   "{1}: $2× ponderea angajaților din România ({3})"
+  ],
+  [
+   "^((?:(?! · ).)+) \\(oraș\\), (.+)$",
+   "$1 (oraș), $2"
+  ],
+  [
+   "^((?:(?! · ).)+) \\(municipiu\\), (.+)$",
+   "$1 (municipiu), $2"
+  ],
+  [
+   "^((?:(?! · ).)+) · since (\\d{4})$",
+   "{1} · din $2"
+  ],
+  [
+   "^((?:(?! · ).)+) International\\s+Airport$",
+   "Aeroportul Internațional {1}"
+  ],
+  [
+   "^((?:(?! · ).)+) \\(v(.+)\\)$",
+   "{1} (v$2)"
+  ],
+  [
+   "^((?:(?! · ).)+): share of people by age \\((.+)\\)\\. (.+)$",
+   "{1}: ponderea în oameni după vârstă ({2}). {3}"
+  ]
+ ],
+ "numbers": {
+  "decimal": ",",
+  "group": ".",
+  "units": {
+   "K": "mii",
+   "M": "mil.",
+   "B": "mld.",
+   "T": "mii mld."
+  }
+ }
+}

@@ -59,11 +59,17 @@ export async function mount(ctx) {
       ? { label: "Disasters", value: int(dis.cdd.national.events), sub: `${dis.cdd.years?.join("–") || ""} · ${money(dis.cdd.national.cost_cad)}` }
       : dis?.noaa?.national
         ? { label: "$1B+ disasters", value: int(dis.noaa.national.events), sub: `${dis.noaa.years?.join("–") || ""} · ${money(dis.noaa.national.cost_usd)}` }
-        : { label: txt("advisor.culture.faith_tile_label"), value: fin(adherents) ? `${adherents.toFixed(0)} / 100` : "–", sub: txt("advisor.culture.faith_tile_sub") };
+        : fin(adherents) || lensFaith ? { label: txt("advisor.culture.faith_tile_label"), value: fin(adherents) ? `${adherents.toFixed(0)} / 100` : "–", sub: txt("advisor.culture.faith_tile_sub") }
+          : null; // no disaster records and no faith figures (Romania): no third tile
     tileEl.innerHTML = tiles([
-      { label: "Wonders", value: int(wonders.length), sub: (() => { const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length; return `${byRule("national_park", "park_unit")} park units · ${byRule("research_university")} universities · ${byRule("landmark")} landmarks${byRule("world_heritage") ? ` · ${byRule("world_heritage")} World Heritage` : ""}`; })() },
+      { label: "Wonders", value: int(wonders.length), sub: (() => {
+        // Only the kinds the edition has (Romania's wonders are all World Heritage).
+        const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length;
+        return [[byRule("national_park", "park_unit"), "park units"], [byRule("research_university"), "universities"], [byRule("landmark"), "landmarks"], [byRule("world_heritage"), "World Heritage"]]
+          .filter(([k]) => k).map(([k, label]) => `${k} ${label}`).join(" · ");
+      })() },
       ...(won?.national?.park_visits != null ? [{ label: "Park visits", value: count3(won.national.park_visits), sub: txt("advisor.culture.park_visits_sub", { year: won.national.park_visits_year || "" }) }] : []),
-      third,
+      ...(third ? [third] : []),
     ]);
   };
   drawTiles(null);
@@ -79,6 +85,9 @@ export async function mount(ctx) {
       ...(lensTrad ? [{ value: "trad", label: "Tradition", lens: () => "faith_tradition" }] : []),
       ...(lensAmen ? [{ value: "amen", label: "Amenities", lens: () => "amenities" }] : []),
       ...(lensDis ? [{ value: "dis", label: "Disasters", lens: () => "disasters" }] : []),
+      // An edition's own hazard lenses (Romania: earthquakes).
+      ...[...(app.lensById?.values() || [])].filter((l) => l.group === "hazards" && l.id !== "disasters")
+        .map((l) => ({ value: `hz_${l.id}`, label: l.name, lens: () => l.id })),
     ],
   });
 
@@ -226,7 +235,7 @@ export async function mount(ctx) {
   // The disaster records arrive after the rest of the dashboard is up (the view may be gone by then).
   disastersP.then((dis) => {
     if (!active()) return;
-    if (dSec && !dis) dSec.innerHTML = `<p class="adv-empty">disasters.json is not built.</p>`;
+    if (dSec && !dis) dSec.closest("section")?.remove(); // no disaster records for this edition: the caveats say what stands in
     else if (dSec) drawDisasters(dis);
     drawTiles(dis);
     drawSources(dis);

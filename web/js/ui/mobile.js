@@ -93,7 +93,8 @@ export function initMobile({ app } = {}) {
     const gap = parseFloat(cs.columnGap) || 0;
     const avail = bar.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
     let rest = gap; // the spacer between the switcher and Search takes a gap of its own
-    for (const el of [searchBox, menuBtn]) if (el) rest += el.offsetWidth + gap;
+    // Search, the language switch where the edition has one (app/locale.js) and the menu button.
+    for (const el of [searchBox, document.getElementById("btn-lang"), menuBtn]) if (el) rest += el.offsetWidth + gap;
     if (!world) return;
     // Anything else the row shows keeps its size: the map's star button (ext/ports), which a phone shows in place of
     // the stars.

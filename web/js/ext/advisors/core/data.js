@@ -9,7 +9,7 @@ import { edition, TEXT } from "../../../app/edition.js";
 import { CURRENCY, LABEL_YEARS, NATION, TERMS, defaults, txt } from "../../../app/text.js";
 import { unemploymentYear } from "../../../app/years.js";
 import { fin, ratio } from "./util.js";
-import { isMoney } from "../../../format.js";
+import { gdpPeople, isMoney } from "../../../format.js";
 import { frameBox } from "./frame.js";
 
 const COUNTY_LENS = {
@@ -45,6 +45,7 @@ defaults({
   "fields.rent": "Median rent per month ({vintage}).",
   "fields.home_value": "Median home value ({vintage}).",
   "fields.unemployment": "Unemployed ÷ labour force ({vintage}).",
+  "fields.unemployment_unit": "unemployed ÷ labour force",
   "fields.unemployment_census": "Unemployed ÷ labour force in the census, for every area.",
   "fields.land_source": "land cover",
   "fields.energy": "Capacity of the power sites mapped as resources: not the total generating capacity.",
@@ -52,6 +53,8 @@ defaults({
   "fields.area_bachelors": "Adults 25+ with a bachelor's degree or higher: the area's own census figure.",
   "fields.division_metro": "The city area the division belongs to, if any.",
   "fields.census_workers": "Employed residents, all industries ({vintage}).",
+  "fields.census_workers_label": "Workers (census)",
+  "fields.census_workers_unit": "employed residents aged 15+",
   "fields.citizens_missing": "Blank where no figure was published.",
   "fields.cz_median_age_label": "Median age (city)",
   "fields.cz_median_age": "Median age of residents ({vintage}).",
@@ -119,7 +122,7 @@ export function buildData(app) {
     F("rent_burden", "Rent ÷ income", "pct", { unit: "median rent × 12 ÷ median income", higher_is: "bad", source: src, group: "Prosperity", description: "Median rent × 12 ÷ median household income (a ratio of medians, not the share of renters who are burdened)." }),
     // With a census rate beside the survey's (Canada: the Labour Force Survey's annual average covers provinces,
     // territories and CMAs, not CAs), the census rate is its own column, so the two years are never ranked together.
-    F("unemployment", LABEL_YEARS ? `Unemployment (${uYear ?? ""})` : "Unemployment", "pct", { unit: "unemployed ÷ labour force", higher_is: "bad", source: ROLES.unemployment || src, group: "Prosperity", description: txt("fields.unemployment", fv) }),
+    F("unemployment", LABEL_YEARS ? `Unemployment (${uYear ?? ""})` : "Unemployment", "pct", { unit: txt("fields.unemployment_unit"), higher_is: "bad", source: ROLES.unemployment || src, group: "Prosperity", description: txt("fields.unemployment", fv) }),
     ...(nat.unemployment_census != null ? [F("unemployment_census", `Unemployment (${nation.census_year ?? ""} Census)`, "pct", { unit: "unemployed ÷ labour force", higher_is: "bad", source: src, group: "Prosperity", description: txt("fields.unemployment_census", fv) })] : []),
     F("employed", "Employed", "int", { unit: "employed residents", source: src, description: `Employed residents, where they live (${nation.employed_vintage || censusVintage}).` }),
     ...workerYields.map((y) => F(`y_${y.key}`, `${y.label} workers`, "int", { unit: "workers", source: src, group: "Yields", description: y.description })),
@@ -202,7 +205,7 @@ export function buildData(app) {
     population: o.population ?? null,
     growth: o.growth ?? null,
     gdp: o.gdp ?? o.yields?.gold ?? null,
-    gdp_pc: ratio(o.gdp ?? o.yields?.gold, o.gdp_population ?? o.population), // Canada: the GDP year's population
+    gdp_pc: ratio(o.gdp ?? o.yields?.gold, gdpPeople(o)), // Canada: the GDP year's population
     median_income: o.median_income ?? null,
     median_rent: o.median_rent ?? null,
     home_value: o.home_value ?? null,
@@ -352,6 +355,9 @@ function groupOf(k) {
 }
 
 function makeLevel(def) {
+  // A numeric column with no value in any row is one the edition does not publish (Romania: incomes, rents, home
+  // values): leave it out of tables, pickers and charts rather than show a column of dashes.
+  if (def.rows.length) def = { ...def, fields: def.fields.filter((f) => f.format === "text" || def.rows.some((r) => r.v[f.key] != null)) };
   const fieldByKey = new Map(def.fields.map((f) => [f.key, f]));
   const byKey = new Map(def.rows.map((r) => [r.key, r]));
   return {
@@ -366,6 +372,16 @@ function makeLevel(def) {
         if (fieldByKey.has(f.key)) continue;
         def.fields.push(f);
         fieldByKey.set(f.key, f);
+      }
+    },
+    /** Drop numeric fields that have no value in any row (after addFields has filled them). */
+    dropEmpty() {
+      for (let i = def.fields.length - 1; i >= 0; i--) {
+        const f = def.fields[i];
+        if (f.format !== "text" && !def.rows.some((r) => r.v[f.key] != null)) {
+          def.fields.splice(i, 1);
+          fieldByKey.delete(f.key);
+        }
       }
     },
   };
@@ -443,12 +459,12 @@ function extendDistricts(data, d) {
   // districts.json counting employed residents where they live (rule.counts "workers"; Canada's census): no pay,
   // no division districts.
   if (d.rule?.counts === "workers") {
-    const src = edition.sources?.roles?.citizens || "";
+    const src = edition.sources?.roles?.jobs || edition.sources?.roles?.citizens || "";
     metros.addFields([
-      F4("city_type", "City type", "text", { source: src, group: "Districts", description: `The city's badge: named after its strongest district, by its speciality when one is at least 3× ${NATION.poss} share of workers (${vint}). Blank: no district passes (a diversified economy).` }),
+      F4("city_type", "City type", "text", { source: src, group: "Districts", description: `The city's badge: named after its strongest district, by its speciality when one is at least ${d.rule?.badge_lq ?? 3}× ${NATION.poss} share of workers (${vint}). Blank: no district passes (a diversified economy).` }),
       F4("districts", "Districts", "text", { source: src, group: "Districts", description: `Industry districts the city qualifies for, strongest first. ${d.rule?.text || ""}` }),
       F4("n_districts", "Number of districts", "int", { source: src, group: "Districts", description: "How many districts pass the rule (up to 5)." }),
-      F4("census_workers", "Workers (census)", "int", { unit: "employed residents aged 15+", source: src, group: "Districts", description: txt("fields.census_workers", { vintage: vint }) }),
+      F4("census_workers", txt("fields.census_workers_label"), "int", { unit: txt("fields.census_workers_unit"), source: src, group: "Districts", description: txt("fields.census_workers", { vintage: vint }) }),
       F4("top_industry", "Most specialised industry", "text", { source: src, group: "Districts", description: "The detailed industry (of those this project fetches) with the highest location quotient and at least 1,000 workers." }),
       F4("top_lq", "Its location quotient", "lq", { unit: `× ${NATION.poss} share of workers`, source: src, group: "Districts", description: `Location quotient of the most specialised industry: its share of the city's workers ÷ its share of ${NATION.poss} workers.` }),
     ]);
@@ -539,6 +555,7 @@ function extendCitizens(data, cz) {
     const sp = (c?.specialists || []).find((s) => s.ratio >= 1);
     r.v.cz_specialist = sp ? `${label.get(`${sp.row}.${sp.key}`) || sp.key} ×${sp.ratio.toFixed(1)}${c.reliable === false ? " (micro: rough)" : ""}` : null;
   }
+  metros.dropEmpty(); // rows a citizens.json leaves out (Romania: degrees)
 }
 
 /** The highlight for a set of rows of one level, with defaults (gold outline, other land dimmed when asked). */

@@ -1,0 +1,105 @@
+{
+  "contract": 3,
+  "id": "ro",
+  "name": "Romania",
+  "emblem": "🇷🇴",
+  "title": "EarthCiv — Romania",
+  "description": "Romania's 42 counties, 3,181 municipalities and communes, terrain and towns on an interactive strategy map built from public data.",
+  "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors",
+  "map_label": "Hex map of Romania",
+  "nation": {
+    "vs": "Romania",
+    "code": "RO",
+    "short": "Romania",
+    "the": "Romania",
+    "in": "in Romania",
+    "poss": "Romania's",
+    "the_poss": "Romania's",
+    "adj": "Romanian"
+  },
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "words": "euros"
+  },
+  "label_years": true,
+  "terms": {
+    "region": {
+      "one": "County",
+      "many": "Counties",
+      "short": "County",
+      "column": "County",
+      "short_many": "Counties",
+      "extra": "Bucharest"
+    },
+    "division": {
+      "one": "UAT",
+      "many": "UATs",
+      "One": "UAT",
+      "Many": "UATs",
+      "short_many": "UATs"
+    },
+    "area": {
+      "one": "town",
+      "many": "towns",
+      "areas": "municipalities and towns",
+      "metro": "municipality",
+      "micro": "town",
+      "ranked": "municipalities and towns",
+      "metro_long": "Municipality (municipiu)",
+      "micro_long": "Town (oraș)",
+      "both": "Municipalities & towns"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "sources",
+    "counties",
+    "resources",
+    "infrastructure",
+    "wonders",
+    "districts",
+    "citizens"
+  ],
+  "text": "text.json",
+  "projection": {
+    "kind": "laea",
+    "ellipsoid": "WGS84",
+    "lat_0": 46,
+    "lon_0": 25,
+    "west_km": -425.74274501980574,
+    "north_km": 313.03401134034857
+  },
+  "view": {
+    "banner_floor_scale": 0.06,
+    "emblem_color": "#002b7f"
+  },
+  "sources": {
+    "roles": {
+      "population": "wikidata_uat",
+      "growth": "ins_pop107d",
+      "areas": "gisco_lau",
+      "cover": "esri_cover",
+      "citizens": "ins_pop107d_age",
+      "gdp": "eurostat_gdp",
+      "unemployment": "ins_som101",
+      "power": "jrc_plants",
+      "jobs": "ins_fom104"
+    }
+  },
+  "languages": [
+    "ro",
+    "en"
+  ],
+  "locales": {
+    "ro": "locale/ro.json"
+  },
+  "language_names": {
+    "ro": "Română",
+    "en": "English"
+  }
+}

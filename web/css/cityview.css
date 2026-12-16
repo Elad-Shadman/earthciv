@@ -68,6 +68,14 @@
 .cv-big b { font: 600 19px var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
 .cv-big .cv-sub, .cv-growth { font-size: 12px; color: var(--ink-dim); }
 .cv-growth small { color: var(--ink-dim); font-size: 11px; }
+.cv-area {
+  display: flex; flex-direction: column; gap: 1px; margin-top: 8px; padding: 6px 10px; border-radius: 5px;
+  background: rgba(0,0,0,.2); border: 1px dashed rgba(201,164,92,.32);
+}
+.cv-area .lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.cv-area-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cv-area-row b { font: 600 16px var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.cv-area-row .cv-sub { font-size: 12px; color: var(--ink-dim); }
 
 .cv-ranks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
 .cv-rank { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: help; text-align: center; }

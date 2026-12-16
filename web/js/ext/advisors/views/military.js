@@ -8,6 +8,9 @@ import { section, tiles, chips, segmented, mapPicker, sourcesHtml } from "../cor
 import { rowsHighlight, extendData } from "../core/data.js";
 import { countyLens, stateLens } from "../core/lenses.js";
 import { frameBox, focusPoint } from "../core/frame.js";
+import { defaults, txt } from "../../../app/text.js";
+
+defaults({ "advisor.military.empty": "military.json is not built, so the General has nothing to report." });
 
 // Original colours per component (branch hues; reserve = lighter, Guard = gold tones).
 const COMP_COLOR = {
@@ -35,7 +38,7 @@ export async function mount(ctx) {
   await extendData(data, ["military"]);
   const mil = app.data.military;
   if (!mil) {
-    el.innerHTML = `<p class="adv-empty pad">military.json is not built, so the General has nothing to report.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">${esc(txt("advisor.military.empty"))}</p>`;
     return {};
   }
   const { states: stLevel, metros, counties } = data.levels;

@@ -2,6 +2,15 @@
 // Each is an ordinary lens object ({id, name, ramp, domain, scale, format, values: per cell}) that app.setLens()
 // accepts; they are built once per data model and cached, so the lens dock's histogram cache stays valid.
 import { fin, quantile } from "./util.js";
+import { edition } from "../../../app/edition.js";
+import { defaults, txt } from "../../../app/text.js";
+
+const ROLES = () => edition.sources?.roles || {};
+defaults({
+  "advisor.lens.growth_states": "Population change {years} by state (Census population estimates).",
+  "advisor.lens.growth_metros": "Population change {years} by metro and micro area (Census population estimates). Grey hexes lie outside them.",
+  "advisor.lens.science": "{label} workers as a share of employed residents, by metro and micro area (counted where they live). Grey hexes lie outside them.",
+});
 
 // Diverging: shrinking (brick) ← no change (parchment) → growing (teal). Dark ends so the extremes read on the map.
 const GROWTH_RAMP = ["#7a1f2b", "#c2463d", "#e8a07a", "#efe6d2", "#8fcbb8", "#2e9c8a", "#0f5e57"];
@@ -46,10 +55,8 @@ export function growthLens(data, by = "metros") {
     return {
       id: `adv-growth-${by}`, group: "people", name: by === "states" ? "Growth by state" : "Growth by metro",
       icon: "l-people", emoji: "📈", unit: "population change", format: "pct", scale: "linear",
-      domain: symDomain(vals), ramp: GROWTH_RAMP, higher_is: "neutral", source: "pep_population",
-      description: by === "states"
-        ? `Population change ${yrs} by state (Census population estimates).`
-        : `Population change ${yrs} by metro and micro area (Census population estimates). Grey hexes lie outside them.`,
+      domain: symDomain(vals), ramp: GROWTH_RAMP, higher_is: "neutral", source: ROLES().growth || "pep_population",
+      description: txt(by === "states" ? "advisor.lens.growth_states" : "advisor.lens.growth_metros", { years: yrs }),
       values,
     };
   });
@@ -67,8 +74,8 @@ export function scienceLens(data) {
     return {
       id: "adv-science-share", group: "knowledge", name: "Science jobs",
       icon: "l-degrees", emoji: "🔬", unit: "of employed residents", format: "pct", scale: "linear",
-      domain: robust(data.levels.metros.rows.map((r) => share(r.ref))), ramp: SCIENCE_RAMP, higher_is: "neutral", source: "acs_1yr",
-      description: `${sci?.label || "Science"} workers as a share of employed residents, by metro and micro area (counted where they live). Grey hexes lie outside them.`,
+      domain: robust(data.levels.metros.rows.map((r) => share(r.ref))), ramp: SCIENCE_RAMP, higher_is: "neutral", source: ROLES().jobs || "acs_1yr",
+      description: txt("advisor.lens.science", { label: sci?.label || "Science" }),
       values,
     };
   });

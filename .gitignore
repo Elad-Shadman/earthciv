@@ -11,3 +11,4 @@ dist/
 usaciv.zip
 .wrangler/
 .dev.vars
+data/certs/

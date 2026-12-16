@@ -56,9 +56,9 @@ export function openCityPanel(city, ctx) {
     headExtra: popLine(city, growth, nation),
     sections: [
       { title: LABEL_YEARS ? yieldsTitle(city, nation) : "Yields", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
-      { title: "Amenities &amp; Housing", html: amenities(city, n, nation) + gdpRow(city) },
+      { title: esc(txt("panel.amenities")), html: amenities(city, n, nation) + gdpRow(city) },
       hasGeography(city) && { title: esc(txt("panel.geography")), html: censusGeography(city) },
-      city.jobs && { title: esc(LABEL_YEARS ? censusTitle(txt("panel.city_industries"), nation) : txt("panel.city_industries")), html: industries(city, nation) },
+      city.jobs && { title: esc(LABEL_YEARS ? censusTitle(txt("panel.city_industries"), nation, city) : txt("panel.city_industries")), html: industries(city, nation) },
     ],
     foot: cityFoot(city, nation),
     onClose: ctx.onClose,

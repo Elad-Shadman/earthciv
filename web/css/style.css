@@ -349,6 +349,11 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 @container (max-width: 560px) {
   .lens-quick .lens-btn:not(.active) span, .res-toggle span { display: none; }
 }
+/* Notices the map's sources ask for (edition.json map_credit), in small print above the lens dock. */
+.map-credit {
+  margin: 0 0 -4px; padding: 1px 6px; border-radius: 3px; background: rgba(10, 16, 24, .62);
+  color: var(--ink-dim, #b9b2a0); font-size: 10.5px; line-height: 1.5; text-align: right; max-width: 100%;
+}
 .lens-dock { display: flex; align-items: center; gap: 4px; padding: 5px; max-width: 100%; min-width: 0; }
 .lens-quick { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .lens-quick::-webkit-scrollbar { display: none; }
@@ -600,6 +605,8 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   /* The map menu and World get the row less Search and the menu button (two 34px buttons and three 5px gaps). On a
      screen too narrow for both, World drops its word (ui/mobile.js), and then the map's name is cut short. */
   .country-switcher { order: 0; height: 44px; gap: 5px; flex: 0 1 auto; min-width: 0; max-width: calc(100% - 83px); }
+  /* An edition in two languages keeps its language switch in the row too (app/locale.js): one more button and gap. */
+  #topbar:has(#btn-lang) .country-switcher { max-width: calc(100% - 123px); }
   .spacer { order: 1; height: 44px; }
   .brand { font-size: 12px; letter-spacing: .04em; flex: 0 1 auto; min-width: 0; }
   .map-picker { height: 34px; padding: 0 20px 0 9px; line-height: 32px; background-position: right 7px center; }
@@ -629,6 +636,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 
   /* The menu: the top-bar buttons as a list under the first row. */
   .tb-menu-btn { order: 3; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 6px; }
+  #btn-lang { order: 3; flex: none; width: 35px; height: 34px; padding: 0; justify-content: center; border-radius: 6px; font-size: 13px; }
   .tb-buttons { display: none; }
   #topbar.menu-open .tb-buttons {
     display: flex; flex-direction: column; align-items: stretch; gap: 2px;
@@ -668,6 +676,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   .res-toggle span, .lens-more span:not(.caret) { display: none; }
   .map-layers-pop { margin: 0 8px; width: auto; align-self: stretch; }
   .ml-row { min-height: 42px; }
+  .map-credit { align-self: flex-end; margin: 0 8px -2px; font-size: 9.5px; }
   .legend { width: auto; margin: 0 8px; }
   .legend .desc { display: none; }
   .lens-picker { width: auto; margin: 0 8px; max-height: 60vh; }

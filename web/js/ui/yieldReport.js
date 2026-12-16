@@ -6,7 +6,7 @@
 import { edition } from "../app/edition.js";
 import { LABEL_YEARS, NATION, TERMS, defaults, txt } from "../app/text.js";
 import { employedBase, employedPeriod, employedYear, nationalUnemployment, unemploymentYear } from "../app/years.js";
-import { compact, dollars, esc, int, isMoney, money, pct } from "../format.js";
+import { compact, dollars, esc, gdpPeople, int, isMoney, money, pct } from "../format.js";
 import { hasIcon } from "../icons.js";
 import { icon, glyph } from "./icon.js";
 import { DISTRICT_ICON } from "./infoPanel.js";
@@ -76,7 +76,9 @@ defaults({
 export function statDefs(nation) {
   const n = nation?.nation || {};
   const census = LABEL_YEARS ? { year: employedYear(nation), period: employedPeriod(nation), source: nation?.employed_vintage || nation?.census_vintage || "" } : {};
-  const people = LABEL_YEARS ? { year: nation?.year ?? null, period: `${nation?.year ?? ""} estimate`, source: nation?.population_vintage || "" } : {};
+  // A census population (nation.json population_year, population_period) says so; otherwise it is the year's estimate.
+  const popYear = nation?.population_year ?? nation?.year ?? null;
+  const people = LABEL_YEARS ? { year: popYear, period: nation?.population_period || `${popYear ?? ""} estimate`, source: nation?.population_vintage || "" } : {};
   const yields = (nation?.yields || []).map((y) => ({
     key: y.key,
     label: y.label,
@@ -277,7 +279,7 @@ function reportGold(rep, nation, n, st, metros) {
   const exactCurrency = dollars;
   const gdp = (o) => o.gdp ?? o.yields?.gold ?? null;
   // gdp_population (Canada) is the population in the GDP year, so per-person GDP divides numbers from one year.
-  const pp = ratio(rep.total, n.gdp_population ?? n.population);
+  const pp = ratio(rep.total, gdpPeople(n));
   // GDP and population can come from different years (BEA GDP lags the ACS by a year): say which.
   const popYear = n.gdp_population != null ? n.gdp_year : fin(nation.year) ? nation.year : null; // the year the per-person figure divides by
   const years = n.gdp_year && popYear && n.gdp_year !== popYear ? `${n.gdp_year} GDP ÷ ${popYear} residents` : "GDP ÷ residents";
@@ -299,7 +301,7 @@ function reportGold(rep, nation, n, st, metros) {
     if (note) rep.breakdown.note = note;
   }
 
-  const perPerson = (o) => ratio(gdp(o), o.gdp_population ?? o.population);
+  const perPerson = (o) => ratio(gdp(o), gdpPeople(o));
   // Canadian metro GDP ends earlier than provincial GDP: the hint gives both years.
   const metroYear = metros.find((r) => fin(r.o.gdp) && r.o.gdp_year)?.o.gdp_year;
   const yearsHint = metroYear && metroYear !== n.gdp_year ? txt("report.gdp_years_hint", { regions: TERMS.region.many, year: n.gdp_year, metro_year: metroYear }) : "";

@@ -2,7 +2,7 @@
 // Citizens (figure rows from citizens.json), Districts (districts.json + military.json), Economy, Workforce,
 // Resources and Compare. Plain HTML strings + inline SVG charts; render(el, model, handlers) fills `el`. The
 // citizens and districts files load on demand (h.loadData) and fill their sections when they arrive.
-import { dollars, esc, int, pct } from "../../format.js";
+import { dollars, esc, gdpPeople, int, pct } from "../../format.js";
 import { compact, money, popShort, yieldValue } from "./fmt.js";
 import { icon, glyph } from "../../ui/icon.js";
 import { css } from "../../color.js";
@@ -26,14 +26,24 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // GDP per person divides by the population of the GDP's year where the row gives it (gdp_population; Canada's CMA GDP
 // ends earlier than its population estimates).
 const perPerson = (c) => {
-  const pop = c.gdp_population ?? c.population;
+  const pop = gdpPeople(c);
   return c.gdp != null && pop ? c.gdp / pop : null;
 };
 
 defaults({
+  "cv.urban_area_label": "Urban area",
+  "cv.urban_area_about": "The town and the places whose people commute to it ({vintage}).",
+  "cv.urban_area_uats": "{n} areas ({states})",
+  "cv.urban_area_share": "the town is {share}",
+  "cv.urban_area_since": "since {year}",
+  "cv.urban_area_employed": "{n} employees",
   "cv.workforce_compare": "its {adj} share",
   "cv.growth_source": "Population estimates",
   "cv.population_note": "July 1 population estimates.",
+  "cv.employed_label": "Employed residents",
+  "cv.workforce_lead": "Where the {area}'s {n} employed residents{year} work, by industry.",
+  "cv.jobs_here": "{label}: {jobs} residents work here ({share}; {nation} {national})",
+  "cv.member_counties_source": "ACS 5-year county estimates",
   "cv.rent": "Median rent / month",
   "cv.no_gdp_industries": "No industry breakdown for this area.",
   "cv.economy_note": "GDP in current {currency_words}, counted where the work is done.",
@@ -98,7 +108,7 @@ function header(m) {
   const r = c.ranks || {};
   const N = (k) => countOf(cities, k);
   const kind = c.metro === false ? TERMS.area.micro_long ?? "Micropolitan area" : TERMS.area.metro_long ?? "Metropolitan area";
-  const popYear = LABEL_YEARS && yrs ? ` ${yrs[1]}` : ""; // an edition that labels years names the population's
+  const popYear = LABEL_YEARS && (c.population_year ?? yrs) ? ` ${c.population_year ?? yrs[1]}` : ""; // an edition that labels years names the population's
   return `
   <div class="sheet-grip cv-grip" aria-hidden="true"></div>
   <header class="cv-head" style="--sc:${col}">
@@ -106,7 +116,7 @@ function header(m) {
     <button class="icon-btn cv-close" data-close aria-label="Close the City View (Esc)" title="Back to the map (Esc)">${icon("close", "✕", { size: 13 })}</button>
     <div class="cv-kind">City View · ${kind}</div>
     <div class="cv-title">
-      <div class="cv-crest" aria-hidden="true"><span>${esc(popShort(c.population))}</span></div>
+      <div class="cv-crest" aria-hidden="true" translate="no"><span>${esc(popShort(c.population))}</span></div>
       <div class="cv-tt">
         <h2 class="cv-name" tabindex="-1">${isCapital(c) ? `<span class="cv-cap" title="National capital">★</span> ` : ""}${esc(c.name)}</h2>
         <div class="cv-full">${esc(c.full || "")}</div>
@@ -119,6 +129,7 @@ function header(m) {
       <div class="cv-big"><span class="lbl">${icon("y-gold", "💰", { size: 13 })} GDP${c.gdp_year ? ` ${c.gdp_year}` : ""}</span><b>${money(c.gdp)}</b>${
         perCap != null ? `<span class="cv-sub">${money(perCap)} per person</span>` : ""}</div>
     </div>
+    ${urbanArea(c)}
     <div class="cv-ranks" aria-label="Ranks among ${cities.length} ${AREAS}">
       ${rankBadge(r.population, N("population"), "Population")}
       ${rankBadge(r.gdp, N("gdp"), "GDP")}
@@ -129,6 +140,25 @@ function header(m) {
   <nav class="cv-tabs" aria-label="City View sections">
     ${TABS.map(([id, label, ic]) => `<button type="button" data-tab="${id}">${icon(ic, "•", { size: 14 })}<span>${label}</span></button>`).join("")}
   </nav>`;
+}
+
+// The functional urban area around the town (cities.json `urban_area`), where an edition draws one beside its towns.
+function urbanArea(c) {
+  const u = c.urban_area;
+  if (!u || !Number.isFinite(u.population)) return "";
+  const g = Number.isFinite(u.growth) ? u.growth : null;
+  const yrs = Array.isArray(u.growth_years) ? u.growth_years : null;
+  const bits = [
+    txt("cv.urban_area_uats", { n: int(u.uats), states: (u.states || []).join(", ") }),
+    u.town_share != null ? txt("cv.urban_area_share", { share: pct(u.town_share) }) : null,
+    g != null ? `<span class="cv-growth ${g >= 0 ? "good" : "bad"}">${g >= 0 ? "▲" : "▼"} ${Math.abs(g * 100).toFixed(1)}%${yrs ? ` <small>${esc(txt("cv.urban_area_since", { year: yrs[0] }))}</small>` : ""}</span>` : null,
+    u.employed != null ? txt("cv.urban_area_employed", { n: int(u.employed) }) : null,
+  ].filter(Boolean);
+  const year = LABEL_YEARS && u.population_year ? ` ${u.population_year}` : "";
+  return `<div class="cv-area" title="${esc(txt("cv.urban_area_about", { vintage: u.vintage || "" }))}">
+      <span class="lbl">${icon("pop", "👥", { size: 13 })} ${esc(txt("cv.urban_area_label", { name: u.name }))}${year}</span>
+      <div class="cv-area-row"><b>${int(u.population)}</b><span class="cv-sub">${bits.map((b) => (b.startsWith("<") ? b : esc(b))).join(" · ")}</span></div>
+    </div>`;
 }
 
 // --- citizens ------------------------------------------------------------------------------------------------------
@@ -177,7 +207,7 @@ function citizens(m) {
       <p class="cv-note">${esc(txt("cv.population_note"))}</p>
     </div>
     <div class="cv-stats">
-      ${row("pop", "👥", `Employed residents${yr(empYear)}`, c.employed, null, int, null, residents, empSub, usEmpShare != null ? usEmpShare * residents : null)}
+      ${row("pop", "👥", `${txt("cv.employed_label")}${yr(c.employed_year ?? empYear)}`, c.employed, null, int, null, residents, empSub, usEmpShare != null ? usEmpShare * residents : null)}
       ${row("unemployment", "😐", unemp[2], unemp[0], unemp[1], (x) => pct(x), "low")}
       ${row("l-income", "💵", `Median household income${yr(income)}`, c.median_income, n.median_income, dollars, "high")}
       ${row("l-homeownership", "🔑", `${txt("cv.rent")}${yr(census)}`, c.median_rent, n.median_rent, dollars, null)}
@@ -214,7 +244,7 @@ export function countiesTable(m, data) {
       <span role="cell">${compact(r[col.population])}</span><span role="cell">${r[col.density] != null ? int(r[col.density]) : "–"}</span>
       <span role="cell">${money(r[col.income])}</span></div>`).join("")}
     ${rows.length > show.length ? `<p class="muted cv-note">and ${rows.length - show.length} more.</p>` : ""}
-    <p class="cv-note">ACS 5-year county estimates${vint}.</p>
+    <p class="cv-note">${esc(txt("cv.member_counties_source"))}${vint}.</p>
   </div>`;
 }
 
@@ -235,7 +265,7 @@ function economy(m) {
   const perCap = perPerson(c);
   // Compared with the nation's GDP only in the same year (Canada's CMA GDP ends earlier than Canada's).
   const sameYear = c.gdp_year != null && c.gdp_year === n.gdp_year;
-  const usPerCap = sameYear && n.gdp && n.population ? n.gdp / (n.gdp_population ?? n.population) : null;
+  const usPerCap = sameYear && n.gdp && n.population ? n.gdp / gdpPeople(n) : null;
   const yields = nat.yields.map((y) => {
     const v = c.yields?.[y.key];
     const rk = r[y.key];
@@ -268,7 +298,7 @@ function economy(m) {
         usPerCap ? `<small class="${perCap >= usPerCap ? "good" : "bad"}">${NAT} ${money(usPerCap)}</small>` : ""}</div>
       ${sameYear
         ? `<div><span class="lbl">Share of ${esc(NATION.poss)} GDP</span><b>${c.gdp != null && n.gdp ? pct(c.gdp / n.gdp, 2) : "–"}</b><small>${pct(c.population / n.population, 2)} of people</small></div>`
-        : `<div><span class="lbl">Share of ${esc(NATION.poss)} people</span><b>${pct(c.population / n.population, 2)}</b><small>${esc(String(c.growth_years?.[1] ?? ""))}</small></div>`}
+        : `<div><span class="lbl">Share of ${esc(NATION.poss)} people</span><b>${pct(c.population / n.population, 2)}</b><small>${esc(String(c.population_year ?? c.growth_years?.[1] ?? ""))}</small></div>`}
     </div>
     <h4 class="cv-h4">Yields <span class="muted">rank among ${esc(RANKED)}</span></h4>
     <div class="cv-yields">${yields}</div>
@@ -288,7 +318,7 @@ function economy(m) {
 function workforce(m) {
   const cards = m.inds.map((d) => {
     const spec = d.lq != null && d.lq >= 1.25;
-    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(d.label)}: ${int(d.jobs)} residents work here (${pct(d.share)}; ${esc(NATION.short)} ${pct(d.natShare)})">
+    return `<div class="cv-bld${spec ? " spec" : ""}" title="${esc(txt("cv.jobs_here", { label: d.label, jobs: int(d.jobs), share: pct(d.share), nation: NATION.short, national: pct(d.natShare) }))}">
       ${medallion(d.icon, "•", d.color, 17)}
       <div class="cv-bld-t"><span class="cv-bld-n">${esc(d.short)}</span>
         <span class="cv-bld-v">${compact(d.jobs)} <small>${pct(d.share, 1)}</small></span></div>
@@ -298,7 +328,7 @@ function workforce(m) {
   return `
   <section class="cv-sec" id="cv-workforce" data-sec="workforce" aria-labelledby="cv-h-workforce">
     <h3 id="cv-h-workforce">${icon("y-production", "⚙️", { size: 15 })}Workforce</h3>
-    <p class="cv-lead">Where the ${esc(AREA)}'s ${int(m.city.employed)} employed residents${LABEL_YEARS && employedYear(m.nation) ? ` (${employedYear(m.nation)})` : ""} work, by industry. <span class="cv-lq hi">×N</span> compares an industry's share of jobs with ${esc(txt("cv.workforce_compare", { adj: NATION.adj }))}.</p>
+    <p class="cv-lead">${esc(txt("cv.workforce_lead", { area: AREA, n: int(m.city.employed), year: LABEL_YEARS && (m.city.employed_year ?? employedYear(m.nation)) ? ` (${m.city.employed_year ?? employedYear(m.nation)})` : "" }))} <span class="cv-lq hi">×N</span> compares an industry's share of jobs with ${esc(txt("cv.workforce_compare", { adj: NATION.adj }))}.</p>
     <div class="cv-blds">${cards || `<p class="muted cv-note">No industry data.</p>`}</div>
     <p class="cv-note">${rich("cv.workforce_note", { vintage: m.nation.vintage ?? "" })}</p>
   </section>`;

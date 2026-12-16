@@ -1,5 +1,6 @@
 // Economy advisor: GDP by industry, metro GDP on the map, leaders, specialisation and growth vs output.
 import { esc, fin, ratio, colorScale, robustDomain, RAMPS } from "../core/util.js";
+import { gdpPeople } from "../../../format.js";
 import { money, dollars, pct, int, signedPct, count3, fmtShort } from "../core/fmt.js";
 import { barList, rampLegend, sizeLegend } from "../core/charts.js";
 import { createTable } from "../core/table.js";
@@ -14,6 +15,7 @@ import { LABEL_YEARS, NATION, defaults, rich, txt } from "../../../app/text.js";
 defaults({
   "advisor.economy.gdp_kicker": "{name}",
   "advisor.economy.gdp_note": "Value added by each industry, where the work is done. Hover an industry to light up the regions where it is the biggest share of the economy; click it to rank the metros that specialise in it.",
+  "advisor.economy.spec_workers": "employed residents",
   "advisor.economy.workers_note": "Employed residents by industry, where they live. Hover an industry to light up the regions where it is the biggest share of jobs; click it to rank the metros that specialise in it.",
 });
 
@@ -38,7 +40,7 @@ export function mount(ctx) {
   const topJob = Object.entries(n.jobs || {}).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1])[0];
   el.insertAdjacentHTML("beforeend", tiles([
     { label: `GDP ${n.gdp_year || ""}`, value: money(n.gdp), sub: `current ${edition.currency?.words || "dollars"}` },
-    { label: "Per person", value: money(ratio(n.gdp, n.gdp_population ?? n.population)), sub: "GDP ÷ residents" },
+    { label: "Per person", value: money(ratio(n.gdp, gdpPeople(n))), sub: "GDP ÷ residents" },
     byGdp || !topJob
       ? { label: "Top industry", value: topInd ? short(nation.gdp_industries?.[topInd[0]] || topInd[0]) : "–", sub: topInd ? `${pct(topInd[1] / gdpBase)} of GDP${LABEL_YEARS && n.gdp_industry_year ? ` (${n.gdp_industry_year})` : ""}` : "" }
       : { label: "Top industry", value: short(nation.industries?.[topJob[0]] || topJob[0]), sub: `${pct(topJob[1] / n.employed)} of workers` },
@@ -108,7 +110,7 @@ export function mount(ctx) {
   });
 
   // --- specialisation -------------------------------------------------------------------------------------------
-  const specBody = section(el, { title: "Who specialises in what", note: `Location quotient: the share of a metro's employed residents in the industry ÷ the ${NATION.adj} share. ×2 means twice as concentrated as the country. Metros of ${count3(METRO_MIN)}+ people; the 15 most specialised are outlined on the map.` });
+  const specBody = section(el, { title: "Who specialises in what", note: `Location quotient: the share of a metro's ${esc(txt("advisor.economy.spec_workers"))} in the industry ÷ the ${NATION.adj} share. ×2 means twice as concentrated as the country. Metros of ${count3(METRO_MIN)}+ people; the 15 most specialised are outlined on the map.` });
   let industry = params.industry && jobInd.includes(params.industry) ? params.industry : "manufacturing";
   const indSel = selectBox(specBody, {
     label: "Industry", value: industry,
@@ -118,9 +120,12 @@ export function mount(ctx) {
   const specInfo = document.createElement("p");
   specInfo.className = "adv-note";
   specBody.appendChild(specInfo);
+  // The nation's jobs counted as the metros' are (nation.json area_jobs: Romania's towns count employees, the nation
+  // the whole employed population); else the nation's own.
+  const baseJobs = n.area_jobs ?? n.jobs, baseEmployed = n.area_jobs ? n.area_employed : n.employed;
   const lq = (r, k = industry) => {
     const o = r.ref;
-    const us = ratio(n.jobs?.[k], n.employed);
+    const us = ratio(baseJobs?.[k], baseEmployed);
     return us ? ratio(ratio(o.jobs?.[k], o.employed), us) : null;
   };
   const specTable = createTable(specBody, {
@@ -211,8 +216,8 @@ export function mount(ctx) {
       { key: "workers", label: "Workers", value: (r) => r.ref.jobs?.[industry], text: (r) => count3(r.ref.jobs?.[industry]) },
     ], { key: "lq", dir: "desc" });
     specTable.setRows(list);
-    const us = ratio(n.jobs?.[k], n.employed);
-    specInfo.innerHTML = `${esc(NATION.short)}: <b>${pct(us)}</b> of employed residents (${count3(n.jobs?.[k])} people) work in ${esc(short(nation.industries[k]).toLowerCase())}.`;
+    const us = ratio(baseJobs?.[k], baseEmployed);
+    specInfo.innerHTML = `${esc(NATION.short)}: <b>${pct(us)}</b> of ${esc(txt("advisor.economy.spec_workers"))} (${count3(baseJobs?.[k])} people) work in ${esc(short(nation.industries[k]).toLowerCase())}.`;
     if (!scatter.selected) link.base(specHighlight());
     // GDP tables that call public administration "government" (the U.S.) select that bar; Canada's keeps public_admin.
     indBars.setSelected(byGdp && k === "public_admin" && !("public_admin" in gdpInd) && "government" in gdpInd ? "government" : k);

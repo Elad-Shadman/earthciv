@@ -46,7 +46,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   const lines = [];
   const city = w.cityByCell.get(i);
   // An edition that labels years names the population's: the year that ends growth_years (a July 1 estimate).
-  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} people${LABEL_YEARS && city.growth_years ? ` (${esc(city.growth_years[1])})` : ""}</span>`);
+  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">· ${popShort(city.population)} people${LABEL_YEARS && (city.population_year ?? city.growth_years) ? ` (${esc(city.population_year ?? city.growth_years[1])})` : ""}</span>`);
 
   const wt = w.water[i];
   if (wt) {

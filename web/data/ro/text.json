@@ -1,0 +1,238 @@
+{
+  "advisor.people.sources": [
+    "wikidata_uat",
+    "ins_pop107d",
+    "ins_pop107d_age",
+    "gisco_lau"
+  ],
+  "advisor.culture.sources": [
+    "unesco_whc",
+    "wikidata_unesco",
+    "wikidata_parks",
+    "wikidata_lmi"
+  ],
+  "advisor.culture.disaster_sources": [
+    "usgs_quakes"
+  ],
+  "advisor.culture.caveats": [
+    "Wonders follow published lists, none picked by hand: UNESCO's World Heritage List, Romania's 13 national parks and the class-A historical monuments with pages in the most Wikipedia editions (fame abroad, not value). No visitor counts by park or monument are published.",
+    "No disaster records: Romania publishes no open event-by-event database of disasters with losses. The map's Earthquakes and Strongest earthquake lenses (USGS catalogue) stand in for the main hazard.",
+    "Faith by county exists only in the 2021 census tables, which cannot be read from here."
+  ],
+  "advisor.commerce.caveats": [
+    "No freight routes: Romania publishes no open freight flows between counties.",
+    "Ports: Eurostat's main-ports table lists only Constanța for Romania. The Danube ports (Galați, Brăila, Giurgiu and others) have no open port-level figures and are not shown.",
+    "Airports: only those with a passenger figure for the latest year in Eurostat; Brașov, Constanța and the small ones are missing that year and are not shown (the map layer's rule names them).",
+    "Roads and rail are OpenStreetMap's: motorways, national roads and main and branch railways, snapped to the hexes. Smaller roads are left out, and OpenStreetMap is as current as its volunteers."
+  ],
+  "advisor.explorer.caveats": [
+    "Population is the resident population at the 2021 census (RPL2021, 1 December 2021), from INS's own table of every UAT (table 1.22); UATs, counties and Romania add up exactly to INS's totals.",
+    "Change is the population by domicile (INS POP107D), 1 January 2021 to 2026: it counts people at their identity-card address, including many who live abroad, so it understates the fall in the people who actually live there.",
+    "Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality.",
+    "Land shares are from the Sentinel-2 land-cover map sampled 19 times per hex; 752 small UATs own no hex of their own and have no land share.",
+    "Columns with no published figure for Romania (incomes, rents, home values, degrees) are left out."
+  ],
+  "citizens.degree": "Not shown: education by town is only in the 2021 census tables, which the map cannot read yet.",
+  "citizens.fields": [
+    [
+      "age",
+      "child",
+      "Children under 15"
+    ],
+    [
+      "age",
+      "young",
+      "Aged 15-34"
+    ],
+    [
+      "age",
+      "elder",
+      "Elders 65+"
+    ]
+  ],
+  "citizens.median_age": "Median age, interpolated from INS's five-year age groups (domicile on 1 January)",
+  "citizens.none": "INS's population table has no row for {name}, so there are no citizen figures here.",
+  "citizens.note": "{vintage}. Age: INS's population by domicile (POP107D) in five-year groups, so children are 0-14. Domicile counts people registered in the town who live abroad, so it leans older than the residents. Education, occupation, commuting and place of birth by town are only in the 2021 census tables, which the map cannot read yet. Figures are rounded (largest remainder) so the row adds up; hover or tap a figure for its share. ▲▼ = at least 1.5× or at most 0.67× Romania's share.",
+  "citizens.phrases": {
+    "age": {
+      "child": [
+        "is a child (under 15)",
+        "are children (under 15)"
+      ],
+      "young": [
+        "is aged 15–34",
+        "are aged 15–34"
+      ],
+      "midlife": [
+        "is aged 35–64",
+        "are aged 35–64"
+      ],
+      "elder": [
+        "is 65 or older",
+        "are 65 or older"
+      ]
+    }
+  },
+  "citizens.row_missing": "INS publishes this by town only in the 2021 census tables, which the map cannot read yet (education, occupation, how people get to work and where people were born), so this row is left out.",
+  "citizens.short": {
+    "age": {
+      "child": "Under 15",
+      "young": "15–34",
+      "midlife": "35–64",
+      "elder": "65+"
+    }
+  },
+  "cv.districts_counting": "INS publishes employees by industry for counties, not towns. Each county's employees in education, health and culture are shared among its towns by INS counts by locality (teachers, medical staff, staff of libraries, theatres and museums), so those are the town's own; the other industries are the county's mix, scaled to the town's employees. Read those as the county's industry concentrated in this town, not as a count of its own workers.",
+  "cv.districts_note": "{vintage}. ×N = location quotient against Romania: estimates, not counts. INS publishes no port, aviation or defence employees by place, so there are no Harbor, Aerodrome or Encampment districts.",
+  "cv.economy_note": "Eurostat GDP, {gdp_year}, current prices in euros (ECB average rate), counted where the work is done. For a town: ≈ its county's GDP × its share of the county's employees.",
+  "cv.economy_note.no_gdp": "No GDP estimate for this town: INS lists no employees for it.",
+  "cv.legend_districts_counted": "employees",
+  "cv.legend_districts_source": "estimated from county employees",
+  "cv.no_districts": "{name} has no employees-by-industry estimate, so it has no industry districts.",
+  "cv.spread_like": "Romania's",
+  "cv.workforce_note": "INS employees by CAEN section for the county (FOM104I), shared with the town by locality counts for education, health and culture and by its employees for the rest: an estimate, counted where people work.",
+  "advisor.council.note": "All figures are public data: the 2021 census (RPL2021), INS TEMPO-Online tables, Eurostat regional accounts, the JRC power-plant database, UNESCO, USGS and Wikidata. Each dashboard lists its sources and caveats at the bottom; estimates are marked ≈.",
+  "advisor.economy.blurb": "Who makes what: GDP by industry, and the municipalities and towns that lead it.",
+  "advisor.economy.gdp_kicker": "Romania · {year}",
+  "advisor.economy.gdp_note": "Gross value added by each industry at basic prices, where the work is done (Eurostat, the 42 counties summed). Hover an industry to light up the counties where it is the biggest share of the economy; click it to rank the towns that specialise in it.",
+  "advisor.economy.workers_note": "Employed population by CAEN Rev.3 section (INS FOM103G), counted by county. Hover an industry to light up the counties where it is the biggest share of jobs; click it to rank the towns that specialise in it.",
+  "advisor.economy.spec_workers": "employees",
+  "advisor.economy.caveats": [
+    "GDP is Eurostat's NUTS 3 accounts at current prices: counties and Romania for 2024, gross value added by industry for 2023 (the latest year Eurostat publishes it). Euros are Eurostat's: lei converted at the ECB's annual average rate of the year (2024: 1 € = 4.9746 lei), the rate in nation.json.",
+    "Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality. Their location quotients compare against Romania's employees by section (FOM104I, 2024), not the employed population, which counts about a million and a half people farming their own land.",
+    "A town's GDP is ≈ its county's GDP × the town's share of the county's employees, so it says where the jobs are, not what each town produces.",
+    "Growth is the population by domicile, 1 January 2021 to 2026."
+  ],
+  "advisor.economy.sources": [
+    "eurostat_gdp",
+    "ins_fom103g",
+    "ins_fom104",
+    "ins_staff",
+    "wikidata_uat",
+    "ins_pop107d"
+  ],
+  "advisor.prosperity.blurb": "Wages and unemployment: the household incomes, home values and rents of the census cannot be read yet.",
+  "advisor.prosperity.unemployment_note": "Registered unemployed ÷ labour resources by county, {unemployment_vintage} (SOM101E and SOM101F). Lower than the survey (ILO) rate, which also counts people looking for work without registering.",
+  "advisor.prosperity.caveats": [
+    "Unemployment is registered unemployment (people on ANOFM's lists) ÷ labour resources ({unemployment_vintage}). People working abroad count in the labour resources of their domicile, which lowers the rate where many have left.",
+    "Household income, home values, rents and poverty by county or UAT exist only in the 2021 census and the household budget survey tables, which cannot be read from here, so those charts are left out rather than drawn empty.",
+    "Net wages (INS FOM106H, 2025) are one value per county; they are in the Net wage lens and the county panels."
+  ],
+  "advisor.prosperity.sources": [
+    "ins_som101",
+    "ins_fom106h",
+    "wikidata_uat"
+  ],
+  "advisor.commerce.blurb": "The busiest airports and the port of Constanța, and the roads and railways that tie the map together.",
+  "advisor.commerce.ports_what": "ports in Eurostat's main-ports table (tonnes)",
+  "advisor.commerce.pax_note": "Departing passengers as reported to Eurostat (avia_paoa, PAS_CRD_DEP) in the year; change on the year before.",
+  "advisor.commerce.cargo_note": "Freight and mail by airport are not in the pipeline yet, so no airport is ranked by cargo.",
+  "advisor.energy.mines_sub": "named in Wikidata",
+  "advisor.energy.oilgas_label": "Oil & gas fields",
+  "advisor.energy.oilgas_sub": "named in Wikidata",
+  "advisor.energy.regions_note": "Mapped capacity per county, by type. Click one to filter everything to it; click it again to clear.",
+  "advisor.energy.caveats": [
+    "Power plants are those of 25 MW or more in the JRC Open Power Plants Database (status of 2019), units summed by plant. Each point is checked against WRI's database and Wikidata; three Dobrogea wind farms that neither confirms are left out and named in the wind type's description.",
+    "Plants closed since 2019 still show, and most of Romania's wind and solar parks are not in the database, so the mix understates wind and solar.",
+    "Mines and oil and gas fields are the named items Wikidata places in Romania, many of them closed or now museums: not an inventory."
+  ],
+  "advisor.energy.sources": [
+    "jrc_plants",
+    "wri_plants",
+    "wikidata_power",
+    "wikidata_mines"
+  ],
+  "advisor.people.residents_sub": "2021 census (RPL2021)",
+  "advisor.people.growth_sub": "population by domicile",
+  "advisor.people.growth_note": "Change in the population by domicile {years} (INS POP107D), on the same UAT borders both years. Towns of {min}+ people.",
+  "advisor.people.density_note": "UATs by residents per km² (2021 census, log scale). Switch to <i>people</i> to weight each UAT by its population. Hover a bar to see those UATs; click to keep them outlined.",
+  "advisor.people.density_marker": "Romania",
+  "advisor.people.caveats": [
+    "Population is the resident population at the 2021 census (RPL2021, 1 December 2021), from INS's own table of every UAT (table 1.22); UATs, counties and Romania add up exactly to INS's totals.",
+    "Change is the population by domicile (INS POP107D), 1 January 2021 to 2026: it counts people at their identity-card address, including many who live abroad, so it understates the fall in the people who actually live there.",
+    "Median age is of the population by domicile on 1 January 2026 (INS POP107D, five-year groups, interpolated), so it leans older than the residents. No figures for people born abroad by UAT can be read, so age is plotted against change instead."
+  ],
+  "advisor.knowledge.blurb": "The science workforce: where IT, research and professional services work.",
+  "advisor.knowledge.caveats": [
+    "Science workers are the CAEN Rev.3 sections J, K (publishing, telecoms, IT) and N (professional, scientific and technical): INS's employed population for counties and Romania (2025). Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality.",
+    "Degrees by UAT exist only in the 2021 census tables, which cannot be read from here, so there is no degree chart."
+  ],
+  "advisor.knowledge.sources": [
+    "ins_fom103g",
+    "ins_fom104",
+    "ins_staff"
+  ],
+  "advisor.land.blurb": "Forest, farmland, grassland and towns: what covers the country.",
+  "advisor.land.kicker": "Romania",
+  "advisor.land.cover_note": "Share of the land in each cover type (Sentinel-2 10 m land cover, 19 samples per hex, averaged over every hex). Hover a type to light up the hexes where it is the largest cover; click to keep them lit.",
+  "advisor.land.farmland_sub": "cropland",
+  "advisor.land.regions_title": "The counties' make-up",
+  "advisor.land.regions_note": "Each county's land by cover type. Sort by any cover; hover one to outline it, click to open it.",
+  "advisor.land.caveats": [
+    "Land cover is the Sentinel-2 10 m map sampled 19 times per hex, so small features blur into their surroundings. Trees are one class: about 37% of the land is under trees seen from space, more than the legal forest fund (about 29%), which excludes orchards, parks and scattered woodland.",
+    "Farmland is cropland only: the map has no separate pasture class, and pasture falls into grassland.",
+    "752 small UATs own no hex of their own and have no land share."
+  ],
+  "advisor.land.sources": [
+    "esri_cover",
+    "etopo",
+    "gisco_lau",
+    "ins_fom103g"
+  ],
+  "advisor.culture.blurb": "Romania's World Heritage, national parks and great monuments, and the earthquakes of Vrancea.",
+  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there. The 11 Romanian properties on UNESCO's World Heritage List, the 13 national parks and 20 class-A historical monuments, one point each.",
+  "advisor.military.blurb": "Bases and defence: not built for Romania, as no open list of bases or defence staff by county was found.",
+  "advisor.military.empty": "Not built for Romania: the Ministry of National Defence publishes no open list of bases, and INS no defence staff by county, so the General has nothing to report.",
+  "advisor.explorer.region_example": "e.g. CJ",
+  "advisor.explorer.sources_areas": [
+    "wikidata_uat",
+    "ins_pop107d",
+    "ins_fom104",
+    "ins_staff",
+    "eurostat_gdp",
+    "ins_som101"
+  ],
+  "advisor.explorer.sources_counties": [
+    "gisco_lau",
+    "wikidata_uat",
+    "ins_pop107d",
+    "ins_pop107d_age",
+    "esri_cover"
+  ],
+  "fields.population": "Residents at the 2021 census (RPL2021, 1 December 2021).",
+  "fields.growth": "Change in the population by domicile {years} (INS POP107D).",
+  "fields.gdp": "GDP at current prices in euros, counted where the work is done: Eurostat for counties ({year}); towns ≈ their county's GDP × their share of its employees.",
+  "fields.gdp_pc": "GDP ÷ residents at the 2021 census.",
+  "fields.unemployment": "Registered unemployed ÷ labour resources ({unemployment_vintage}).",
+  "fields.unemployment_unit": "registered unemployed ÷ labour resources",
+  "fields.land_source": "Sentinel-2 10 m land cover",
+  "fields.energy": "Capacity of the mapped power plants of 25 MW or more (JRC, status of 2019): not the total generating capacity.",
+  "fields.area_kind": "Municipiu (municipality) or oraș (town), the legal rank of the UAT.",
+  "fields.citizens_missing": "Blank where INS publishes no figure by town.",
+  "fields.division_metro": "The town, if the UAT is one.",
+  "fields.cz_median_age_label": "Median age (town)",
+  "fields.cz_median_age": "Median age of the population by domicile on 1 January 2026 (INS POP107D, interpolated in five-year groups).",
+  "cv.jobs_here": "{label}: ≈ {jobs} employees work here ({share}; {nation} {national})",
+  "cv.member_counties_source": "2021 census; INS population by domicile",
+  "cv.industry_code": "",
+  "cv.district_workers": "≈ {n} employees ({vintage})",
+  "cv.population_note": "Residents at the 2021 census (RPL2021); change by domicile, 1 January 2021 to 2026.",
+  "advisor.lens.growth_states": "Change in the population by domicile {years} by county (INS POP107D).",
+  "advisor.lens.growth_metros": "Change in the population by domicile {years} by municipality and town (INS POP107D). Grey hexes lie outside them.",
+  "advisor.lens.science": "{label} workers as a share of employees (≈, estimated from county figures), by municipality and town. Grey hexes lie outside them.",
+  "panel.growth_source": "population by domicile",
+  "report.growth_source": "population by domicile",
+  "report.employed_period": "{year}",
+  "cv.employed_label": "Employees ≈",
+  "cv.workforce_lead": "How the ≈ {n} employees of the {area}'s units{year} split by industry.",
+  "fields.census_workers": "Employees of the town's units, all industries (≈; {vintage}).",
+  "fields.census_workers_label": "Employees ≈",
+  "fields.census_workers_unit": "employees",
+  "cv.panel_link": "These are the industries of the {area}'s employees (≈). Its specialised districts are in the City View.",
+  "cv.urban_area_label": "Functional urban area {name}",
+  "cv.urban_area_about": "The town and the UATs from which at least 15% of the employed commute to it (Eurostat, {vintage}). Residents at the 2021 census; change by domicile; employees by workplace (INS FOM104D).",
+  "cv.urban_area_uats": "{n} UATs ({states})",
+  "cv.urban_area_share": "the town holds {share}",
+  "cv.urban_area_employed": "{n} employees",
+  "panel.amenities": "Work & output"
+}
