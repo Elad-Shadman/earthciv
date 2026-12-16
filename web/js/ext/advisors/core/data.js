@@ -456,12 +456,21 @@ function extendDistricts(data, d) {
   const cat = new Map((d.catalog || []).map((c) => [c.id, c]));
   const vint = d.vintage || "BLS QCEW";
   const lb = (x) => (x?.lower_bound ? " (at least)" : "");
+  // The city type's rule in the edition's own numbers (districts.json "rule"; pipeline/build/districts.py): the
+  // strongest district names the city unless one is extreme (badge_lq × the share and badge_share of the city's own),
+  // and where an edition has specialities, one at specialty_lq × or more gives the badge its nickname.
+  const badgeRule = (share, own) => {
+    const r = d.rule || {};
+    const extreme = r.badge_lq ? `, or after a district with at least ${r.badge_lq}× ${share} and ${Math.round((r.badge_share || 0) * 100)}% of ${own} when there is one` : "";
+    const nickname = r.specialty_lq ? `; called by the district's speciality when that is at least ${r.specialty_lq}× the share` : "";
+    return `The city's badge: named after its strongest district${extreme}${nickname} (${vint}). Blank: no district passes (a diversified economy).`;
+  };
   // districts.json counting employed residents where they live (rule.counts "workers"; Canada's census): no pay,
   // no division districts.
   if (d.rule?.counts === "workers") {
     const src = edition.sources?.roles?.jobs || edition.sources?.roles?.citizens || "";
     metros.addFields([
-      F4("city_type", "City type", "text", { source: src, group: "Districts", description: `The city's badge: named after its strongest district, by its speciality when one is at least ${d.rule?.badge_lq ?? 3}× ${NATION.poss} share of workers (${vint}). Blank: no district passes (a diversified economy).` }),
+      F4("city_type", "City type", "text", { source: src, group: "Districts", description: badgeRule(`${NATION.poss} share of workers`, "the city's workers") }),
       F4("districts", "Districts", "text", { source: src, group: "Districts", description: `Industry districts the city qualifies for, strongest first. ${d.rule?.text || ""}` }),
       F4("n_districts", "Number of districts", "int", { source: src, group: "Districts", description: "How many districts pass the rule (up to 5)." }),
       F4("census_workers", txt("fields.census_workers_label"), "int", { unit: txt("fields.census_workers_unit"), source: src, group: "Districts", description: txt("fields.census_workers", { vintage: vint }) }),
@@ -483,7 +492,7 @@ function extendDistricts(data, d) {
     return;
   }
   metros.addFields([
-    F4("city_type", "City type", "text", { source: "bls_qcew", group: "Districts", description: `The city's badge: named after its strongest district, by its speciality when one is at least 3× the national share of jobs (${vint}). Blank: no district passes (a diversified economy).` }),
+    F4("city_type", "City type", "text", { source: "bls_qcew", group: "Districts", description: badgeRule("the national share of jobs", "the metro's jobs") }),
     F4("districts", "Districts", "text", { source: "bls_qcew", group: "Districts", description: `Industry districts the metro qualifies for, strongest first. ${d.rule?.text || ""}` }),
     F4("n_districts", "Number of districts", "int", { source: "bls_qcew", group: "Districts", description: "How many districts pass the rule (up to 5)." }),
     F4("qcew_jobs", "Jobs (QCEW)", "int", { unit: "covered jobs, where the employer is", source: "bls_qcew", group: "Districts", description: `Annual average covered jobs, all ownerships, summed over member counties (${vint}). Counted where the employer is, unlike the ACS figures (where people live).` }),
