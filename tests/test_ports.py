@@ -93,9 +93,9 @@ class PortsCatalogTest(unittest.TestCase):
     def test_live_maps_open_inside_earthciv(self):
         # A map opened inside EarthCiv keeps its visitor on earthciv.org, where they can rate it, open another map or
         # go back to the world map. A new tab takes them away from all of that, so a live map is listed only when its
-        # site lets EarthCiv show it in a frame (README, "Add your map"). These three were listed before that rule and
-        # their makers were asked to allow the frame; one leaves this set once its map opens inside.
-        listed_before = {"vietnam-civilization", "id-civilization", "argenciv"}
+        # site lets EarthCiv show it in a frame (README, "Add your map"). Nusantara, Indonesia's only map, was listed
+        # before that rule and its site still refuses the frame; it leaves this set once its map opens inside.
+        listed_before = {"id-civilization"}
         for p in self.ports_doc["ports"]:
             if p["status"] == "live" and p["id"] not in listed_before:
                 self.assertIs(p.get("embed"), True, f'{p["id"]} should open inside EarthCiv: "embed": true')
