@@ -9,7 +9,7 @@
 EarthCiv draws real countries like a turn-based strategy map, from public data: terrain, cities, resources, roads
 and more, with every number traced to its source. It is a visualizer, not a game.
 
-- **It opens on a world map that lists the maps made in this style:** more than 60 maps of more than 50 countries
+- **It opens on a world map that lists the maps made in this style:** more than 100 maps of more than 70 countries
   and territories. More than 50 people built most of them in the day after usaciv was announced. Each of their maps
   carries its author's name and, where its code is on GitHub, a link to the repository. Most of those with a live
   site open inside EarthCiv.
