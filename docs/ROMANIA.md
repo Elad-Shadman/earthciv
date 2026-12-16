@@ -61,7 +61,7 @@ a reviewer finds an error, so it cannot come back.
 | Figure | Source | Rule |
 |---|---|---|
 | Jobs by industry (yields) | INS FOM103G, civil employed population by CAEN Rev.3 section and county, 2025 | Food = A; Production = B, C and F; Science = J, K and N; Culture = S. CAEN Rev.3 renamed the section letters: check `SECTIONS` before changing a mapping |
-| GDP (Gold) | Eurostat nama_10r_3gdp (NUTS 3, current prices), 2024 | In euros as Eurostat publishes them. INS reports in lei; Eurostat converts at the ECB's annual average (2024: 1 € = 4.9746 lei, `ert_bil_eur_a`). The build checks GDP in lei ÷ GDP in euros against that rate and stops if they differ by more than 0.1 %; the rate is in `nation.json` `exchange_rate` and in every GDP description |
+| GDP (Gold) | Eurostat nama_10r_3gdp (NUTS 3, current prices), 2024 | In euros as Eurostat publishes them. INS reports in lei; Eurostat converts at the ECB's annual average (2024: 1 € = 4.9746 lei, `ert_bil_eur_a`). The build checks GDP in lei ÷ GDP in euros against that rate and stops if they differ by more than 0.1 %; the rate is in `nation.json` `exchange_rate` and in every GDP description. Romania's GDP is the sum of its 42 counties (€353,423 M), €210 M (0.06 %) under Eurostat's national total (€353,633 M), which also counts the extra-regio territory (`ROZZZ`: activity that belongs to no county) |
 | GDP per person | Eurostat nama_10r_3popgdp (average population), 2024 | Counties and Romania divide GDP by the average population of the GDP's year, the one Eurostat's own `EUR_HAB` figures use (Ilfov 2024: €17,500), not by the 2021 census. Towns have none: theirs is an estimate by where people work, so `gdp_population` is null and they are not ranked by it |
 | GDP by industry | Eurostat nama_10r_3gva, NACE A*10, 2024 | Gross value added at basic prices |
 | Net wage | INS FOM106H, 2025 | Lei a month, one value per county |
@@ -188,4 +188,5 @@ labels drawn on the map stay as they are.
 
 ## Not yet
 
-INS's own UAT census file.
+* The parliamentary elections of 1 December 2024.
+* The census's other tables by UAT: only its population (table 1.22) is read.
