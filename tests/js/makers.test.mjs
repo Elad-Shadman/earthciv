@@ -345,7 +345,8 @@ test("rankCountryPorts picks merged, dedicated country, popular, then first cata
   assert.equal(rankCountryPorts(byCountry("DE"), { catalogOrder: PORTS })[0].id, "deciv");
   // Unrated, Spain's own maps go by GitHub stars: taifas (12) leads.
   assert.equal(rankCountryPorts(byCountry("ES"), { catalogOrder: PORTS })[0].id, "taifas");
-  assert.equal(rankCountryPorts(byCountry("BR"), { catalogOrder: PORTS })[0].id, "terra-a-vista");
+  // Brazil's too: terra-brasilis (10 stars) before terra-a-vista (none).
+  assert.equal(rankCountryPorts(byCountry("BR"), { catalogOrder: PORTS })[0].id, "terra-brasilis");
   // UK has a regional Wales map and a multi-country EU map: full-country/multi beats sub-region.
   assert.equal(rankCountryPorts(byCountry("GB"), { catalogOrder: PORTS })[0].id, "eu-civ");
   // Multi-only European countries prefer the higher-starred Europe Civilization over EU Civ.

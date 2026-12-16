@@ -21,8 +21,8 @@
       "url": null,
       "embed": true,
       "description": "Andrej Karpathy's usaciv as an EarthCiv edition: the lower 48 states & D.C., 3,109 counties, metros, City View and advisors from US public data.",
-      "github_stars": 3,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 20,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "ca",
@@ -43,8 +43,8 @@
       "url": null,
       "embed": true,
       "description": "Built-in EarthCiv edition: 13 provinces & territories, 150+ urban areas, lenses, resources, City View and 10 advisors.",
-      "github_stars": 3,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 20,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "my",
@@ -108,8 +108,8 @@
       "description": "37 European countries on one hex map (EU-27, EFTA & Western Balkans) from Eurostat, Copernicus and UNESCO.",
       "author_twitter": "matheusnpu",
       "author_twitter_source": "https://github.com/lmveprog",
-      "github_stars": 9,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 23,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "eu-civ",
@@ -131,8 +131,8 @@
       "url": "https://kalfasyan.github.io/eu-civ/",
       "embed": true,
       "description": "EU-27 plus UK, EFTA, Türkiye and Balkan Eurostat regions: 325 cities and 1,499 NUTS 3 regions.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 1,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "eurociv",
@@ -155,7 +155,7 @@
       "embed": true,
       "description": "37 European countries and 1,330 NUTS 3 regions on one hex map from Eurostat and other open data, with about 500 cities. In Chinese.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "deciv",
@@ -175,8 +175,8 @@
       "description": "Germany as a hex strategy map built from German and European public statistics.",
       "author_twitter": "TheJol",
       "author_twitter_source": "https://github.com/wdenk",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 1,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "deciv-etisamhaq",
@@ -214,7 +214,7 @@
       "embed": true,
       "description": "The Netherlands' 12 provinces and 342 municipalities on 3 km hexes, in English and Dutch: 56 cities with yields from CBS jobs and value added, 2,447 villages, 24 lenses from CBS, RIVM, KNMI and Kadaster data, and the power plants, wind farms, solar parks and gas fields.",
       "github_stars": 3,
-      "github_stars_checked": "2026-12-10"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "franceciv-astruc",
@@ -253,7 +253,7 @@
       "embed": true,
       "description": "France on a 25 km hexagonal grid built from INSEE, IGN and CORINE open data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "franceciv-pham",
@@ -272,7 +272,7 @@
       "embed": true,
       "description": "France rendered as a strategy-game map from real public data, adapted from usaciv.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "france2027",
@@ -291,7 +291,7 @@
       "embed": true,
       "description": "Metropolitan & overseas France by department with public socio-economic indicators ahead of 2027.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "spainciv-djinn",
@@ -309,8 +309,8 @@
       "url": "https://spainciv.djinnfoundry.com/",
       "embed": true,
       "description": "Interactive hex map of Spain built from public Spanish statistics, based on usaciv.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 1,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "espana-map",
@@ -329,7 +329,7 @@
       "embed": true,
       "description": "Spain as a 4X strategy-game map with hex terrain, cities with yields, lenses and resources.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "spainciv-jokin",
@@ -348,7 +348,7 @@
       "embed": true,
       "description": "Spain as a 4X strategy map powered by official Spanish INE open data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "galiciaciv",
@@ -367,7 +367,7 @@
       "embed": true,
       "description": "High-resolution regional port of Galicia (NW Spain) in hexagons from real public datasets.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "spain-trains-live",
@@ -386,7 +386,7 @@
       "embed": true,
       "description": "Every Renfe train that reports its position, moving in real time on a hex strategy map of Spain, from Renfe open data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "spain-grid-live",
@@ -405,7 +405,7 @@
       "embed": true,
       "description": "Spain's electricity grid live from Red Eléctrica's REData: demand, prices, power plants and exchanges drawn as a power-plant strategy game.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "taifas",
@@ -462,7 +462,7 @@
       "embed": true,
       "description": "Italy as a 4X strategy map adapted from usaciv using Italian public statistics.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "italyciv-ko",
@@ -481,7 +481,7 @@
       "embed": true,
       "description": "A Korean translation of linker81's italyciv: Italy from ISTAT and other public data, with Italian and English one click away.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "italiaciv",
@@ -499,8 +499,8 @@
       "url": "https://italiaciv.marcoreds.com/",
       "embed": true,
       "description": "Italy on a 3 km hex grid, built from ISTAT, MEF, Agenzia delle Entrate (OMI), Eurostat and OpenStreetMap open data: 7,896 municipalities, 107 provinces and 20 regions, with every figure linked to its source, date and licence. It adds an Innovation advisor, with counts of innovative startups and SMEs from the Italian business register.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 2,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "italiaciv-kaiserrrr",
@@ -578,7 +578,7 @@
       "author_twitter": "softonsofa",
       "author_twitter_source": "https://softonsofa.com",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "vnm-civ",
@@ -755,7 +755,7 @@
       "embed": true,
       "description": "Bangladesh on 4,072 hexes, where the rivers are the main character: 64 cities, 19 lenses including floods, cyclones and garment factories, and 14 wonders, from the 2022 census, satellites and OpenStreetMap.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "dkciv",
@@ -774,7 +774,7 @@
       "embed": true,
       "description": "Denmark as a Civilization-style 4X hex-grid strategy map from Danish & international public data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "swissciv",
@@ -793,7 +793,7 @@
       "embed": true,
       "description": "Switzerland rendered as a strategy-game map from Swiss open data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "magyarciv",
@@ -814,7 +814,7 @@
       "author_twitter": "krip_tom",
       "author_twitter_source": "https://github.com/tamasPetki",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "csciv",
@@ -852,7 +852,7 @@
       "embed": true,
       "description": "An early preview of Serbia as a strategy map, in Serbian (Latin and Cyrillic): its outline and main cities, with terrain and statistics still to come.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "cg-civ",
@@ -871,7 +871,7 @@
       "embed": true,
       "description": "Montenegro's 25 municipalities on 1,850 hexes, from MONSTAT, the 2023 Census, the employment agency, OpenStreetMap and Wikidata.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "gr-civ",
@@ -928,26 +928,7 @@
       "embed": true,
       "description": "Türkiye explored as a Civilization-style strategy map built from Turkish public datasets.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
-    },
-    {
-      "id": "iran-civ",
-      "name": "Iran (iran-civ)",
-      "emblem": "🇮🇷",
-      "status": "live",
-      "scope": "country",
-      "region": "Middle East",
-      "countries": ["IR"],
-      "center": [53.7, 32.4],
-      "languages": ["fa", "en"],
-      "license": null,
-      "repo": "kianodd/iran-civ",
-      "author": "kianodd",
-      "url": "https://kianodd.github.io/iran-civ/",
-      "embed": true,
-      "description": "Iran as a Civilization-style map covering 31 provinces, lenses and cities from public data.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "rusciv",
@@ -968,7 +949,7 @@
       "author_twitter": "x1skv",
       "author_twitter_source": "https://github.com/earthciv/earthciv/issues/48",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-28"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "russiaciv-pirrroman",
@@ -1006,7 +987,7 @@
       "embed": true,
       "description": "Kazakhstan's 17 regions and 3 largest cities as a 3D hex strategy map, from the Bureau of National Statistics' 2024–2025 data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "centralasiaciv",
@@ -1027,7 +1008,7 @@
       "author_twitter": "umarov",
       "author_twitter_source": "https://github.com/earthciv/earthciv/issues/35",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "india-civ",
@@ -1048,7 +1029,7 @@
       "author_twitter": "0xAnto",
       "author_twitter_source": "https://github.com/0xAnto",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "indiaciv-mandisdean",
@@ -1105,7 +1086,7 @@
       "embed": true,
       "description": "Pakistan on a 10 km hex grid, built from Census 2023 and other public data: 29 lenses, district panels with ranks, city views, and a source named for every figure.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "pak-civ",
@@ -1146,7 +1127,7 @@
       "author_twitter": "sumirannn",
       "author_twitter_source": "https://github.com/earthciv/earthciv/issues/58#issuecomment-7236384535",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-28"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "nepalciv-rockerritesh",
@@ -1167,7 +1148,7 @@
       "author_twitter": "Rocker_Ritesh",
       "author_twitter_source": "https://github.com/rockerritesh",
       "github_stars": 2,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "civmap",
@@ -1186,7 +1167,7 @@
       "embed": true,
       "description": "Zero-dependency 4X strategy map atlas covering both China and the United States.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "jiuzhou-civ",
@@ -1204,8 +1185,8 @@
       "url": "https://keshaoqin.github.io/jiuzhou-civ/",
       "embed": true,
       "description": "China Civilization-style strategy map built from real public data.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 1,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chinacivmap",
@@ -1223,8 +1204,8 @@
       "url": "https://chinacivmap.com/",
       "embed": true,
       "description": "Mainland China on about 20,000 hexes 25 km apart, with city screens, province views and six yields from public statistics and satellite data.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 2,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chinaciv-wan",
@@ -1243,7 +1224,7 @@
       "embed": true,
       "description": "China on 25 km hexes with lenses, a City View and an Almanac of sources, in English with Chinese names alongside.",
       "github_stars": 1,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chinaciv-zhensong",
@@ -1262,7 +1243,7 @@
       "embed": true,
       "description": "China on 25 km hexes, entirely in Chinese, with 22 lenses, a City View, advisors and a one-click poster of your home city, from National Bureau of Statistics and provincial figures plus model estimates that are labelled as such.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chinaciv-ai",
@@ -1338,8 +1319,8 @@
       "url": "https://i-am-alvin.github.io/taiwanciv/",
       "embed": true,
       "description": "Taiwan as a strategy-game hex map from Taiwan open government data, OSM, WorldCover and SRTM.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 1,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "twciv",
@@ -1354,11 +1335,11 @@
       "license": "MIT",
       "repo": "chuanyuj/twciv",
       "author": "chuanyuj",
-      "url": "https://twciv.jeffjhuang.com/",
+      "url": "https://twciv.jjworks.cc/",
       "embed": true,
       "description": "Interactive strategy map of Taiwan's 22 counties/cities and 368 townships.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "twciv-unowhat",
@@ -1397,7 +1378,7 @@
       "embed": true,
       "description": "South Korea's 256 districts and 161 cities on 3 km hexes, with 52 lenses from KOSIS, public-data APIs and OpenStreetMap.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "koreaciv",
@@ -1416,7 +1397,7 @@
       "embed": true,
       "description": "South Korea on a 5 km hex grid with land-cover, GRDP, population and other lenses, advisors and an explorer, from public statistics.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "kankan-korea",
@@ -1475,7 +1456,7 @@
       "author_twitter": "dotty_yoso_neko",
       "author_twitter_source": "https://github.com/dotty-little-studio/jpciv",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "thaiciv",
@@ -1496,7 +1477,7 @@
       "author_twitter": "xxonnn",
       "author_twitter_source": "https://github.com/anusornc",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "tha-civ",
@@ -1555,7 +1536,7 @@
       "embed": true,
       "description": "The Philippine archipelago with PSA GDP & jobs, power plants, typhoons, earthquakes, City View and advisors.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "phl-civ",
@@ -1594,7 +1575,7 @@
       "embed": true,
       "description": "Malaysia's 160 districts on 10 km hexes from DOSM open data: 23 lenses, from household income and poverty to the durian harvest, and the 14 port authorities sized by cargo.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "sgciv-mutwil",
@@ -1613,7 +1594,7 @@
       "embed": true,
       "description": "Singapore as a 4X strategy map from SingStat, URA, HDB, SPF, NEA and OpenAlex data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "sgciv-bitvct",
@@ -1632,7 +1613,7 @@
       "embed": true,
       "description": "Bilingual (EN/中文) Civilization-style hex map of Singapore built from public data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "id-civilization",
@@ -1653,7 +1634,7 @@
       "author_twitter": "samsusempena",
       "author_twitter_source": "https://github.com/earthciv/earthciv/issues/39",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "auciv",
@@ -1691,7 +1672,7 @@
       "embed": true,
       "description": "Brazil as a strategy map from IBGE, ANEEL, ANP, ANTAQ, ANAC and UNESCO data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "terra-brasilis",
@@ -1711,8 +1692,8 @@
       "description": "Brazil across 15,790 hexagons and 5,571 municipalities from IBGE, MapBiomas and ANEEL.",
       "author_twitter": "letsdataAI",
       "author_twitter_source": "https://github.com/letsdata",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 10,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "civarg",
@@ -1731,7 +1712,7 @@
       "embed": true,
       "description": "Argentina on 10 km hexes, in Spanish and English, with a 1 km inset of Greater Buenos Aires: 37 lenses from Census 2022, registered jobs and wages, crops, cattle and climate, presidential results by departamento from 1983 to 2023, and IGN roads and rail.",
       "github_stars": 0,
-      "github_stars_checked": "2026-12-06"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "peruciv",
@@ -1750,7 +1731,7 @@
       "embed": true,
       "description": "Peru's 25 regions and 196 provinces on 12 km hexes, with 48 cities, a City View, lenses and advisors from INEI and other official open data.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chileciv",
@@ -1769,7 +1750,7 @@
       "embed": true,
       "description": "Continental Chile from Arica to Magallanes: 343 comunas on 5 km hexes, from the 2024 Census, SII, DEMRE and the Central Bank.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chileciv-jspinoza",
@@ -1807,7 +1788,7 @@
       "embed": true,
       "description": "Colombia on 10 km hexes, in Spanish and English: 125 cities with yields from DANE value added, 14 lenses from poverty and internet access to Saber 11 test scores, and real power plants, oil fields and mines.",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-29"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "hermosillo-mapa-vivo",
@@ -1828,7 +1809,7 @@
       "author_twitter": "jmsalcido",
       "author_twitter_source": "https://github.com/jmsalcido",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "mexicociv",
@@ -1865,8 +1846,8 @@
       "url": "https://icy-water-0ee972b0f.5.azurestaticapps.net",
       "embed": true,
       "description": "Independent community Canadian port of usaciv built from real public data.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 2,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "canadahex",
@@ -1886,8 +1867,8 @@
       "description": "All 10 provinces and 3 territories on 25 km hexes, in English and French: 152 metropolitan areas and agglomerations with GDP and 2021 census jobs as yields, 30 lenses, and power plants, mines and the oil sands.",
       "author_twitter": "rez_moss",
       "author_twitter_source": "https://github.com/rezmoss",
-      "github_stars": 3,
-      "github_stars_checked": "2026-11-29"
+      "github_stars": 4,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "canciv-j3ai",
@@ -1944,8 +1925,8 @@
       "url": "https://usaciv.mark-ollila.workers.dev/",
       "embed": true,
       "description": "US hex strategy map fork adding interactive game modes on top of usaciv.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 2,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "chinaciv",
@@ -1965,8 +1946,8 @@
       "description": "Full China port with prefecture cities, railways, highways, ports, power plants and wonders (run locally from source).",
       "author_twitter": "threeaus",
       "author_twitter_source": "https://github.com/threeaus",
-      "github_stars": 45,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 162,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "cnciv",
@@ -1987,7 +1968,7 @@
       "author_twitter": "losingle",
       "author_twitter_source": "https://github.com/losingle",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "eastciv",
@@ -2006,7 +1987,7 @@
       "embed": false,
       "description": "Northeast Asia port covering Korea, Japan, China, Russia and Mongolia on one hex map (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "frciv-dgirard",
@@ -2024,8 +2005,8 @@
       "url": null,
       "embed": false,
       "description": "France on 6,600 10 km hexes with 5 overseas insets, 699 cities and 80+ lenses from ~60 datasets (source only).",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars": 10,
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "gotham",
@@ -2044,7 +2025,7 @@
       "embed": false,
       "description": "New York City as a strategy game built from 15+ municipal public datasets (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "iranciv-zanganeh",
@@ -2063,7 +2044,7 @@
       "embed": false,
       "description": "Iran provinces, shahrestans, power plants, mines and wonders on a usaciv-compatible pipeline (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "usaciv-terra",
@@ -2082,7 +2063,7 @@
       "embed": false,
       "description": "US 4X strategy sandbox & interactive data workbench built from 31 official datasets (source only).",
       "github_stars": 1,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "usaciv-cn",
@@ -2101,7 +2082,7 @@
       "embed": false,
       "description": "Chinese-localized edition of usaciv (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "nipponciv",
@@ -2120,7 +2101,7 @@
       "embed": false,
       "description": "Japan's 47 prefectures as a hex strategy map with population, GDP, Shinkansen, industry and culture data (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "indiaciv-kairon",
@@ -2141,7 +2122,7 @@
       "author_twitter": "kairon007",
       "author_twitter_source": "https://github.com/kairon007",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "bharat-hex-atlas",
@@ -2160,7 +2141,7 @@
       "embed": false,
       "description": "India on one 25 km hex grid from the newest sources, such as GHS-POP 2025, NFHS-6 and PLFS 2025, with no Census 2011 (source only).",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     },
     {
       "id": "canada-civ",
@@ -2181,7 +2162,7 @@
       "author_twitter": "0xshawnpang",
       "author_twitter_source": "https://github.com/shawnpang",
       "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "github_stars_checked": "2026-12-16"
     }
   ]
 }
