@@ -134,6 +134,29 @@ export function portKind(p) {
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+/**
+ * How far (css px, + is down) to slide a name pill of w × h px centred on (lx, ly) so that it covers no pin: 0 when
+ * the label point is clear, else the nearest clear offset, down before up at the same distance. `pins` are
+ * {sx, sy, r} in css px; [top, bottom] is the band the pill must stay in. Null when no offset within `reach` is clear
+ * (a country crowded with pins): the pill then stays on its label point.
+ */
+export function pillShift(lx, ly, w, h, pins, { top = -Infinity, bottom = Infinity, reach = 60, step = 2 } = {}) {
+  const clear = (dy) => {
+    const y0 = ly + dy - h / 2, y1 = ly + dy + h / 2;
+    if (y0 < top || y1 > bottom) return false;
+    return !pins.some(({ sx, sy, r }) => {
+      const nx = Math.max(lx - w / 2, Math.min(sx, lx + w / 2)); // the pill's nearest point to the pin's centre
+      const ny = Math.max(y0, Math.min(sy, y1));
+      return (sx - nx) ** 2 + (sy - ny) ** 2 < (r + 1.5) ** 2;
+    });
+  };
+  for (let d = 0; d <= reach; d += step) {
+    if (clear(d)) return d;
+    if (d && clear(-d)) return -d;
+  }
+  return null;
+}
+
 export function createWorldMap({ canvas, outlines, onHover, onSelectCountry, onOpenCountry, homeLon = 0, insets: initialInsets = null }) {
   const ctx = canvas.getContext("2d");
   const coarse = () => matchMedia("(pointer: coarse)").matches;
@@ -562,15 +585,16 @@ export function createWorldMap({ canvas, outlines, onHover, onSelectCountry, onO
         ctx.fill();
       }
     }
-    forced(); // the picked country's name goes on top of its pins
+    forced(); // the picked country's name, beside its pins (on top of them only where it cannot be)
 
     ctx.restore();
     if (anim) requestDraw();
   }
 
   // Country names, biggest countries first, wherever the name fits inside the country and clear of other labels and
-  // pins. The picked country, and a country hovered in the host's list, are always named, in a pill drawn on top of
-  // the pins: drawLabels() returns the function that draws those.
+  // pins. The picked country, and a country hovered in the host's list, are always named, in a pill drawn after the
+  // pins: drawLabels() returns the function that draws those. The pill slides up or down from the label point to the
+  // nearest place where it hides no pin (pillShift), so a phone, where a country is small, still shows every pin.
   function drawLabels(s, pins) {
     const placed = pins.map((p) => [p.sx - p.r - 1, p.sy - p.r - 1, p.sx + p.r + 1, p.sy + p.r + 1]);
     const hits = (r) => placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
@@ -622,16 +646,17 @@ export function createWorldMap({ canvas, outlines, onHover, onSelectCountry, onO
         if (lx < -tw || lx > cssW + tw || ly < -20 || ly > cssH + 20) continue;
         setText(px);
         const w = tw + 16, h = px + 8;
+        const y = ly + (pillShift(lx, ly, w, h, pins, { top: 2, bottom: cssH - insets.bottom - 2 }) ?? 0);
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(lx - w / 2, ly - h / 2, w, h, h / 2);
-        else ctx.rect(lx - w / 2, ly - h / 2, w, h);
+        if (ctx.roundRect) ctx.roundRect(lx - w / 2, y - h / 2, w, h, h / 2);
+        else ctx.rect(lx - w / 2, y - h / 2, w, h);
         ctx.fillStyle = "rgba(10, 20, 32, 0.9)";
         ctx.fill();
         ctx.strokeStyle = "rgba(236, 208, 142, 0.8)";
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.fillStyle = "#fff3d1";
-        ctx.fillText(c.label, lx, ly + 0.5);
+        ctx.fillText(c.label, lx, y + 0.5);
       }
     };
   }
