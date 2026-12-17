@@ -1,0 +1,94 @@
+{
+  "advisor.people.sources": [
+    "nsc_yearbook",
+    "nsc_population",
+    "ocha_cod_ab"
+  ],
+  "advisor.people.caveats": [
+    "Population is the resident population at the start of 2023 from the National Statistical Committee's Demographic Yearbook 2020–2024. That is the last year counted on the rayon borders the map draws: the 2024 administrative reform moved Bishkek's and Osh's borders and merged rayons, and later figures are on the new borders.",
+    "Kök-Jangak is a unit of its own on OCHA's boundary map but is counted inside Suzak rayon in the yearbook; the map takes its population out of Suzak's.",
+    "Towns inside rayons have their own population, but every other figure (births, deaths, land) is the rayon's."
+  ],
+  "advisor.culture.sources": [
+    "wikidata_unesco",
+    "wikidata_parks",
+    "wikidata_monuments"
+  ],
+  "advisor.culture.disaster_sources": [
+    "usgs_quakes"
+  ],
+  "advisor.culture.caveats": [
+    "Wonders follow published lists, none picked by hand: the three World Heritage properties with parts in Kyrgyzstan, its national parks and nature reserves on Wikidata, and the monuments, peaks and lakes with pages in the most Wikipedia editions (fame abroad, not value).",
+    "No disaster records: Kyrgyzstan publishes no open event-by-event database of disasters with losses. The Earthquakes and Strongest earthquake lenses (USGS catalogue) stand in for the main hazard; mudflows and avalanches are not on the map."
+  ],
+  "advisor.commerce.caveats": [
+    "No freight routes: Kyrgyzstan publishes no open freight flows between oblasts.",
+    "Airports are OurAirports' airports with scheduled service, with a passenger figure where Wikidata has one.",
+    "Roads and rail are OpenStreetMap's: the international and national roads (trunk and primary) and the main lines of the railway, which in Kyrgyzstan is two lines that do not meet inside the country."
+  ],
+  "advisor.economy.sources": [
+    "nsc_grp",
+    "nsc_grp_per_capita",
+    "nsc_farm_output",
+    "nsc_investment",
+    "nsc_graduates",
+    "nsc_hotels",
+    "worldbank_rate"
+  ],
+  "advisor.economy.caveats": [
+    "Every economic figure is by oblast and the cities of Bishkek and Osh, as the National Statistical Committee publishes it. Rayons and towns have none, so only Bishkek and Osh carry yields among the cities.",
+    "Production is investment in fixed capital: the open data has no industrial output by oblast.",
+    "Gold (gross regional product) is counted where the work is done: the Kumtor gold mine puts much of Issyk-Kul's."
+  ],
+  "advisor.prosperity.sources": [
+    "nsc_wage",
+    "nsc_grp_per_capita"
+  ],
+  "advisor.prosperity.caveats": [
+    "Wages are the average monthly nominal wage of employees, by oblast. The many self-employed farmers and traders, and the money sent home by people working in Russia and Kazakhstan, are not in it.",
+    "No unemployment rate by rayon is published in the open data; the map shows none."
+  ],
+  "advisor.energy.sources": [
+    "wri_plants",
+    "wikidata_power",
+    "wikidata_mines"
+  ],
+  "advisor.energy.caveats": [
+    "Power plants of 25 MW or more from the WRI database (2021), each checked against Wikidata, with the stations Wikidata adds since. Most of Kyrgyzstan's power is hydro on the Naryn cascade.",
+    "Mines are the named mines Wikidata places in Kyrgyzstan, some of them closed: not an inventory."
+  ],
+  "advisor.land.sources": [
+    "esri_cover",
+    "etopo",
+    "natural_earth"
+  ],
+  "advisor.land.caveats": [
+    "Land cover is the Sentinel-2 10 m map, sampled 19 times a hex. Rangeland (the mountain pastures) is shown as grassland.",
+    "Relief is set by the spread of height inside a hex, not its altitude: nine tenths of the country is above 1,000 m, so a high flat plateau (a syrt) is drawn flat."
+  ],
+  "advisor.explorer.sources_areas": [
+    "nsc_yearbook",
+    "nsc_grp",
+    "nsc_wage"
+  ],
+  "advisor.explorer.sources_counties": [
+    "ocha_cod_ab",
+    "nsc_yearbook",
+    "esri_cover"
+  ],
+  "advisor.explorer.caveats": [
+    "Population is the resident population at the start of {year} by rayon and city (Demographic Yearbook 2020–2024), on the borders before the 2024 administrative reform, which are the borders on the map."
+  ],
+  "fields.gdp": "Gross regional product at current prices, in som, counted where the work is done ({year}). By oblast and the cities of Bishkek and Osh only.",
+  "fields.gdp_pc": "Gross regional product ÷ the average population of the same year ({year}), the Committee's own per-person figure, in som.",
+  "fields.land_source": "Sentinel-2 10 m land cover",
+  "cv.economy_note": "National Statistical Committee, gross regional product {gdp_year}, current som, counted where the work is done.",
+  "cv.economy_note.no_gdp": "The National Statistical Committee publishes no economic figures for towns inside rayons.",
+  "panel.city_foot.gdp": "Current som, {gdp_year}: the city is a first-level unit, so its figures are the Committee's own.",
+  "panel.city_foot.no_gdp": "The National Statistical Committee publishes no economic figures for towns inside rayons.",
+  "report.gold_basis": "current {currency}",
+  "citizens.none": "There are no citizen figures for {name}.",
+  "cv.no_districts": "{name} has no workers-by-industry figures, so it has no industry districts.",
+  "report.employed_period": "oblast figures",
+  "panel.city_foot": "Yields are the National Statistical Committee's figures for oblasts and the cities of Bishkek and Osh; towns inside rayons have none."
+}
