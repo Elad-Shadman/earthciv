@@ -6,6 +6,8 @@
     {"id": "ca", "name": "Canada", "emblem": "🇨🇦"},
     {"id": "my", "name": "Malaysia", "emblem": "🇲🇾"},
     {"id": "ro", "name": "Romania", "emblem": "🇷🇴",
-     "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"}
+     "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"},
+    {"id": "kg", "name": "Kyrgyzstan", "emblem": "🇰🇬",
+     "map_credit": "Boundaries: Ministry of Emergency Situations via OCHA, CC BY-IGO · © OpenStreetMap contributors"}
   ]
 }
