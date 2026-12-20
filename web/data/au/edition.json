@@ -1,0 +1,96 @@
+{
+  "contract": 3,
+  "id": "au",
+  "name": "Australia",
+  "emblem": "🦘",
+  "title": "EarthCiv · Australia",
+  "description": "Explore the states, territories, cities, terrain and economy of Australia on EarthCiv's interactive strategy map.",
+  "map_label": "Hex map of Australia",
+  "nation": {
+    "vs": "Australia",
+    "code": "AU",
+    "short": "Australia",
+    "the": "Australia",
+    "in": "in Australia",
+    "poss": "Australia's",
+    "the_poss": "Australia's",
+    "adj": "Australian"
+  },
+  "currency": {
+    "code": "AUD",
+    "symbol": "A$",
+    "words": "Australian dollars"
+  },
+  "label_years": true,
+  "off_map": [
+    {"abbr": "OT", "name": "Other Territories (Jervis Bay, Christmas Island, Cocos (Keeling) Islands, Norfolk Island)"}
+  ],
+  "terms": {
+    "region": {
+      "one": "State or territory",
+      "many": "States & territories",
+      "short": "State",
+      "column": "State/terr.",
+      "short_many": "States"
+    },
+    "division": {
+      "one": "local government area",
+      "many": "local government areas",
+      "One": "Local government area",
+      "Many": "Local government areas",
+      "short_many": "LGAs"
+    },
+    "area": {
+      "one": "city",
+      "many": "cities",
+      "areas": "Significant Urban Areas",
+      "metro": "major city",
+      "micro": "regional city",
+      "ranked": "cities and towns",
+      "metro_long": "Significant Urban Area of 100,000+",
+      "micro_long": "Significant Urban Area of 10,000 to 99,999",
+      "both": "Cities & towns"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "resources",
+    "sources",
+    "counties",
+    "citizens",
+    "districts",
+    "infrastructure",
+    "wonders",
+    "military",
+    "disasters"
+  ],
+  "text": "text.json",
+  "view": {
+    "banner_floor_scale": 0.08,
+    "resource_groups": [
+      {"id": "thermal", "label": "Coal, gas & diesel", "types": ["coal_plant", "gas_plant", "oil_plant", "biomass"]},
+      {"id": "water", "label": "Hydro", "types": ["hydro", "pumped_storage"]},
+      {"id": "renew", "label": "Wind & solar", "types": ["wind", "solar"]},
+      {"id": "mines", "label": "Mines", "types": ["iron", "coal_mine", "gold", "copper", "lead_zinc", "nickel", "lithium", "bauxite", "mineral_sands", "critical", "uranium", "industrial"]},
+      {"id": "fields", "label": "Oil & gas", "types": ["oil", "gas", "lng"]}
+    ],
+    "emblem_color": "#00843d"
+  },
+  "sources": {
+    "roles": {
+      "areas": "abs_boundaries",
+      "population": "abs_erp",
+      "growth": "abs_erp",
+      "gdp": "abs_state_accounts",
+      "land": "abs_boundaries",
+      "cover": "esri_cover",
+      "power": "ga_power_stations",
+      "unemployment": "abs_labour_force",
+      "citizens": "census_gcp"
+    }
+  }
+}

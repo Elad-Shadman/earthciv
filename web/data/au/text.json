@@ -1,0 +1,413 @@
+{
+ "load.error_hint": "See the Australia rebuild command in docs/AUSTRALIA.md.",
+ "search.aria": "Search cities, states and territories (/ or Ctrl K)",
+ "search.placeholder": "Search cities & states",
+ "share.credit": "Data: ABS, DEWR, BITRE, Geoscience Australia, DCCEEW, NEMA, NOAA, Esri, Natural Earth",
+ "share.local_label": "Australia edition",
+ "panel.geography": "ABS geography",
+ "panel.growth_source": "ABS Estimated Resident Population (30 June)",
+ "panel.no_cities": "No Significant Urban Areas of 10,000+ people.",
+ "panel.rent": "Median rent / week",
+ "panel.city_industries": "Industries · where residents work",
+ "panel.city_foot": "Population: {population_vintage} (data cube 32180DS0004, Significant Urban Areas). Census figures: {census_vintage} (General Community Profile, tables G01, G02, G43, G54). Unemployment: {unemployment} {gdp} Green ×N = this industry's share of workers is N× the Australian share.",
+ "panel.city_foot.gdp": "Gross State Product, financial year {gdp_year}.",
+ "panel.city_foot.no_gdp": "The ABS publishes no GDP for cities or Significant Urban Areas, only for states and territories.",
+ "panel.city_foot.unemployment_census": "2021 Census (table G43). The monthly Labour Force survey does not publish Significant Urban Areas, and census night (10 August 2021) fell during the Sydney, Melbourne and Canberra lockdowns.",
+ "panel.city_foot.unemployment_survey": "{unemployment_vintage}.",
+ "panel.region_foot": "Population: {population_vintage}. Census figures: {census_vintage}. GSP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Ranks are among the {count} states and territories (1 = largest).",
+ "report.population.description": "Residents on 30 June {year}: the ABS Estimated Resident Population (Regional population, 2024-25), on 2025 Local Government Area and 2021 Significant Urban Area boundaries.",
+ "report.growth_source": "ABS Estimated Resident Population",
+ "report.unemployment.description": "Unemployed ÷ labour force aged 15+. States, territories and Australia: the ABS Labour Force survey's {year} annual average (original series). Cities have no survey figure, so the rankings cover states and territories; every city carries its 2021 Census rate.",
+ "report.gdp_breakdown_note": "{year} industry gross value added, current prices, by state and territory (ABS State Accounts). Ownership of dwellings is its own line; taxes less subsidies on products are left out, so the industries add up to less than GSP.",
+ "report.gdp_industry_credit": "ABS State Accounts, {year} industry gross value added",
+ "report.gdp_per_person_hint": "{regions}: {year} GSP ÷ the ABS's average population for the year (its GSP per capita).",
+ "report.gdp_per_person_hint.metros": " Cities have no GDP: the ABS does not publish it below the state.",
+ "report.gdp_years_hint": "{regions}: financial year {year} GSP. Cities: none published.",
+ "report.employed_period": "2021 Census",
+ "report.gold_basis": "Gross State Product, current prices",
+ "report.unemployment_years_hint": "States: {year} annual average; cities: 2021 Census.",
+ "fields.census_workers_unit": "employed people aged 15+, where they work",
+ "fields.population": "Residents: {population_vintage}.",
+ "fields.growth": "Population change {years} (ABS Estimated Resident Population, 30 June each year).",
+ "fields.gdp": "Gross State Product in current Australian dollars, financial year {year} (ABS State Accounts). The ABS publishes no GDP for cities or LGAs.",
+ "fields.gdp_pc": "GSP ÷ the ABS's average population of the same financial year (its GSP per capita).",
+ "fields.unemployment": "Unemployed ÷ labour force aged 15+: {unemployment_vintage}. Cities have no survey figure; see Unemployment (2021 Census).",
+ "fields.unemployment_census": "Unemployed ÷ labour force aged 15+ in the 2021 Census (table G43), for every area. Census night fell during lockdowns in Sydney, Melbourne and Canberra.",
+ "fields.rent": "Median weekly rent paid by renting households ({census_vintage}, table G02).",
+ "fields.rent_unit": "median rent / week",
+ "fields.home_value": "Not in the census. LGAs carry the median price of established house sales (ABS Data by Region); states and cities have none.",
+ "fields.land_source": "Esri Sentinel-2 10 m land cover",
+ "fields.energy": "Capacity of the operational major power stations Geoscience Australia maps (rooftop solar and small generators are not in it): close to, but not exactly, the state's total.",
+ "fields.area_kind": "Significant Urban Area: one or more contiguous urban centres of 10,000+ people, built from whole SA2s (ABS ASGS 2021). A major city here has 100,000+ residents.",
+ "fields.area_bachelors": "People aged 15+ with a bachelor degree or higher: the city's own 2021 Census figure (tables G49, G43).",
+ "fields.census_workers": "Employed people aged 15 and over who work in the city, all industries, counted at their place of work ({vintage}, table W09).",
+ "fields.citizens_missing": "Blank where the ABS published no figure.",
+ "fields.cz_degree": "People aged 15+ with a bachelor degree or higher ({vintage}, tables G49 and G43).",
+ "fields.cz_degree_label": "Bachelor or more (15+)",
+ "fields.cz_median_age": "Median age of residents ({vintage}, table G02): the city's own median.",
+ "fields.cz_median_age_label": "Median age (city)",
+ "fields.division_metro": "The city holding most of the LGA's area. Significant Urban Areas are built from SA2s, not LGAs, so an LGA can straddle a city's edge.",
+ "cv.population_note": "ABS Estimated Resident Population, 30 June, on 2021 Significant Urban Area boundaries.",
+ "cv.growth_source": "the ABS Estimated Resident Population",
+ "cv.economy_note": "Gross State Product, financial year {gdp_year}, current Australian dollars.",
+ "cv.economy_note.no_gdp": "The ABS publishes no GDP for cities: only states and territories have Gross State Product.",
+ "cv.no_gdp_industries": "The ABS publishes no city GDP. Workforce shows the industries residents work in.",
+ "cv.rent": "Median rent / week",
+ "cv.spread_like": "Australia's",
+ "cv.workforce_compare": "Australia's share",
+ "cv.workforce_note": "2021 Census, table G54: employed people aged 15 and over by ANZSIC industry division, counted where they live. The districts use the Working Population Profile instead (jobs where people work, by subdivision).",
+ "cv.districts_counting": "The Working Population Profile counts employed people aged 15 and over at their place of work, including the self-employed and members of the Australian Defence Force; each city sums the SA2s the ABS puts in it.",
+ "cv.districts_note": "{vintage}, table W09 (ANZSIC 2006 subdivisions). ×N = location quotient against Australia.",
+ "cv.legend_districts_counted": "jobs",
+ "cv.legend_districts_source": "2021 Census (place of work)",
+ "cv.no_districts": "The ABS published no place-of-work counts for {name}, so it has no industry districts.",
+ "cv.panel_link": "These are 2021 Census industry divisions where residents live. The city's specialised districts, from jobs where people work by subdivision, are in the City View.",
+ "cv.foot": "Sources: ABS {census_vintage}; Estimated Resident Population (30 June {year}); {unemployment_vintage}; Geoscience Australia sites. Ranks are among all {count} cities on the map.",
+ "citizens.note": "{vintage}: occupation where people work (Working Population Profile W13, ANZSCO 2013), age (G04), travel to work (G62), highest post-school qualification (G49, G43) and birthplace (G01). Figures are rounded (largest remainder) so each row adds up; hover or tap a figure for its share. ▲▼ = at least 1.5× or at most 0.67× Australia's share. Census day fell during the Sydney, Melbourne and Canberra lockdowns, when many worked at home.",
+ "citizens.none": "The ABS published none of the citizen tables for {name}, so there are no citizen figures here.",
+ "citizens.row_missing": "The ABS did not publish this table for {name}, so this row is left out.",
+ "citizens.median_age": "Median age (2021 Census, table G02)",
+ "citizens.degree": "People aged 15+ with a bachelor degree or higher (2021 Census, tables G49 and G43)",
+ "citizens.born_abroad": "Residents born overseas (2021 Census, table G01, of those whose birthplace was stated)",
+ "citizens.origins_sub": "born in Australia or overseas",
+ "citizens.fields": [
+  [
+   "workforce",
+   "executive",
+   "Managers & business pros"
+  ],
+  [
+   "workforce",
+   "engineer",
+   "Engineers & ICT"
+  ],
+  [
+   "workforce",
+   "healer",
+   "Health workers"
+  ],
+  [
+   "workforce",
+   "service",
+   "Carers & hospitality"
+  ],
+  [
+   "workforce",
+   "farmer",
+   "Farm workers"
+  ],
+  [
+   "workforce",
+   "builder",
+   "Tradies"
+  ],
+  [
+   "workforce",
+   "maker",
+   "Operators & drivers"
+  ],
+  [
+   "age",
+   "child",
+   "Children"
+  ],
+  [
+   "age",
+   "young",
+   "Young adults"
+  ],
+  [
+   "age",
+   "elder",
+   "Elders 65+"
+  ],
+  [
+   "commute",
+   "drove_alone",
+   "Drove to work"
+  ],
+  [
+   "commute",
+   "transit",
+   "Public transport"
+  ],
+  [
+   "commute",
+   "walk",
+   "Walked to work"
+  ],
+  [
+   "commute",
+   "home",
+   "Worked at home"
+  ],
+  [
+   "education",
+   "graduate",
+   "Postgraduate"
+  ],
+  [
+   "nativity",
+   "foreign_born",
+   "Born overseas"
+  ]
+ ],
+ "citizens.phrases": {
+  "workforce": {
+   "executive": [
+    "is a manager or a business, HR or marketing professional",
+    "are managers or business, HR or marketing professionals"
+   ],
+   "engineer": [
+    "is an engineer, scientist, ICT professional or technician",
+    "are engineers, scientists, ICT professionals or technicians"
+   ],
+   "scholar": [
+    "teaches, practises law or social work, or works in the arts or media",
+    "teach, practise law or social work, or work in the arts or media"
+   ],
+   "healer": [
+    "works in health or welfare support",
+    "work in health or welfare support"
+   ],
+   "service": [
+    "works as a carer, in hospitality, protective or personal service, or cleaning",
+    "work as carers, in hospitality, protective or personal service, or cleaning"
+   ],
+   "clerk": [
+    "works in an office or in sales",
+    "work in offices or in sales"
+   ],
+   "farmer": [
+    "farms, or works on a farm, in forestry or gardening",
+    "farm, or work on farms, in forestry or gardening"
+   ],
+   "builder": [
+    "is a tradie or building labourer",
+    "are tradies or building labourers"
+   ],
+   "maker": [
+    "operates machinery, drives, or works in a factory or food trade",
+    "operate machinery, drive, or work in factories or food trades"
+   ]
+  },
+  "education": {
+   "less_than_hs": [
+    "has no post-school qualification",
+    "have no post-school qualification"
+   ],
+   "some_college": [
+    "has a certificate or diploma (TAFE or VET)",
+    "have a certificate or diploma (TAFE or VET)"
+   ],
+   "bachelors": [
+    "has a bachelor degree",
+    "have a bachelor degree"
+   ],
+   "graduate": [
+    "has a graduate diploma or certificate, or a postgraduate degree",
+    "have a graduate diploma or certificate, or a postgraduate degree"
+   ]
+  },
+  "nativity": {
+   "born_in_state": [
+    "was born in Australia",
+    "were born in Australia"
+   ],
+   "foreign_born": [
+    "was born overseas",
+    "were born overseas"
+   ]
+  },
+  "commute": {
+   "drove_alone": [
+    "drove a car to work",
+    "drove a car to work"
+   ],
+   "carpool": [
+    "rode to work as a car passenger",
+    "rode to work as car passengers"
+   ],
+   "transit": [
+    "took public transport",
+    "took public transport"
+   ]
+  }
+ },
+ "citizens.short": {
+  "workforce": {
+   "executive": "Managers",
+   "farmer": "Farm",
+   "builder": "Tradies"
+  },
+  "education": {
+   "less_than_hs": "No qualification",
+   "some_college": "Cert. or diploma",
+   "graduate": "Postgraduate"
+  },
+  "nativity": {
+   "born_in_state": "Born in Australia",
+   "foreign_born": "Born overseas"
+  }
+ },
+ "layers.toggle.roads": "Major highways from Natural Earth",
+ "layers.toggle.rail": "Rail lines from Natural Earth",
+ "layers.toggle.hubs": "BITRE's top ports by international tonnage and airports by passengers",
+ "layers.toggle.wonders": "World Heritage properties, the largest national parks, the universities with the most research income and the most-visited galleries and museums",
+ "layers.toggle.military": "Defence bases as forts (Wikidata; no official list with positions is published)",
+ "layers.toggle.trade": "No trade routes: Australia publishes no open freight flows between regions",
+ "layers.port_source": "BITRE Australian Sea Freight 2023-24 (international freight, top ten ports each way); placed at {placed}.",
+ "layers.airport_source": "BITRE airport traffic (regular public transport passengers); hub classes use the FAA's shares of national boardings.",
+ "layers.airport_cargo": "Airport (cargo only)",
+ "layers.fort_source": "Wikidata's defence sites (RAAF bases, HMAS establishments, Army barracks). Defence publishes no land area or headcount by base.",
+ "layers.fort_area": "Land",
+ "layers.range_source": "No training areas are drawn: Defence publishes no boundaries.",
+ "layers.route_note": "Australia publishes no open freight flows between regions.",
+ "layers.route_value": "<b>{value}</b> of freight in {year}",
+ "almanac.about": "<p>This is the real Australia, drawn like a strategy game, after Andrej Karpathy's usaciv and the EarthCiv editions. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p>\n<h4>How it's built</h4>\n<p>The six states and two mainland territories are projected (GDA94 Australian Albers, an equal-area projection) and cut into {cols}×{rows} hexes, each {hex_km} km corner to corner. Each hex belongs to the state or territory and the Local Government Area covering most of it. Tasmania, the Torres Strait Islands and the larger islands are on the map; the external territories, Lord Howe Island and Macquarie Island are off it.</p>\n<p><b>Cities</b> are the ABS Significant Urban Areas of 10,000 or more residents. Their numbers cover the whole urban area: population is the ABS Estimated Resident Population at 30 June {year}, and every other figure is labelled with its year. Each banner shows the first-named city (Canberra for Canberra - Queanbeyan), at a Natural Earth settlement when one matches, and every city gets its own hex.</p>\n<h4>Controls</h4>\n<p>Drag or arrow keys / WASD to pan · scroll, +/- or double-click to zoom · click a city for its City View, or a state or territory for its profile · / or ⌘K to search · L to cycle lenses · R to show or hide resources · ? for all shortcuts · Esc to close.</p>\n<p>The address bar always holds a link to what you're looking at; use <i>Share</i> to copy it or to download a picture.</p>\n<h4>Data</h4>\n<p>The Australian Bureau of Statistics (ASGS boundaries, the 2021 Census DataPacks, Estimated Resident Population, State Accounts, Labour Force, Data by Region), the Department of Employment and Workplace Relations (Small Area Labour Markets), the Department of Education (research income), BITRE (airport traffic, sea freight), Geoscience Australia (power stations, operating mines), DCCEEW (CAPAD protected areas), NEMA (disaster recovery activations), NOAA (ETOPO1 relief), Esri and Impact Observatory (Sentinel-2 land cover), Natural Earth (neighbouring land, lakes, rivers, settlements, roads, railways), OurAirports and Wikidata (World Heritage properties, campuses, defence bases, port points, visitor counts). <i>Sources</i> lists every file with its address, size and retrieval date.</p>",
+ "almanac.amenities": "<p>Each figure is labelled with its year. Population is the ABS Estimated Resident Population at 30 June {year}, with growth since 30 June 2021. Workers by industry, income, rent, age, education and birthplace are from the 2021 Census (census night was 10 August 2021). Income is the median total household income per week times 52. GSP is for the financial year {gdp_year} (ABS State Accounts) for the states, territories and Australia; the ABS publishes no GDP for cities. Unemployment = unemployed ÷ labour force aged 15+: the Labour Force survey's {unemployment_year} annual average for the states and Australia, DEWR's Small Area Labour Markets (smoothed, June quarter 2026) for LGAs, and the 2021 Census for cities, labelled as such. Rent is the median weekly rent.</p>",
+ "almanac.regions": "<p>Click a land hex to see its state or territory. Population is the 30 June {year} estimate; the other numbers come from the same 2021 Census tables as the cities. GSP comes from the ABS State Accounts for {gdp_year}, current prices. Ranks are among the 8 states and territories (1 = largest).</p>\n<p>Canberra - Queanbeyan and Albury - Wodonga cross a state border; each is listed under the state of its ABS code (the ACT and New South Wales).</p>",
+ "almanac.lenses_intro": "<p>Lenses show Local Government Area figures: density and change from the ABS Estimated Resident Population (2021 to {year}), 2021 Census measures, DEWR unemployment, house prices and disaster activations. A hex takes the LGA found at most of its samples.</p>",
+ "almanac.resources_intro": "<p>Resource markers show Geoscience Australia's operational major power stations, with their generating capacity, and its operating mines (December 2025), with their commodity group, plus the few oil fields Wikidata locates. A site on water moves to the nearest land hex. Zoom in to see more sites. Press <b>R</b> to show or hide them.</p>",
+ "almanac.beyond_borders": "Neighbouring land (Papua New Guinea, Indonesia, Timor-Leste) is shaded for geographic context.",
+ "advisor.council.note": "All figures are public data: the ABS 2021 Census, Estimated Resident Population, State Accounts, Labour Force and Data by Region, DEWR's Small Area Labour Markets, BITRE's airport and sea freight statistics, Geoscience Australia's power stations and mines, DCCEEW's protected areas, NEMA's disaster recovery activations, the Department of Education's research income and Esri's land cover. Each dashboard lists its sources and caveats at the bottom.",
+ "advisor.economy.sources": [
+  "abs_state_accounts",
+  "census_gcp",
+  "abs_erp",
+  "abs_labour_force"
+ ],
+ "advisor.economy.gdp_kicker": "Australia · {year}",
+ "advisor.economy.gdp_note": "Industry gross value added by ANZSIC division, current prices, where the work is done (ABS State Accounts). Hover an industry to light up the states and territories where it is the biggest share of the economy; click it to rank the cities whose workers specialise in it.",
+ "advisor.economy.workers_note": "Employed residents by industry, where they live (2021 Census). The ABS publishes no GDP for cities, so this dashboard ranks cities by workers. Hover an industry to light up the states where it is the biggest share of jobs; click it to rank the cities that specialise in it.",
+ "advisor.economy.caveats": [
+  "GSP by industry is financial year {gdp_industry_year} industry gross value added in current prices; ownership of dwellings (owner-occupiers' imputed rent) is its own line, and taxes less subsidies on products are left out, so industries add up to less than GSP.",
+  "GSP is counted where the work is done; workers and specialisation are counted where they live (2021 Census), so a mine's fly-in fly-out workforce counts in the city where it lives.",
+  "The ABS publishes Gross State Product only: no city or LGA has GDP.",
+  "The unemployment colour is from the {unemployment_vintage}; workers are from the 2021 Census and population from the 30 June {year} estimates."
+ ],
+ "advisor.energy.sources": [
+  "ga_power_stations",
+  "ga_operating_mines",
+  "wikidata_energy"
+ ],
+ "advisor.energy.caveats": [
+  "Power stations are Geoscience Australia's operational major power stations (most with AEMO as the source of their attributes); rooftop solar and small generators are not sites. Stations with no capacity recorded count as 0 MW.",
+  "Mines are Geoscience Australia's operating mines at December 2025, with a commodity group but no production or output measure.",
+  "Oil and gas: Wikidata locates only nine oil fields. Australia's offshore gas (the North West Shelf, Browse, Gippsland) and its LNG plants are missing; see the mining industry in the Economy dashboard."
+ ],
+ "advisor.energy.mines_sub": "Geoscience Australia, Dec 2025",
+ "advisor.energy.oilgas_label": "Oil & gas sites",
+ "advisor.energy.oilgas_sub": "Wikidata (not an inventory)",
+ "advisor.energy.regions_note": "Mapped capacity per state or territory, by type. Click one to filter everything to it; click it again to clear.",
+ "advisor.energy.min_note": "The capacity filter only shows power stations.",
+ "advisor.people.sources": [
+  "abs_erp",
+  "abs_boundaries",
+  "census_gcp"
+ ],
+ "advisor.people.residents_sub": "30 June {year} estimate",
+ "advisor.people.growth_sub": "ABS ERP, 30 June",
+ "advisor.people.growth_note": "Population change {years} (ABS Estimated Resident Population, 30 June). Cities of {min}+ people.",
+ "advisor.people.density_note": "Local Government Areas by residents per km² (log scale). Switch to <i>people</i> to weight each LGA by its population: most Australians live in the dense tail. Hover a bar to see those LGAs; click to keep them outlined.",
+ "advisor.people.caveats": [
+  "Population is the ABS Estimated Resident Population at 30 June {year}, growth from 30 June 2021: LGAs on 2025 boundaries, cities on 2021 Significant Urban Area boundaries. Age, birthplace and the other census measures are 2021 Census figures.",
+  "Local Government Areas are councils (shires, cities, municipalities, regional councils); unincorporated areas such as Unincorporated Far West NSW count as one each.",
+  "An LGA's dot shows its median age; the median of a group of LGAs is not the average of their medians."
+ ],
+ "advisor.prosperity.sources": [
+  "census_gcp",
+  "abs_labour_force",
+  "dewr_salm",
+  "abs_regional"
+ ],
+ "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force aged 15+ ({unemployment_vintage}). Cities of {min}+ people have only their 2021 Census rate.",
+ "advisor.prosperity.poverty_title": "Low income",
+ "advisor.prosperity.poverty_rates": "low-income rates",
+ "advisor.prosperity.poverty_note": "The census publishes no poverty line, so this chart is empty for Australia.",
+ "advisor.prosperity.caveats": [
+  "Income, rent and education are {census_vintage} figures. Household income is the weekly median times 52.",
+  "Unemployment: {unemployment_vintage}. Cities have no survey rate; the Explorer has the 2021 Census rate for every area.",
+  "House prices are the median price of established house sales by LGA (ABS Data by Region), not a valuation of every home; states and cities have none, so affordability compares LGAs only.",
+  "Australia has no official poverty line; the census has no low-income measure, so the poverty charts are left out."
+ ],
+ "advisor.knowledge.sources": [
+  "census_gcp",
+  "census_wpp",
+  "herdc_income"
+ ],
+ "advisor.knowledge.blurb": "Degrees, incomes and the science workforce.",
+ "advisor.knowledge.degrees_note": "Share of people 15+ with a bachelor degree or more against median household income (2021 Census); colour = residents per km². Drag to select; hover the map to find a place.",
+ "advisor.knowledge.caveats": [
+  "Science workers are counted where they live (2021 Census) and cover whole industries (a law firm's receptionist counts; a hospital's researcher does not).",
+  "Degrees are for people aged 15 and over (the ABS table starts at 15; the U.S. edition uses 25+), so student towns read a little low.",
+  "The census has no broadband question in 2021, so the U.S. edition's broadband charts are left out."
+ ],
+ "advisor.land.sources": [
+  "esri_cover",
+  "abs_boundaries"
+ ],
+ "advisor.land.kicker": "Australia",
+ "advisor.land.cover_note": "Share of the land in each cover type (Esri Sentinel-2 10 m land cover, about 100 samples per hex, averaged over every hex). Hover a type to light up the hexes where it is the largest cover; click to keep them lit.",
+ "advisor.land.farmland_sub": "crops (grazing land is rangeland)",
+ "advisor.land.regions_note": "Each state's and territory's land by cover type. Sort by any cover; hover one to outline it, click to open it.",
+ "advisor.land.regions_title": "The states' make-up",
+ "advisor.land.caveats": [
+  "Land cover is Esri's Sentinel-2 map, exported at about 1.5 km and sampled on a 4 km lattice inside each hex, so small features blur into their surroundings.",
+  "Esri's rangeland class holds grassland and scrub alike: the sheep and cattle country and the spinifex deserts. Grazing land is rangeland, not farmland, here.",
+  "Farm workers are counted where they live (2021 Census) and include forestry and fishing."
+ ],
+ "advisor.military.blurb": "Defence bases, and where serving members and veterans live.",
+ "advisor.commerce.blurb": "The busiest ports and airports.",
+ "advisor.commerce.ports_what": "Top ports by international freight (tonnes)",
+ "advisor.commerce.pax_note": "Passengers boarding regular public transport flights (BITRE), {year}; change on the year before.",
+ "advisor.commerce.cargo_note": "No air cargo figures are shown.",
+ "advisor.commerce.caveats": [
+  "Australia publishes no open freight flows between regions, so there are no trade routes.",
+  "Ports are BITRE's top ten by international exports and top ten by imports (2023-24, tonnes); a port in only one list shows only that direction. Coastal freight is not included.",
+  "Airports are BITRE's regular public transport passengers, placed with OurAirports coordinates.",
+  "Natural Earth roads and rails are map art, not statistics: a simplified alignment of the main network."
+ ],
+ "advisor.commerce.callout": "Australia publishes no open freight flows between regions, so this dashboard shows ports and airports only.",
+ "advisor.commerce.zones_note": "No freight zones: Australia publishes no open regional freight flows.",
+ "advisor.commerce.zone_whole": "The whole state or territory.",
+ "advisor.culture.blurb": "Wonders of the land, and the disasters places endure.",
+ "advisor.culture.sources": [
+  "wikidata_world_heritage",
+  "capad_terrestrial",
+  "herdc_income",
+  "wikidata_visitors"
+ ],
+ "advisor.culture.disaster_sources": [
+  "nema_drfa"
+ ],
+ "advisor.culture.disasters_kicker": "Disaster Recovery Funding Arrangements",
+ "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there. World Heritage properties are listed, not ranked; national parks are ranked by area, universities by research income and landmarks by visitors.",
+ "advisor.culture.park_visits_sub": "no national count of park visits is published",
+ "advisor.culture.caveats": [
+  "World Heritage properties come from Wikidata's copy of UNESCO's list; serial properties stand at one point.",
+  "National parks are ranked by area (CAPAD 2024): Australia publishes no national count of park visits.",
+  "Universities rank by research income (HERDC {park_year}); campus points come from Wikidata.",
+  "Landmarks are the most-visited places among those Wikidata gives a yearly visitor count: not a complete list.",
+  "Disasters: {rule}",
+  "Religion is mapped as context only (the census question is optional), so there is no faith chart."
+ ],
+ "advisor.explorer.sources_areas": [
+  "census_gcp",
+  "abs_erp",
+  "abs_state_accounts"
+ ],
+ "advisor.explorer.sources_counties": [
+  "census_gcp",
+  "abs_erp",
+  "dewr_salm",
+  "abs_regional",
+  "nema_drfa"
+ ],
+ "advisor.explorer.region_example": "e.g. NSW",
+ "advisor.explorer.caveats": [
+  "Census figures are {census_vintage}; population is the 30 June {year} estimate. GSP is the ABS's {gdp_year} figure for states and territories, counted where the work is done; cities have none. Workers are counted where they live.",
+  "Unemployment: states {unemployment_vintage}; LGAs DEWR SALM, June quarter 2026; cities the 2021 Census.",
+  "Significant Urban Areas are built from SA2s, not LGAs, so cities have no rolled-up LGA columns."
+ ]
+}

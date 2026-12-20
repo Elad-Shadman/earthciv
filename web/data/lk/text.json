@@ -1,0 +1,281 @@
+{
+  "search.placeholder": "Search towns & provinces",
+  "search.aria": "Search towns, provinces and DS divisions (/ or Ctrl K)",
+  "share.credit": "Data: DCS, CBSL, SLTDA, SLPA, UGC, CEB, DMC, OCHA, OSM, NOAA, Esri",
+  "share.local_label": "Sri Lanka edition",
+  "load.error_hint": "See the Sri Lanka rebuild command in docs/SRILANKA.md.",
+  "almanac.about": "<p>This is the real Sri Lanka, drawn like a strategy game. Every tile, town and number comes from public data, listed under <i>Sources</i>.</p><h4>How it's built</h4><p>The nine provinces and their 339 Divisional Secretariat (DS) divisions are projected (Lambert azimuthal equal-area, centred on the island) and cut into {cols}×{rows} hexes, each {hex_km} km corner to corner. Each hex belongs to the DS division covering most of its seven sample points, and so to its district and province.</p><p><b>Towns</b> are the Municipal and Urban Councils, the local authorities that are legally urban; the contiguous councils around Colombo are one city, Colombo. Their people are the Census of Population and Housing {year}, which gives each Grama Niladhari division's residents by kind of local authority: each DS division's municipal and urban residents go to the nearest council of that kind in the same district.</p><p>Gold is GDP from the Central Bank of Sri Lanka's provincial accounts; citizens are the employed persons of the Labour Force Survey. Below the province both are estimates, shared down by the rules in each panel's notes.</p>",
+  "almanac.regions": "<p>Click a land hex to see its province. Population is the census day count of {year}; GDP is CBSL's provincial GDP for {gdp_year} at current market prices, in rupees, and the nine provinces add up to Sri Lanka's GDP. Workers and unemployment are the Labour Force Survey 2025; household income is HIES 2019. Ranks are among the nine provinces (1 = largest).</p>",
+  "almanac.lenses_intro": "<p>Lenses show DS division figures from the {year} census (population, age, local authority, housing and amenities, ethnicity and religion) and district figures from the Labour Force Survey, HIES and the poverty tables, which are not published by DS division. The hex uses the DS division found at most of its samples.</p>",
+  "almanac.beyond_borders": "Southern India across the Palk Strait and the Gulf of Mannar is shaded for geographic context.",
+  "almanac.resources_intro": "<p>Resource markers show power stations of 10 MW or more from the Ceylon Electricity Board's Sales and Generation Data Book 2024 (at WRI's or Wikidata's point for the station), mines, quarries and salterns from the USGS Minerals Yearbook 2024 (graphite, gems, phosphate, mineral sands, salt, kaolin), and the districts with the most tea, rubber, coconut (Economic Census 2013/14) and paddy (Maha 2023/24). <b>Not on the map:</b> stations the data book lists but no open source places (most small solar and some wind farms), and estates themselves: plantation figures are by district. Press <b>R</b> to show or hide them.</p>",
+  "panel.geography": "Census geography",
+  "panel.growth_source": "Censuses of 2012 and 2024",
+  "panel.no_cities": "No Municipal or Urban Council.",
+  "panel.city_foot": "Population: {population_vintage}, attributed to the council by DS division (an estimate). Unemployment: {unemployment} {gdp} Green ×N = this industry's share of workers is N× the Sri Lankan share (estimates from the Labour Force Survey's district sectors and province industries).",
+  "panel.city_foot.gdp": "Estimated GDP, {gdp_year}, current market prices: CBSL's provincial GDP shared to districts by sector workers, then to the council by population.",
+  "panel.city_foot.no_gdp": "CBSL publishes no GDP for this area.",
+  "panel.city_foot.unemployment_survey": "Labour Force Survey {unemployment_year}, the district's rate (population-weighted where a council spans districts).",
+  "panel.city_foot.unemployment_census": "No survey figure.",
+  "panel.region_foot": "Population: {population_vintage}. GDP: {gdp_vintage}. Unemployment: {unemployment_vintage}. Ranks are among the {count} provinces (1 = largest).",
+  "report.population.description": "Residents on census day {year} (Census of Population and Housing, final results).",
+  "report.growth_source": "Censuses of 2012 and 2024",
+  "report.unemployment.description": "Unemployed ÷ labour force, the Labour Force Survey 2025's annual figure: Table 5.6 for provinces, Table 5.3 for districts (towns take their district's rate). DCS warns that district rates have wide margins of error.",
+  "report.unemployment_years_hint": "{regions} and towns: {year}.",
+  "report.employed_period": "{year} Labour Force Survey",
+  "report.gdp_years_hint": "{regions}: {year} GDP (CBSL). Towns: estimates shared down from their province, {metro_year}. Current market prices, rupees.",
+  "report.gdp_per_person_hint": "{regions}: {year} GDP ÷ census {year} residents.",
+  "report.gdp_per_person_hint.metros": " Towns: estimated {metro_year} GDP ÷ residents; towns of {min}+ people.",
+  "report.gdp_industry_credit": "CBSL, provincial GDP {year} by sector (current market prices)",
+  "report.gdp_breakdown_note": "{year} GDP by sector at current market prices, the nine provinces summed; shares are of the three sectors, which leave out taxes less subsidies on products, so they add to less than GDP.",
+  "report.gold_basis": "current {currency}",
+  "fields.population": "Residents: {population_vintage}.",
+  "fields.growth": "Population change {years}, census to census (districts and provinces; towns by council, an approximation).",
+  "fields.gdp": "GDP at current market prices: CBSL's provincial figure for {year}; towns are estimates for {metro_year}.",
+  "fields.gdp_pc": "GDP ÷ residents ({year}, census population), current rupees.",
+  "fields.unemployment": "Unemployed ÷ labour force ({unemployment_vintage}).",
+  "fields.land_source": "Sentinel-2 10 m land cover, 2025",
+  "fields.area_kind": "Municipal Council area (a municipality) or Urban Council area. Colombo is the conurbation of eleven councils around the commercial capital and Sri Jayawardenepura Kotte.",
+  "fields.division_metro": "None: towns are council areas, which cut across DS divisions.",
+  "fields.energy": "Capacity of the mapped power stations of 10 MW or more (CEB data book 2024): not the total generating capacity.",
+  "cv.population_note": "Census of Population and Housing 2024: each DS division's municipal and urban council residents, attributed to the nearest council of that kind.",
+  "cv.growth_source": "the censuses of 2012 (Statistical Abstract Table 2.4) and 2024",
+  "cv.economy_note": "Estimated GDP, {gdp_year}, current market prices: CBSL's provincial GDP shared to districts by sector workers (LFS 2025) and to the council by population.",
+  "cv.economy_note.no_gdp": "CBSL publishes no GDP for this area.",
+  "cv.workforce_note": "Labour Force Survey 2025: each district's workers in agriculture, industry and services, split by its province's mix of 17 industry groups and shared to the council by population. An estimate, counted where people live.",
+  "cv.workforce_compare": "its Sri Lankan share",
+  "cv.districts_counting": "The Labour Force Survey publishes workers in three sectors for districts and in 17 industry groups for provinces, not for towns. A council's workers are its district's, shared by population, with its province's mix inside each sector. Councils in one district therefore have the same mix: read a district as the province's industry concentrated here, not as a count of the council's own workers.",
+  "cv.districts_note": "{vintage}. ×N = location quotient against Sri Lanka: estimates, not counts. The survey prints no port, aviation or defence workers, arts only with real estate and utilities only with construction, so there are no Harbor, Aerodrome, Encampment, Theater square or Aqueduct districts.",
+  "cv.no_districts": "{name} has no workers-by-industry estimate, so it has no industry districts.",
+  "cv.spread_like": "Sri Lanka's",
+  "cv.legend_districts_counted": "workers",
+  "cv.legend_districts_source": "estimated from district and province workers",
+  "cv.foot": "Sources: DCS Census of Population and Housing {year}; CBSL provincial GDP ({gdp_vintage}); {unemployment_vintage}; CEB, USGS and DCS resource sites. Ranks are among all {count} towns on the map.",
+  "cv.panel_link": "These are Labour Force Survey estimates. The town's specialised districts are in the City View.",
+  "citizens.none": "The census has no figures for {name}, so there are no citizens here.",
+  "citizens.row_missing": "No table of this below the national level could be read (education, how people get to work and where people were born are all missing), so this row is left out.",
+  "citizens.median_age": "Median age, from the census's single years of age",
+  "citizens.degree": "Not shown: the census's education tables were not extracted for this build.",
+  "citizens.note": "{vintage}. Age: the 2024 census by single years, for the DS divisions the council covers in the share of their people who live under it. Occupation: the Labour Force Survey publishes it by province only, so each town takes its province's mix of employed persons (ISCO-08 major groups) applied to its estimated workers. Figures are rounded (largest remainder) so each row adds up; hover or tap a figure for its share. ▲▼ (age only; the occupation row is a province mix) = at least 1.5× or at most 0.67× Sri Lanka's share. Rows are never split by ethnicity or religion.",
+  "citizens.short": {
+    "age": {
+      "child": "Under 15",
+      "young": "15–34",
+      "midlife": "35–64",
+      "elder": "65+"
+    },
+    "workforce": {
+      "executive": "Managers",
+      "engineer": "Professionals",
+      "clerk": "Clerks",
+      "service": "Service & sales",
+      "farmer": "Farmers & fishers",
+      "builder": "Craft trades",
+      "maker": "Operators & labourers"
+    }
+  },
+  "citizens.phrases": {
+    "age": {
+      "child": [
+        "is a child (under 15)",
+        "are children (under 15)"
+      ],
+      "young": [
+        "is aged 15–34",
+        "are aged 15–34"
+      ],
+      "midlife": [
+        "is aged 35–64",
+        "are aged 35–64"
+      ],
+      "elder": [
+        "is 65 or older",
+        "are 65 or older"
+      ]
+    },
+    "workforce": {
+      "executive": [
+        "is a manager or senior official",
+        "are managers or senior officials"
+      ],
+      "engineer": [
+        "is a professional or technician",
+        "are professionals or technicians"
+      ],
+      "clerk": [
+        "is a clerk",
+        "are clerks"
+      ],
+      "service": [
+        "works in services or sales",
+        "work in services or sales"
+      ],
+      "farmer": [
+        "farms, fishes or works the forests",
+        "farm, fish or work the forests"
+      ],
+      "builder": [
+        "works in a craft or trade",
+        "work in crafts and trades"
+      ],
+      "maker": [
+        "operates machines or does elementary work",
+        "operate machines or do elementary work"
+      ]
+    }
+  },
+  "citizens.fields": [
+    [
+      "age",
+      "child",
+      "Children under 15"
+    ],
+    [
+      "age",
+      "young",
+      "Aged 15-34"
+    ],
+    [
+      "age",
+      "elder",
+      "Elders 65+"
+    ],
+    [
+      "workforce",
+      "farmer",
+      "Farmers & fishers"
+    ],
+    [
+      "workforce",
+      "engineer",
+      "Professionals"
+    ]
+  ],
+  "layers.toggle.roads": "Expressways and A roads from OpenStreetMap",
+  "layers.toggle.rail": "Railway lines from OpenStreetMap",
+  "layers.toggle.hubs": "Ports (SLPA cargo 2024) and airports with scheduled flights",
+  "layers.toggle.wonders": "UNESCO World Heritage Sites, the most-visited cultural sites and national parks, and the largest universities",
+  "layers.toggle.military": "Not built for Sri Lanka: no published personnel or land areas to check a list of bases against, so this switch draws nothing",
+  "layers.toggle.trade": "Not built for Sri Lanka: no open freight flows between provinces were found, so this switch draws nothing",
+  "layers.port_unit": "tonnes",
+  "layers.port_source": "Sri Lanka Ports Authority, Annual Report 2024; Wikidata's harbour point.",
+  "layers.airport_source": "Passengers from Wikidata's yearly figures (Bandaranaike 2025, Mattala 2019); boardings are half of them, an estimate. The other airports have no published traffic here.",
+  "advisor.council.note": "All figures are public data: the Department of Census and Statistics' Census of Population and Housing 2024, Labour Force Survey 2025, HIES 2019, Statistical Abstract and paddy statistics; the Central Bank's provincial GDP; the Tourism Development Authority's visitor counts; the Ports Authority's annual report; the University Grants Commission's statistics; the Ceylon Electricity Board's data book; the Disaster Management Centre's DesInventar database; OCHA's boundaries, OpenStreetMap, USGS, UNESCO, Protected Planet, ETOPO and Esri land cover. Each dashboard lists its sources and caveats at the bottom.",
+  "advisor.people.sources": [
+    "census2024",
+    "abstract",
+    "cod_ab"
+  ],
+  "advisor.people.residents_sub": "census {year}",
+  "advisor.people.growth_sub": "census to census",
+  "advisor.people.growth_note": "Population change {years}, census to census. Towns of {min}+ people; their change is by council, an approximation.",
+  "advisor.people.density_note": "DS divisions by residents per km² (log scale). Switch to <i>people</i> to weight each division by its population. Hover a bar to see those divisions; click to keep them outlined.",
+  "advisor.people.caveats": [
+    "Population is the census day count of 2024 (final results); growth runs from the 2012 census and is shown by district, because several DS divisions were redrawn between the censuses.",
+    "Town populations are attributed: the census gives each Grama Niladhari division's municipal and urban council residents but not the council's name, so each DS division's are given to the nearest council of that kind in its district.",
+    "Ethnicity and religion lenses show each group's share of residents, on one neutral scale from 0 to 100%. Nothing else in the edition reads them."
+  ],
+  "advisor.explorer.caveats": [
+    "DS divisions are the 339 Divisional Secretariat divisions of OCHA's boundary file (COD-AB v03); the census's Kalmunai and Kalmunai North Sub share one polygon. Eleven small urban divisions are smaller than a hex and have none, but their people are counted.",
+    "Towns are the Municipal and Urban Councils; Colombo is the conurbation of eleven councils (see the Almanac). GDP, workers, income and unemployment below the district are shared from the district, so DS divisions of one district differ only in size."
+  ],
+  "advisor.explorer.sources_areas": [
+    "census2024",
+    "cbsl_pgdp",
+    "lfs",
+    "hies"
+  ],
+  "advisor.explorer.sources_counties": [
+    "cod_ab",
+    "census2024",
+    "cbsl_pgdp",
+    "lfs",
+    "hies",
+    "abstract"
+  ],
+  "advisor.explorer.region_example": "e.g. Kandy",
+  "advisor.economy.sources": [
+    "cbsl_pgdp",
+    "lfs",
+    "census2024",
+    "midyear_population"
+  ],
+  "advisor.economy.gdp_kicker": "Sri Lanka · {year}",
+  "advisor.economy.gdp_note": "Value added by agriculture, industry and services at current market prices, the nine provinces summed (CBSL). Hover a sector to light up the provinces where it is the biggest share of the economy.",
+  "advisor.economy.workers_note": "Employed persons by industry, counted where they live (Labour Force Survey 2025, by province). Hover an industry to light up the provinces where it is the biggest share of jobs; click it to rank the towns that specialise in it. Town figures are estimates (see the notes below).",
+  "advisor.economy.caveats": [
+    "GDP is CBSL's provincial GDP for {year} (provisional) at current market prices. The nine provinces add up to Sri Lanka's GDP. CBSL does not allocate taxes less subsidies on products to sectors, so the three sectors add up to less than GDP.",
+    "CBSL publishes no GDP below the province. Districts are estimated by sharing each provincial sector by the district's workers in it (Labour Force Survey 2025), and the unallocated part by population; DS divisions and towns take their district's GDP by population.",
+    "Workers by industry are Labour Force Survey 2025 estimates: three sectors by district, 17 industry groups by province. Arts and recreation are published only with real estate, so the Culture yield counts accommodation and food service, the tourist trade."
+  ],
+  "advisor.prosperity.sources": [
+    "hies",
+    "abstract",
+    "lfs",
+    "census2024"
+  ],
+  "advisor.prosperity.caveats": [
+    "Incomes are median monthly household income in rupees from HIES 2019 ({income_vintage}), before the 2022 economic crisis; they are not adjusted for inflation since. Poverty is the 2019 poverty headcount ratio (Statistical Abstract Table 4.6).",
+    "HIES and the poverty tables are published by district, so every DS division and town shows its district's figure (towns spanning districts take the population-weighted mean).",
+    "Unemployment: {unemployment_vintage}. DCS warns that district rates have wide margins of error."
+  ],
+  "advisor.prosperity.poverty_title": "Poverty",
+  "advisor.prosperity.poverty_rates": "poverty headcount ratios",
+  "advisor.prosperity.poverty_note": "Districts by the share of people below the official poverty line (2019). Hover a bar to outline those divisions; the table lists them all.",
+  "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force ({unemployment_vintage}). Towns of {min}+ people.",
+  "advisor.energy.sources": [
+    "ceb",
+    "wri_plants",
+    "wikidata",
+    "usgs_minerals"
+  ],
+  "advisor.energy.regions_note": "Mapped capacity per province, by type. Click one to filter everything to it; click it again to clear.",
+  "advisor.energy.caveats": [
+    "Power stations are those of 10 MW or more in the Ceylon Electricity Board's Sales and Generation Data Book 2024, with CEB's units grouped into stations. A station is drawn at the point WRI's Global Power Plant Database or Wikidata gives for it; stations neither places (most private solar farms, some wind farms and two small CEB oil plants) are counted in the note but not drawn.",
+    "Hydro dominates the hill country, wind and coal the north-west coast at Norochcholai and Mannar, and oil plants Colombo.",
+    "Mines are the facilities of the USGS Minerals Yearbook 2024 placed at the town their location names; the six gem areas share one licensed capacity. Production by commodity is national only."
+  ],
+  "advisor.land.sources": [
+    "esri_cover",
+    "abstract",
+    "cod_ab"
+  ],
+  "advisor.land.kicker": "Sri Lanka",
+  "advisor.land.caveats": [
+    "Land cover is the Sentinel-2 10 m map for 2025 sampled at 7 points per hex, so small features blur into their surroundings.",
+    "That map classes tea, rubber and coconut estates as trees, so tree cover includes the plantations of the hill country and the coconut triangle: it is not natural forest. Paddy reads as cropland.",
+    "Plantation and paddy areas are by district (DCS): the estates themselves are not mapped."
+  ],
+  "advisor.culture.sources": [
+    "unesco",
+    "sltda",
+    "ugc"
+  ],
+  "advisor.culture.disaster_sources": [
+    "desinventar"
+  ],
+  "advisor.culture.blurb": "Wonders of the land and its past, and the disasters places endure.",
+  "advisor.culture.park_visits_sub": "national parks and wildlife sites, {year}",
+  "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there. World Heritage Sites are UNESCO's list; cultural sites and national parks are ranked by 2023 visitors (SLTDA); universities by undergraduates (UGC 2024).",
+  "advisor.culture.disasters_kicker": "DesInventar records, Disaster Management Centre",
+  "advisor.culture.caveats": [
+    "Wonders follow published rules and never community or faith: UNESCO's World Heritage List (which includes the Sacred Cities of Anuradhapura and Kandy and the Dambulla cave temple), the Central Cultural Fund sites and national parks with the most visitors in 2023, and the state universities with the most undergraduates in 2024.",
+    "Disasters are records of DesInventar Sri Lanka (Disaster Management Centre), 1974 to 2020: one record per hazard and place, so a cyclone counts once per division it struck. Recording was dense to 2010 and thin after, so fewer recent records are a gap, not fewer disasters. The database records no costs, so the cost columns are blank. Epidemics, animal attacks and house fires are left out."
+  ],
+  "advisor.commerce.sources": [
+    "slpa",
+    "ourairports",
+    "wikidata",
+    "hot_osm"
+  ],
+  "advisor.commerce.blurb": "The ports, the airports and the expressways, A roads and railways that tie the island together.",
+  "advisor.commerce.ports_what": "port groups",
+  "advisor.commerce.pax_note": "Passenger boardings, estimated as half of the yearly passengers (arrivals plus departures) Wikidata records; only Bandaranaike (2025) and Mattala (2019) have a figure.",
+  "advisor.commerce.cargo_note": "No air-cargo figures by airport are published in the data used here.",
+  "advisor.commerce.caveats": [
+    "Trade routes are not built: no open freight flows between provinces were found. Military bases are not built either: no personnel or land areas are published to check a list against.",
+    "Port cargo is the Sri Lanka Ports Authority's 2024 figure in metric tonnes. SLPA prints Trincomalee, Hambantota and Galle, and the total of all ports; Colombo is that total less the other three (so it includes the small northern ports).",
+    "Airports are those OurAirports marks as having scheduled flights. The Airport and Aviation Services annual report could not be fetched, so only Bandaranaike and Mattala have passenger figures."
+  ],
+  "advisor.military.blurb": "Bases and defence: not built for Sri Lanka, as no published personnel or land areas were found to check a list of bases against."
+}

@@ -1,0 +1,93 @@
+{
+  "contract": 3,
+  "id": "lk",
+  "name": "Sri Lanka",
+  "emblem": "🐘",
+  "title": "EarthCiv: Sri Lanka as a strategy game",
+  "description": "Explore the provinces, DS divisions, terrain, towns and economy of Sri Lanka on EarthCiv's interactive strategy map.",
+  "map_label": "Hex map of Sri Lanka",
+  "nation": {
+    "vs": "Sri Lanka",
+    "code": "LK",
+    "short": "Sri Lanka",
+    "the": "Sri Lanka",
+    "in": "in Sri Lanka",
+    "poss": "Sri Lanka's",
+    "the_poss": "Sri Lanka's",
+    "adj": "Sri Lankan"
+  },
+  "currency": {
+    "code": "LKR",
+    "symbol": "Rs.",
+    "words": "rupees"
+  },
+  "label_years": true,
+  "terms": {
+    "region": {
+      "one": "Province",
+      "many": "Provinces",
+      "short": "Province",
+      "column": "Province",
+      "short_many": "Provinces"
+    },
+    "division": {
+      "one": "DS division",
+      "many": "DS divisions",
+      "One": "DS division",
+      "Many": "DS divisions",
+      "short_many": "DS divisions"
+    },
+    "area": {
+      "one": "town",
+      "many": "towns",
+      "areas": "municipal and urban council areas",
+      "metro": "municipality",
+      "micro": "urban council",
+      "ranked": "municipal and urban council areas",
+      "metro_long": "Municipal Council area",
+      "micro_long": "Urban Council area",
+      "both": "Municipal & Urban Councils"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "resources",
+    "sources",
+    "counties",
+    "infrastructure",
+    "wonders",
+    "disasters",
+    "districts",
+    "citizens"
+  ],
+  "text": "text.json",
+  "view": {
+    "home_dock_band": 30,
+    "banner_floor_scale": 0.1,
+    "emblem_color": "#8d153a",
+    "resource_groups": [
+      {"id": "thermal", "label": "Thermal power", "types": ["coal_plant", "oil_plant", "biomass"]},
+      {"id": "water", "label": "Hydro", "types": ["hydro"]},
+      {"id": "renew", "label": "Wind & solar", "types": ["wind", "solar"]},
+      {"id": "mines", "label": "Mines, quarries & salterns", "types": ["graphite", "gems", "phosphate", "mineral_sands", "salt", "kaolin"]}
+    ]
+  },
+  "sources": {
+    "roles": {
+      "population": "census2024",
+      "growth": "abstract",
+      "areas": "cod_ab",
+      "land": "cod_ab",
+      "gdp": "cbsl_pgdp",
+      "metro_gdp": "cbsl_pgdp",
+      "cover": "esri_cover",
+      "power": "ceb",
+      "unemployment": "lfs",
+      "citizens": "census2024"
+    }
+  }
+}

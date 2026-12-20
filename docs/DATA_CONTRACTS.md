@@ -32,7 +32,10 @@ folder. What v3 adds is a way for the data to say what it means, so the browser 
     the way its cities' `jobs` are (Romania: employees by section, while `jobs` is the whole employed population). The
     Economy advisor's location quotients compare cities against them.
 * **Declared rules.** `districts.json` `rule.counts` is `"workers"` when its figures count residents who work rather
-  than jobs, and `rule.military_encampments: false` turns off the Encampment district drawn from military jobs.
+  than jobs, or `"workplace"` when they count census workers at their place of work (Australia), and
+  `rule.military_encampments: false` turns off the Encampment district drawn from military jobs. `disasters.json`
+  `fema` may name its own declaration system (`label`, `agency`, `callout`, `heading`, `noun`, `nouns`, `id_prefix`,
+  `areas_title`; Australia's DRFA activations), and `military.json` `labels` words the census military view.
   `wonders.json` `rules[].measure` names what a ranking measures (`"attendance"`, `"doctoral"`) and `among` the set
   it ranks within.
 * **Optional splits.** Fields an edition's sources do not publish are left out, never zero: ports' `domestic`,

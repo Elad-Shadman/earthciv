@@ -212,6 +212,44 @@ census figures 2021, GDP 2025 or 2022), so the top bar, the reports and the pane
 The Canadian data ships with the site. For the source tables, geographic conventions, and rebuild command, see
 [Canada edition data and rebuild](docs/CANADA.md).
 
+## Australia edition
+
+Australia is at [`?country=au`](https://earthciv.org/?country=au): the six states and two mainland territories,
+Tasmania and the Torres Strait Islands included, on a 25 km hex grid in the Australian Albers projection, with 545
+Local Government Areas and 102 cities (the ABS Significant Urban Areas of 10,000 or more people). Like the other
+editions it follows Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv)
+([announcement](https://x.com/karpathy/status/2125779541952246039)) on the EarthCiv engine: Gold is Gross State Product
+(ABS State Accounts, 2025-26), Food, Production, Science and Culture are 2021 Census workers by industry, and every
+other figure comes from public data and is shown with its year.
+
+The edition has 25 lenses (population, growth, incomes, house prices, rent, unemployment, age, birthplace, language,
+degrees, home ownership, veterans, disaster activations, land cover, and Indigenous status and religion as context
+only), Geoscience Australia's power stations and mines, roads and railways, BITRE's busiest ports and airports,
+Defence bases and where serving members and veterans live, wonders (UNESCO World Heritage properties, the largest
+national parks, the universities with the most research income and the most-visited galleries and museums), disaster
+recovery activations by LGA (Culture advisor) and the City View (industry districts from jobs where people work,
+citizens from the 2021 Census). The ABS publishes no GDP for cities and no open freight flows between regions, so
+cities have no Gold figure and there are no trade routes.
+
+For the sources, methods, rebuild command and known gaps, see [Australia edition data and rebuild](docs/AUSTRALIA.md)
+and [inputs still wanted](docs/AUSTRALIA_NEEDS.md).
+
+## Sri Lanka edition
+
+Sri Lanka opens at `?country=lk`. In the spirit of Andrej Karpathy's
+[usaciv](https://x.com/karpathy/status/2125779541952246039) and built on the EarthCiv engine, it draws the island
+on 3 km hexes (about 2,800 land hexes): the 9 provinces, the 339 Divisional Secretariat (DS) divisions and 55 towns,
+the Municipal and Urban Councils, with the councils around Colombo as one city. Population is the Census of
+Population and Housing 2024 (21,781,800 people); Gold is the Central Bank's provincial GDP for 2024 in rupees; the
+other yields are the Labour Force Survey 2025's workers. It has people, daily-life (water, power, cooking fuel),
+prosperity, hazard and land lenses, ethnicity and religion as context only on one neutral scale, power stations,
+mines and plantation districts, expressways, A roads, railways, ports and airports, UNESCO sites, the most-visited
+cultural sites and national parks and the largest universities as wonders, DesInventar disaster records, and the
+City View. Below the province many figures are estimates shared down by stated rules; each panel says so.
+
+Sources, rules and the rebuild command: [Sri Lanka edition](docs/SRILANKA.md); what is still missing:
+[docs/SRILANKA_NEEDS.md](docs/SRILANKA_NEEDS.md).
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/), which fetches a suitable Python for you (3.11+). Nothing else needs

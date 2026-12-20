@@ -85,8 +85,14 @@ export function mount(ctx) {
   showBubbles.innerHTML = `<input type="checkbox" checked> Show GDP circles`;
   showBubbles.querySelector("input").addEventListener("change", (e) => bubbles.set(e.target.checked ? bubbleItems : [], { vMax: gMax }));
   mapBody.appendChild(showBubbles);
-  mapBody.insertAdjacentHTML("beforeend", rampLegend({ ramp: RAMPS.gold, domain: ppDomain, fmt: money, label: "GDP per person" })
-    + sizeLegend([1e10, 1e11, 1e12].filter((v) => v <= gMax), (v) => 30 * Math.sqrt(v / gMax) , money, "Circle area = GDP (at the home zoom)"));
+  // An edition whose cities have no published GDP (Australia's) draws no circles and no size legend.
+  if (gMax > 0) {
+    mapBody.insertAdjacentHTML("beforeend", rampLegend({ ramp: RAMPS.gold, domain: ppDomain, fmt: money, label: "GDP per person" })
+      + sizeLegend([1e10, 1e11, 1e12].filter((v) => v <= gMax), (v) => 30 * Math.sqrt(v / gMax) , money, "Circle area = GDP (at the home zoom)"));
+  } else {
+    showBubbles.hidden = true;
+    mapBody.insertAdjacentHTML("beforeend", `<p class="adv-note">No metro area has a published GDP figure, so there are no circles.</p>`);
+  }
 
   // --- leaders --------------------------------------------------------------------------------------------------
   const lBody = section(el, { title: "Leading metros", note: `GDP per person ranks only metros of ${count3(METRO_MIN)}+ people (small areas with one big plant or mine swing wildly).` });

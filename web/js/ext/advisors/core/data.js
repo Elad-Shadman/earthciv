@@ -465,9 +465,10 @@ function extendDistricts(data, d) {
     const nickname = r.specialty_lq ? `; called by the district's speciality when that is at least ${r.specialty_lq}× the share` : "";
     return `The city's badge: named after its strongest district${extreme}${nickname} (${vint}). Blank: no district passes (a diversified economy).`;
   };
-  // districts.json counting employed residents where they live (rule.counts "workers"; Canada's census): no pay,
-  // no division districts.
-  if (d.rule?.counts === "workers") {
+  // districts.json counting census workers, not jobs at employers: employed residents where they live (rule.counts
+  // "workers"; Canada's census) or employed people at their place of work ("workplace"; Australia's Working Population
+  // Profile, whose text pack words the unit). No pay, no division districts.
+  if (d.rule?.counts === "workers" || d.rule?.counts === "workplace") {
     const src = edition.sources?.roles?.jobs || edition.sources?.roles?.citizens || "";
     metros.addFields([
       F4("city_type", "City type", "text", { source: src, group: "Districts", description: badgeRule(`${NATION.poss} share of workers`, "the city's workers") }),
