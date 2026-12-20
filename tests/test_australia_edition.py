@@ -327,10 +327,10 @@ class LayersTest(unittest.TestCase):
 class ManifestTest(unittest.TestCase):
     def test_manifest_and_index(self):
         m = load("edition")
-        self.assertEqual(m["emblem"], "🦘")
+        self.assertEqual(m["emblem"], "🇦🇺")
         self.assertEqual(m["currency"]["code"], "AUD")
         idx = json.loads((ROOT / "web" / "data" / "editions.json").read_text(encoding="utf-8"))
-        self.assertIn({"id": "au", "name": "Australia", "emblem": "🦘"}, idx["editions"])
+        self.assertIn({"id": "au", "name": "Australia", "emblem": "🇦🇺"}, idx["editions"])
         for name in m["files"]:
             self.assertTrue((DATA / f"{name}.json").is_file(), name)
         self.assertNotIn("trade", m["files"], "no open regional freight flows: no trade.json")

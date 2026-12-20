@@ -17,8 +17,9 @@ uv run --group build python -m pipeline.australia --offline   # from data/raw/au
 uv run --group build python -m pipeline.australia              # first download what is missing
 ```
 
-In the cloud the raw folder is restored from the `raw-australia` branch as [PORTS_PLAN.md](PORTS_PLAN.md)
-describes. `--offline` sets `core.fetch.OFFLINE`, so nothing is downloaded. The build is deterministic: the same raw
+`data/raw/australia/` is not in this repository: the second command downloads it from the publishers, and the
+edition's maker keeps the archive this build used on a `raw-australia` branch of their own repository
+([PORTS_PLAN.md](PORTS_PLAN.md), "Restoring raw data"). `--offline` sets `core.fetch.OFFLINE`, so nothing is downloaded. The build is deterministic: the same raw
 files give the same JSON.
 
 ## Data and map methods

@@ -12,8 +12,9 @@ Run `uv run python -m pipeline serve` from the project root and open
 ## Rebuild
 
 ```sh
-# restore the raw data once (docs/PORTS_PLAN.md, "Restoring raw data")
-git fetch origin raw-srilanka
+# restore the raw data once (docs/PORTS_PLAN.md, "Restoring raw data"); the raw-srilanka branch is in the
+# edition's maker's repository, not this one
+git fetch <maker's repository> raw-srilanka:refs/remotes/origin/raw-srilanka
 mkdir -p /tmp/raw && git --work-tree=/tmp/raw checkout origin/raw-srilanka -- . && git reset -q
 cat /tmp/raw/raw.tar.gz.part-* | tar -xz -C data/raw
 uv sync --group build

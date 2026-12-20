@@ -31,14 +31,17 @@ Cloud agents can reach only GitHub, PyPI, npm and AWS S3. Every statistics agenc
 
 ## Restoring raw data (Phase B)
 
+The `raw-<country>` branches are kept in the repository the editions were built in, not in earthciv/earthciv: ask the
+editions' maker for the archive.
+
 ```sh
-git fetch origin raw-<country>
+git fetch <maker's repository> raw-<country>:refs/remotes/origin/raw-<country>
 mkdir -p /tmp/raw && git --work-tree=/tmp/raw checkout origin/raw-<country> -- . && git reset -q
 cat /tmp/raw/raw.tar.gz.part-* | tar -xz -C data/raw   # creates data/raw/<country>/
 (cd /tmp/raw && sha256sum -c SHA256SUMS)
 ```
 
-## Australia (`au`, emblem 🦘, currency AUD)
+## Australia (`au`, emblem 🇦🇺, currency AUD)
 
 - Map: lower-48-sized, so 25 km hexes like the U.S. Projection: Albers equal-area for Australia
   (EPSG:3577, GDA94 / Australian Albers). All 8 states and territories including Tasmania; external territories off
@@ -63,7 +66,7 @@ cat /tmp/raw/raw.tar.gz.part-* | tar -xz -C data/raw   # creates data/raw/<count
 - Indigenous data: report Aboriginal and Torres Strait Islander population shares as context only, under the same
   rules Malaysia applies to ethnicity (neutral colour scale, no "largest group", feeds no score).
 
-## Sri Lanka (`lk`, emblem 🐘, currency LKR)
+## Sri Lanka (`lk`, emblem 🇱🇰, currency LKR)
 
 - Map: Sri Lanka is ~65,600 km², about 20% of Malaysia, so use about 3 km hexes (aim for 2,000-3,500 land hexes).
   Projection: Lambert azimuthal equal-area centred near 80.7°E 7.9°N. Neighbouring land: southern India.
