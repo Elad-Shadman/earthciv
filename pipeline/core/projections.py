@@ -88,6 +88,58 @@ class CappedAlbers:
         return self.n * self.rho(lat) / (R_EARTH_KM * math.cos(math.radians(lat)))
 
 
+class AlbersEllipsoid:
+    """Albers equal-area conic on an ellipsoid (Snyder 14-3 … 14-21): Australia's GDA94 / Australian Albers
+    (EPSG:3577). Kilometres. Its standard parallels may be south of the equator, where the cone's constant n < 0."""
+
+    def __init__(self, lat_1: float, lat_2: float, lat_0: float, lon_0: float, ellipsoid: str = "GRS80"):
+        a, inv_f = ELLIPSOIDS[ellipsoid]
+        f = 1 / inv_f
+        self.a = a / 1000
+        self.e2 = f * (2 - f)
+        self.e = math.sqrt(self.e2)
+        self.lon_0 = lon_0
+        p1, p2, p0 = (math.radians(v) for v in (lat_1, lat_2, lat_0))
+        m1, m2 = self._m(p1), self._m(p2)
+        q1, q2, q0 = self._q(p1), self._q(p2), self._q(p0)
+        self.n = math.sin(p1) if lat_1 == lat_2 else (m1 * m1 - m2 * m2) / (q2 - q1)
+        self.c = m1 * m1 + self.n * q1
+        self.rho0 = self._rho(q0)
+
+    def _m(self, phi: float) -> float:
+        s = math.sin(phi)
+        return math.cos(phi) / math.sqrt(1 - self.e2 * s * s)
+
+    def _q(self, phi: float) -> float:
+        s = math.sin(phi)
+        es = self.e * s
+        return (1 - self.e2) * (s / (1 - es * es) - math.log((1 - es) / (1 + es)) / (2 * self.e))
+
+    def _rho(self, q: float) -> float:
+        return self.a * math.sqrt(max(0.0, self.c - self.n * q)) / self.n
+
+    def forward(self, lon: float, lat: float) -> tuple[float, float]:
+        rho = self._rho(self._q(math.radians(lat)))
+        theta = self.n * _wrap(math.radians(lon - self.lon_0))
+        return rho * math.sin(theta), self.rho0 - rho * math.cos(theta)
+
+    def inverse(self, x: float, y: float) -> tuple[float, float]:
+        dy = self.rho0 - y
+        rho = math.copysign(math.hypot(x, dy), self.n)
+        theta = math.atan2(x, dy) if self.n > 0 else math.atan2(-x, -dy)
+        q = (self.c - (rho * self.n / self.a) ** 2) / self.n
+        phi = math.asin(max(-1.0, min(1.0, q / 2)))
+        for _ in range(20):
+            s = math.sin(phi)
+            es = self.e * s
+            step = ((1 - es * es) ** 2 / (2 * math.cos(phi))) * (
+                q / (1 - self.e2) - s / (1 - es * es) + math.log((1 - es) / (1 + es)) / (2 * self.e))
+            phi += step
+            if abs(step) < 1e-13:
+                break
+        return self.lon_0 + math.degrees(theta / self.n), math.degrees(phi)
+
+
 class LambertConformalConic:
     """Lambert conformal conic with two standard parallels on an ellipsoid (Snyder 15-7 … 15-11). Kilometres."""
 
@@ -219,6 +271,8 @@ def projection(spec: dict):
     kind = spec.get("kind")
     if kind == "albers":
         return AlbersSphere(spec["lat_1"], spec["lat_2"], spec["lat_0"], spec["lon_0"])
+    if kind == "aea":
+        return AlbersEllipsoid(spec["lat_1"], spec["lat_2"], spec["lat_0"], spec["lon_0"], spec.get("ellipsoid", "GRS80"))
     if kind == "lcc":
         return LambertConformalConic(spec["lat_1"], spec["lat_2"], spec["lat_0"], spec["lon_0"], spec.get("ellipsoid", "GRS80"))
     if kind == "laea":

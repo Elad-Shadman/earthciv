@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pipeline.core.hexgrid import HexGrid
 from pipeline.core.projections import (
-    AlbersSphere, CappedAlbers, Equirectangular, LambertAzimuthalEqualArea, LambertConformalConic, MapFrame, frame,
+    AlbersEllipsoid, AlbersSphere, CappedAlbers, Equirectangular, LambertAzimuthalEqualArea, LambertConformalConic, MapFrame, frame,
     projection,
 )
 
@@ -37,6 +37,8 @@ CASES = [
     ("lcc", LambertConformalConic(49, 77, 49, -95, "GRS80"), LCC_3978, 3978, (-170, 20, -20, 89.5)),
     ("laea", LambertAzimuthalEqualArea(4, 109.5, "WGS84"), LAEA_MY, "+proj=laea +lat_0=4 +lon_0=109.5 +datum=WGS84 +units=m", (60, -40, 160, 50)),
     ("albers", AlbersSphere(29.5, 45.5, 37.5, -96), AEA_US, "+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96 +R=6371008.8 +units=m", (-170, 0, -20, 89)),
+    # Australia's GDA94 / Australian Albers; its forward values are checked against Snyder's worked example below.
+    ("aea", AlbersEllipsoid(-18, -36, 0, 132, "GRS80"), [], 3577, (95, -55, 170, 0)),
 ]
 
 
@@ -83,6 +85,23 @@ class ProjectionTest(unittest.TestCase):
                 rx, ry = reference.transform(lon, lat)
                 self.assertAlmostEqual(x, rx / 1000, places=6, msg=name)  # a millimetre
                 self.assertAlmostEqual(y, ry / 1000, places=6, msg=name)
+
+    def test_albers_on_an_ellipsoid_matches_snyders_example(self):
+        # Snyder, "Map Projections: A Working Manual" (1987), p. 292: Clarke 1866, standard parallels 29.5° and 45.5°N,
+        # origin 23°N 96°W; 35°N 75°W is at x = 1,885,472.7 m, y = 1,535,925.0 m.
+        from pipeline.core import projections
+        clarke = {"clarke1866": (6378206.4, 294.9786982)}
+        saved = dict(projections.ELLIPSOIDS)
+        projections.ELLIPSOIDS.update(clarke)
+        try:
+            proj = AlbersEllipsoid(29.5, 45.5, 23, -96, "clarke1866")
+        finally:
+            projections.ELLIPSOIDS.clear()
+            projections.ELLIPSOIDS.update(saved)
+        x, y = proj.forward(-75, 35)
+        self.assertAlmostEqual(x, 1885.4727, places=3)
+        self.assertAlmostEqual(y, 1535.9250, places=3)
+        self.assertEqual([round(v, 9) for v in proj.inverse(x, y)], [-75, 35])
 
     def test_equirectangular_is_true_to_scale_on_its_parallel(self):
         proj = Equirectangular(38.0)
@@ -188,7 +207,7 @@ class EditionProjectionTest(unittest.TestCase):
             with self.subTest(edition=eid):
                 spec = manifest.get("projection")
                 self.assertIsInstance(spec, dict, f"{eid}: edition.json needs `projection` (docs/EDITIONS.md)")
-                self.assertIn(spec.get("kind"), ("albers", "lcc", "laea"))
+                self.assertIn(spec.get("kind"), ("albers", "aea", "lcc", "laea"))
                 self.assertIsInstance(spec.get("west_km"), (int, float))
                 self.assertIsInstance(spec.get("north_km"), (int, float))
                 projection(spec)  # builds

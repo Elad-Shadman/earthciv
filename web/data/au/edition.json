@@ -69,6 +69,16 @@
     "disasters"
   ],
   "text": "text.json",
+  "projection": {
+    "kind": "aea",
+    "ellipsoid": "GRS80",
+    "lat_1": -18,
+    "lat_2": -36,
+    "lat_0": 0,
+    "lon_0": 132,
+    "west_km": -2087.432591102637,
+    "north_km": -810.4376562036032
+  },
   "view": {
     "banner_floor_scale": 0.08,
     "resource_groups": [

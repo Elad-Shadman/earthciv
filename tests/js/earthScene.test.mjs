@@ -325,10 +325,15 @@ test("all world countries project onto Earth's plane with exact picking and map 
   // Greenland is drawn by the North America chart's near outlines, so it is skipped on the equirectangular plane.
   assert.ok(scene.world.skipOnPlane.has("GL"));
   // Exact country picking works across every continent.
-  for (const [iso, lon, lat] of [["FR", 2.2, 46.6], ["BR", -51.9, -14.2], ["AU", 134.5, -25.3], ["JP", 138.2, 36.2], ["NG", 8.7, 9.1]]) {
+  for (const [iso, lon, lat] of [["FR", 2.2, 46.6], ["BR", -51.9, -14.2], ["NZ", 175.5, -39.3], ["JP", 138.2, 36.2], ["NG", 8.7, 9.1]]) {
     const [x, y] = scene.world.project(lon, lat);
     const hit = pickAt(scene, x, y);
     assert.equal(hit?.land?.id, iso, `${iso} at (${lon}, ${lat})`);
+  }
+  // A country with an edition is picked as that edition's hexes, not as land of the world.
+  for (const [id, lon, lat] of [["au", 134.5, -25.3], ["lk", 80.7, 7.9]]) {
+    const [x, y] = scene.world.project(lon, lat);
+    assert.equal(pickAt(scene, x, y)?.edition?.id, id, `${id} at (${lon}, ${lat})`);
   }
   // Proximity tolerance picks tiny island/city-states near their coastlines too.
   const sg = scene.world.byId.get("SG");

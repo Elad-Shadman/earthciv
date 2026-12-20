@@ -129,7 +129,8 @@ Every edition's map is in map km from its top-left corner, y down, in a projecti
 | --- | --- | --- |
 | `albers` | Albers equal-area conic on a sphere of radius 6,371.0088 km (the U.S. edition) | `lat_1`, `lat_2`, `lat_0`, `lon_0` |
 | `lcc` | Lambert conformal conic with two standard parallels (Canada: EPSG:3978) | `lat_1`, `lat_2`, `lat_0`, `lon_0`, `ellipsoid` |
-| `laea` | Lambert azimuthal equal-area (Malaysia) | `lat_0`, `lon_0`, `ellipsoid` |
+| `laea` | Lambert azimuthal equal-area (Malaysia, Sri Lanka) | `lat_0`, `lon_0`, `ellipsoid` |
+| `aea` | Albers equal-area conic on an ellipsoid (Australia: EPSG:3577, GDA94 / Australian Albers) | `lat_1`, `lat_2`, `lat_0`, `lon_0`, `ellipsoid` |
 
 `ellipsoid` is `GRS80` or `WGS84`. `west_km` and `north_km` place the map: the projection's easting of the map's
 left edge and its northing of the map's top edge, in km, so that `x = easting − west_km` and
