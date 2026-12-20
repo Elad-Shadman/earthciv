@@ -67,7 +67,7 @@
   "text": "text.json",
   "view": {
     "home_dock_band": 30,
-    "banner_floor_scale": 0.1,
+    "banner_floor_scale": 0.035,
     "emblem_color": "#8d153a",
     "resource_groups": [
       {"id": "thermal", "label": "Thermal power", "types": ["coal_plant", "oil_plant", "biomass"]},
