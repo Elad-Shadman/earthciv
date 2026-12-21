@@ -54,7 +54,7 @@ from .core.paths import WEB
 from .core.store import atomic_write_text
 
 OUT = WEB / "data" / "au"
-RADIUS = 25  # km, as the U.S. lower 48 (docs/PORTS_PLAN.md: Australia is lower-48-sized)
+RADIUS = 25  # km, as the U.S. lower 48 (Australia is about the same size)
 MARGIN = 200  # km of sea or neighbouring land around the mainland and Tasmania, as the U.S.
 COVER_STEP = 4  # km between land-cover samples inside a hex (~100 per hex; the image's pixels are ~1.5 km)
 # The mainland, Tasmania and the near islands (Boigu to South East Cape, Steep Point to Cape Byron). Lord Howe Island

@@ -574,7 +574,7 @@ def main():
     fetch.OFFLINE = True  # every input is cached by pipeline/srilanka_inputs.py; nothing is downloaded here
     missing = [n for _, files in INPUTS.values() for n in files if not (SOURCE_DIR / n).exists()]
     if missing:
-        raise SystemExit(f"missing raw files (restore data/raw/srilanka, docs/PORTS_PLAN.md): {missing[:5]}")
+        raise SystemExit(f"missing raw files (download them with python -m pipeline.srilanka_inputs): {missing[:5]}")
     if not manifest_path(SOURCE_ID).exists():
         raise SystemExit("data/raw/srilanka/manifest.json is missing")
     OUT.mkdir(parents=True, exist_ok=True)

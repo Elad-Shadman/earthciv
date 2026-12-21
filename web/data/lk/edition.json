@@ -6,6 +6,7 @@
   "title": "EarthCiv: Sri Lanka as a strategy game",
   "description": "Explore the provinces, DS divisions, terrain, towns and economy of Sri Lanka on EarthCiv's interactive strategy map.",
   "map_label": "Hex map of Sri Lanka",
+  "map_credit": "Boundaries: Survey Department of Sri Lanka via OCHA, CC BY-IGO · © OpenStreetMap contributors",
   "nation": {
     "vs": "Sri Lanka",
     "code": "LK",

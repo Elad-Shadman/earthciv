@@ -4,7 +4,7 @@ A Sri Lanka edition of EarthCiv: the 9 provinces, their 25 districts and 339 Div
 and 55 towns (the Municipal and Urban Councils, with the councils around Colombo as one city), on 3 km hexes. Built
 by `pipeline/srilanka.py` (with `srilanka_census.py`, `srilanka_cities.py`, `srilanka_economy.py`,
 `srilanka_resources.py`, `srilanka_layers.py` and `srilanka_cityview.py`) into `web/data/lk/`, from the cached inputs
-of `pipeline/srilanka_inputs.py` (Phase A; [SRILANKA_INPUTS.md](SRILANKA_INPUTS.md) describes every file).
+of `pipeline/srilanka_inputs.py` ([SRILANKA_INPUTS.md](SRILANKA_INPUTS.md) describes every file).
 
 Run `uv run python -m pipeline serve` from the project root and open
 [the local site](http://127.0.0.1:8765/?country=lk).
@@ -12,17 +12,14 @@ Run `uv run python -m pipeline serve` from the project root and open
 ## Rebuild
 
 ```sh
-# restore the raw data once (docs/PORTS_PLAN.md, "Restoring raw data"); the raw-srilanka branch is in the
-# edition's maker's repository, not this one
-git fetch <maker's repository> raw-srilanka:refs/remotes/origin/raw-srilanka
-mkdir -p /tmp/raw && git --work-tree=/tmp/raw checkout origin/raw-srilanka -- . && git reset -q
-cat /tmp/raw/raw.tar.gz.part-* | tar -xz -C data/raw
-uv sync --group build
+uv run --group build python -m pipeline.srilanka_inputs   # download every input into data/raw/srilanka/ (once)
 uv run --group build python -m pipeline.srilanka          # about 30 s; nothing is downloaded
 ```
 
-The build sets `core.fetch.OFFLINE = True` and stops if a declared raw file is missing. It caches the simplified DS
-polygons in `data/interim/srilanka/`.
+`data/raw/srilanka/` is not in this repository. Publishers update their files, so a fresh download can differ from
+the one this build used; the edition's maker keeps an archive of those exact files. The build sets
+`core.fetch.OFFLINE = True` and stops if a declared raw file is missing. It caches the simplified DS polygons in
+`data/interim/srilanka/`.
 
 ## Data and map methods
 
