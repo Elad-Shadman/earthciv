@@ -105,6 +105,16 @@ class IndexTest(unittest.TestCase):
                     self.assertIsInstance(m["description"], str)
                     self.assertTrue(m["description"].strip(), f"{folder.name}: the description is empty")
 
+    def test_city_ids_can_name_share_pages(self):
+        # Share pages are routed by city id (/share/<edition>/city/<id>/), and packaging stops on an id that is not
+        # lower-case ASCII. Catch it here, before a deploy: Kyrgyzstan's first ids were KG… and KG-özgön.
+        from pipeline.share_pages import _route_key
+
+        for folder in edition_dirs():
+            with self.subTest(edition=folder.name):
+                for city in load(folder / "cities.json"):
+                    _route_key(city["id"])
+
 
 class TextPackTest(unittest.TestCase):
     def test_packs_hold_only_safe_text(self):
