@@ -87,6 +87,25 @@
       "description": "Romania from INS, Eurostat and other open data: 41 counties and Bucharest, 3,181 communes and towns, 319 towns, City View, advisors and the 2024 elections, in Romanian with an English switch."
     },
     {
+      "id": "kg",
+      "name": "Kyrgyzstan",
+      "emblem": "🇰🇬",
+      "status": "merged",
+      "editionId": "kg",
+      "scope": "country",
+      "region": "Asia",
+      "countries": ["KG"],
+      "center": [74.6, 41.3],
+      "languages": ["en"],
+      "license": "MIT",
+      "repo": "earthciv/earthciv",
+      "author": "physcom",
+      "author_github": "physcom",
+      "url": null,
+      "embed": true,
+      "description": "Kyrgyzstan from the National Statistical Committee and other open data: 7 oblasts, Bishkek and Osh, 40 rayons and 15 cities, 32 towns, the Tian Shan relief, lenses and advisors."
+    },
+    {
       "id": "europeciv",
       "name": "Europe Civilization",
       "emblem": "🇪🇺",
