@@ -1867,6 +1867,25 @@
       "github_stars_checked": "2026-12-17"
     },
     {
+      "id": "rdciv",
+      "name": "Dominican Republic (rdciv)",
+      "emblem": "🇩🇴",
+      "status": "live",
+      "scope": "country",
+      "region": "Americas",
+      "countries": ["DO"],
+      "center": [-70.16, 18.74],
+      "languages": ["es", "en"],
+      "license": "MIT",
+      "repo": "war-light/rdciv",
+      "author": "war-light",
+      "url": "https://war-light.github.io/rdciv/",
+      "embed": true,
+      "description": "The Dominican Republic on 3 km hexes: its 31 provinces, the National District and 158 municipalities from the 2022 census, with lenses on population, internet, schooling, piped water and land cover, in Spanish and English.",
+      "github_stars": 0,
+      "github_stars_checked": "2026-12-18"
+    },
+    {
       "id": "hermosillo-mapa-vivo",
       "name": "Hermosillo: El Mapa Vivo",
       "emblem": "🇲🇽",
