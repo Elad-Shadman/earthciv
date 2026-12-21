@@ -133,7 +133,7 @@
       "scope": "country",
       "region": "Asia",
       "countries": ["LK"],
-      "center": [80.7, 7.9],
+      "center": [80.55, 8.8],
       "languages": ["en"],
       "license": "MIT",
       "repo": "earthciv/earthciv",
