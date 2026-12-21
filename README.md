@@ -13,9 +13,10 @@ and more, with every number traced to its source. It is a visualizer, not a game
   and territories. More than 50 people built most of them in the day after usaciv was announced. Each of their maps
   carries its author's name and, where its code is on GitHub, a link to the repository. Most of those with a live
   site open inside EarthCiv.
-- **Four countries are EarthCiv editions,** drawn by the map engine in this repository: the
+- **Five countries are EarthCiv editions,** drawn by the map engine in this repository: the
   [United States](#the-united-states-edition), [Canada](#canada-edition), Malaysia
-  ([docs/MALAYSIA.md](docs/MALAYSIA.md)) and Romania ([docs/ROMANIA.md](docs/ROMANIA.md)).
+  ([docs/MALAYSIA.md](docs/MALAYSIA.md)), Romania ([docs/ROMANIA.md](docs/ROMANIA.md)) and Kyrgyzstan
+  ([docs/KYRGYZSTAN.md](docs/KYRGYZSTAN.md)).
 - **[Earth](https://earthciv.org/?map=earth) is around every edition:** an edition's map does not end at its
   border. The other editions are there as hexes, Canada joined to the United States along their border, and the
   rest of the world around them, so you can scroll from one country into the next as on a strategy game's world

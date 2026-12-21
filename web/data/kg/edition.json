@@ -1,0 +1,90 @@
+{
+  "contract": 3,
+  "id": "kg",
+  "name": "Kyrgyzstan",
+  "emblem": "🇰🇬",
+  "title": "EarthCiv — Kyrgyzstan",
+  "description": "Kyrgyzstan's 7 oblasts, Bishkek and Osh, its 40 rayons and 15 cities, the Tian Shan, Issyk-Kul and 32 towns on an interactive strategy map built from public data.",
+  "map_credit": "Boundaries: Ministry of Emergency Situations via OCHA, CC BY-IGO · © OpenStreetMap contributors",
+  "map_label": "Hex map of Kyrgyzstan",
+  "nation": {
+    "vs": "Kyrgyzstan",
+    "code": "KG",
+    "short": "Kyrgyzstan",
+    "the": "Kyrgyzstan",
+    "in": "in Kyrgyzstan",
+    "poss": "Kyrgyzstan's",
+    "the_poss": "Kyrgyzstan's",
+    "adj": "Kyrgyz"
+  },
+  "currency": {
+    "code": "KGS",
+    "symbol": "som ",
+    "words": "som"
+  },
+  "label_years": true,
+  "terms": {
+    "region": {
+      "one": "Oblast",
+      "many": "Oblasts",
+      "short": "Oblast",
+      "column": "Oblast",
+      "short_many": "Oblasts",
+      "extra": "Bishkek and Osh"
+    },
+    "division": {
+      "one": "rayon",
+      "many": "rayons",
+      "One": "Rayon",
+      "Many": "Rayons",
+      "short_many": "Rayons"
+    },
+    "area": {
+      "one": "town",
+      "many": "towns",
+      "areas": "cities and towns",
+      "metro": "city",
+      "micro": "town",
+      "ranked": "cities and towns",
+      "metro_long": "City of oblast or republican significance",
+      "micro_long": "Town of rayon significance",
+      "both": "Cities & towns"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "sources",
+    "counties",
+    "resources",
+    "infrastructure",
+    "wonders"
+  ],
+  "text": "text.json",
+  "projection": {
+    "kind": "laea",
+    "ellipsoid": "WGS84",
+    "lat_0": 41.5,
+    "lon_0": 74.75,
+    "west_km": -530.1340362261092,
+    "north_km": 256.2262305657528
+  },
+  "view": {
+    "banner_floor_scale": 0.021,
+    "emblem_color": "#e8112d"
+  },
+  "sources": {
+    "roles": {
+      "population": "nsc_yearbook",
+      "growth": "nsc_yearbook",
+      "areas": "ocha_cod_ab",
+      "cover": "esri_cover",
+      "land": "esri_cover",
+      "gdp": "nsc_grp",
+      "power": "wri_plants"
+    }
+  }
+}
