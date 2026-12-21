@@ -38,7 +38,8 @@
   "advisor.economy.caveats": [
     "Every economic figure is by oblast and the cities of Bishkek and Osh, as the National Statistical Committee publishes it. Rayons and towns have none, so only Bishkek and Osh carry yields among the cities.",
     "Production is investment in fixed capital: the open data has no industrial output by oblast.",
-    "Gold (gross regional product) is counted where the work is done: the Kumtor gold mine puts much of Issyk-Kul's."
+    "Gold (gross regional product) is counted where the work is done: the Kumtor gold mine puts much of Issyk-Kul's.",
+    "Bishkek's, Osh's, Chüy's and Osh oblast's economic figures are on their borders after the 2024 administrative reform, which moved the two cities' borders out into Chüy and Osh oblasts. The map, and the population shown beside the figures, are on the borders before it, so beside that population Bishkek and Osh look richer, and Chüy and Osh oblast poorer, than they are."
   ],
   "advisor.prosperity.sources": [
     "nsc_wage",
@@ -46,7 +47,8 @@
   ],
   "advisor.prosperity.caveats": [
     "Wages are the average monthly nominal wage of employees, by oblast. The many self-employed farmers and traders, and the money sent home by people working in Russia and Kazakhstan, are not in it.",
-    "No unemployment rate by rayon is published in the open data; the map shows none."
+    "No unemployment rate by rayon is published in the open data; the map shows none.",
+    "For Bishkek, Osh, Chüy and Osh oblast, GRP per person is on their borders after the 2024 administrative reform, which moved the two cities' borders out into the two oblasts, not on the borders the map draws. Its product and its population are on the same borders, so the figure itself holds."
   ],
   "advisor.energy.sources": [
     "wri_plants",
@@ -77,14 +79,15 @@
     "esri_cover"
   ],
   "advisor.explorer.caveats": [
-    "Population is the resident population at the start of {year} by rayon and city (Demographic Yearbook 2020–2024), on the borders before the 2024 administrative reform, which are the borders on the map."
+    "Population is the resident population at the start of {year} by rayon and city (Demographic Yearbook 2020–2024), on the borders before the 2024 administrative reform, which are the borders on the map.",
+    "Bishkek's, Osh's, Chüy's and Osh oblast's economic figures are on their borders after that reform, so they do not match the population beside them."
   ],
-  "fields.gdp": "Gross regional product at current prices, in som, counted where the work is done ({year}). By oblast and the cities of Bishkek and Osh only.",
+  "fields.gdp": "Gross regional product at current prices, in som, counted where the work is done ({year}). By oblast and the cities of Bishkek and Osh only. Bishkek's, Osh's, Chüy's and Osh oblast's are on their borders after the 2024 reform, not the map's.",
   "fields.gdp_pc": "Gross regional product ÷ the average population of the same year ({year}), the Committee's own per-person figure, in som.",
   "fields.land_source": "Sentinel-2 10 m land cover",
-  "cv.economy_note": "National Statistical Committee, gross regional product {gdp_year}, current som, counted where the work is done.",
+  "cv.economy_note": "National Statistical Committee, gross regional product {gdp_year}, current som, counted where the work is done. The city's figures are on its borders after the 2024 reform, which reach further than the map's, so its share of the people here is smaller than on the economy's own borders.",
   "cv.economy_note.no_gdp": "The National Statistical Committee publishes no economic figures for towns inside rayons.",
-  "panel.city_foot.gdp": "Current som, {gdp_year}: the city is a first-level unit, so its figures are the Committee's own.",
+  "panel.city_foot.gdp": "Current som, {gdp_year}: the city is a first-level unit, so its figures are the Committee's own. They are on the city's borders after the 2024 reform, which reach further than the map's; the population is on the map's borders.",
   "panel.city_foot.no_gdp": "The National Statistical Committee publishes no economic figures for towns inside rayons.",
   "report.gold_basis": "current {currency}",
   "citizens.none": "There are no citizen figures for {name}.",

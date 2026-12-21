@@ -18,7 +18,9 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import statistics
+import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
@@ -64,8 +66,10 @@ LAEA = "+proj=laea +lat_0=41.5 +lon_0=74.75 +datum=WGS84 +units=m"
 TO_MAP = Transformer.from_crs(4326, LAEA, always_xy=True)
 FROM_MAP = Transformer.from_crs(LAEA, 4326, always_xy=True)
 EARTH = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson"
+# HDX gives each upload of the file a new resource id; this is the upload of 18 December 2026 (its shapes match the
+# 17 December one to within 0.01 m² a unit).
 HDX_COD_AB = ("https://data.humdata.org/dataset/693aca77-1252-4404-9045-785e43bb6846/resource/"
-              "c89d060b-7a93-4cf1-b89f-c446395e4284/download/kgz_admin_boundaries.geojson.zip")
+              "2a94d38a-f613-4f34-bb32-5ff2421fce17/download/kgz_admin_boundaries.geojson.zip")
 NEIGHBOURS = ("KAZ", "UZB", "TJK", "CHN")
 CAPITAL = "KG11000000000"  # Bishkek
 
@@ -120,7 +124,8 @@ def source(key, title, publisher, homepage, license, vintage, used_for, descript
 
 source("ocha_cod_ab", "Kyrgyzstan: subnational administrative boundaries (COD-AB)",
        "Ministry of Emergency Situations of the Kyrgyz Republic, via OCHA (HDX)",
-       "https://data.humdata.org/dataset/cod-ab-kgz", "CC BY-IGO", "Valid from 19 November 2018; reviewed January 2024",
+       "https://data.humdata.org/dataset/cod-ab-kgz", "CC BY-IGO",
+       "Valid from 19 November 2018; reviewed January 2024; file of 18 December 2026",
        ["Oblast and rayon of every hex", "Rayon areas"],
        "Boundaries of the 7 oblasts and the cities of Bishkek and Osh (level 1) and of the 40 rayons and 15 cities of "
        "oblast significance (level 2). Each unit carries its SOATE code (`srcid`), the join key of the build.",
@@ -271,7 +276,9 @@ def hex_offsets(radius, rings):
 
 WATER_TABLE = [
     {"id": LAND, "name": "Land", "rule": "At least 4 of the hex's 7 sample points fall on a rayon or on a "
-                                         "neighbouring country (Natural Earth)."},
+                                         "neighbouring country (Natural Earth). Land inside Natural Earth's Kyrgyzstan "
+                                         "that OCHA leaves out of it (the enclaves, and slivers where the two borders "
+                                         "differ) counts as a neighbour's."},
     {"id": LAKE, "name": "Lake", "color": "#3a80b0",
      "rule": "Most of the hex's 7 sample points on a Natural Earth lake or on water in the land-cover map: Issyk-Kul, "
              "Song-Köl, Chatyr-Köl and the Toktogul reservoir."},
@@ -297,10 +304,19 @@ def build_world(radius, props, shapes):
     sampled_states = classify_points(state_shapes, xs, ys)
     sampled_units = classify_points(shapes, xs, ys)
     window = shapely.box(*BBOX)
-    neighbours = [project(shape(f["geometry"]).intersection(window)) for f in features("admin_0_countries.json")
+    countries = features("admin_0_countries.json")
+    neighbours = [project(shape(f["geometry"]).intersection(window)) for f in countries
                   if f["properties"]["ADM0_A3"] in NEIGHBOURS]
     lakes = [project(shape(f["geometry"])) for f in features("lakes.json") if shape(f["geometry"]).intersects(window)]
-    foreign = classify_points(neighbours, xs, ys) >= 0
+    # OCHA cuts the Uzbek and Tajik enclaves out of Kyrgyzstan, but Natural Earth's outline counts some of them
+    # (Shakhimardan) as Kyrgyzstan. A sample inside Natural Earth's Kyrgyzstan but outside every OCHA oblast is
+    # therefore a neighbour's land: in an enclave, or in a sliver where the two outlines differ. Without this, such a
+    # sample is off every outline (-1), and a hex with most of its samples there was drawn as a lake (Shakhimardan, and
+    # ridges on the Chinese and Tajik borders).
+    natural_earth_kg = [project(shape(f["geometry"]).intersection(window)) for f in countries
+                        if f["properties"]["ADM0_A3"] == "KGZ"]
+    foreign = (classify_points(neighbours, xs, ys) >= 0) | (
+        (sampled_states < 0) & (classify_points(natural_earth_kg, xs, ys) >= 0))
     lake = classify_points(lakes, xs, ys) >= 0 if lakes else np.zeros(len(xs), bool)
 
     off = hex_offsets(radius, 2)  # land cover on 19 points a hex, ownership on 7
@@ -455,6 +471,15 @@ def osm_towns():
     return {nsc.fold(name): (lon, lat) for name, lon, lat in rows if name}
 
 
+def town_id(code, name):
+    """cities.json id: lower-case ASCII, as share pages route by it (/share/kg/city/<id>/). A town that is a unit of
+    the map takes its SOATE code (kg-11000000000 for Bishkek), a town inside a rayon its name (kg-ozgon)."""
+    if code:
+        return f"kg-{code.removeprefix('KG')}"
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return "kg-" + re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
+
+
 def town_sites(props, shapes, pop, grid, xy, owners, county, unit_state, states, econ):
     """cities.json: the 32 towns, biggest first. A town that is a unit of the map (a city of oblast significance,
     Bishkek, Osh, Kök-Jangak) takes that unit's figures and hexes; a town inside a rayon takes its own population and
@@ -496,7 +521,7 @@ def town_sites(props, shapes, pop, grid, xy, owners, county, unit_state, states,
         econ_fields.pop("wage_year", None)
         where = state["name"] if code else f"{props[i]['name']} rayon, {state['name']}"
         out.append(dict(
-            id=code or f"KG-{en.lower().replace(' ', '-')}", name=en, full=f"{en}, {where}", name_ru=ru,
+            id=town_id(code, en), name=en, full=f"{en}, {where}", name_ru=ru,
             states=[state["abbr"]], metro=code is not None, capital=code == CAPITAL, x=round(x, 1), y=round(y, 1),
             cell=int(cell), kind="City" if code else "Town", counties=[code] if code else None,
             footprint=sorted(({c for c in range(grid.size) if county[c] == i} if code else set()) | {int(cell)}),
@@ -568,7 +593,7 @@ def build(radius):
 
     rates = {key: nsc.yearbook_rates(sheet, YEAR)[0] for key, sheet in RATE_SHEETS.items()}
     build_lenses(props, series, county, pct, owners, econ, unit_state, state_codes, grid, xy, rates)
-    city_of = {c["id"]: c["id"] for c in places if c["kind"] == "City"}
+    city_of = {c["counties"][0]: c["id"] for c in places if c["kind"] == "City"}  # SOATE code -> cities.json id
     write("counties", counties_table(props, series, county, unit_cells, city_of, pct, rates))
 
     land = sum(1 for o in owners if o >= 0)

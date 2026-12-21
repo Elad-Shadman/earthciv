@@ -32,7 +32,9 @@ nsc.TABLES.update({
 # yield key -> (table key, multiplier from the published unit)
 YIELD_TABLES = {"food": ("farm_output", 1e6), "production": ("investment", 1e6), "gold": ("grp", 1e6),
                 "science": ("graduates", 1e3), "culture": ("hotels", 1e6)}
-BY_OBLAST = " By oblast and the cities of Bishkek and Osh; rayons and towns have no published figure."
+BY_OBLAST = (" By oblast and the cities of Bishkek and Osh; rayons and towns have no published figure. Bishkek's, "
+             "Osh's, Chüy's and Osh oblast's figures are on their borders after the 2024 reform, which moved the two "
+             "cities' borders out into the two oblasts; the map and its population are on the borders before it.")
 
 YIELDS = [
     {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "Food", "color": "#7fbf3f", "unit": "kgs",

@@ -15,7 +15,7 @@ uv run python -m pipeline serve                        # then open http://127.0.
 
 | Publisher and dataset | Vintage | Licence | What the map uses |
 | --- | --- | --- | --- |
-| [Ministry of Emergency Situations, via OCHA (HDX): subnational administrative boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-kgz) | Valid from 19 November 2018; reviewed January 2024 | CC BY-IGO | Oblast and rayon of every hex; areas |
+| [Ministry of Emergency Situations, via OCHA (HDX): subnational administrative boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-kgz) | Valid from 19 November 2018; reviewed January 2024; file of 18 December 2026 | CC BY-IGO | Oblast and rayon of every hex; areas |
 | [National Statistical Committee: Demographic Yearbook 2020–2024](https://stat.gov.kg/ru/publications/demograficheskij-ezhegodnik-kyrgyzskoj-respubliki/) | Published 3 October 2025 | Official statistics, no open licence stated | Population of rayons, cities, towns, oblasts and the nation; growth; births, deaths and marriages by rayon |
 | [National Statistical Committee: open data, categories 28, 29, 39, 89, 104, 112, 393, 2397](https://stat.gov.kg/ru/opendata/) | 2024 (GRP, yields, wage); 2025 (population check) | Official statistics, no open licence stated | The five yields, GDP and GRP per person, wages, a check of the yearbook's oblast totals |
 | [World Bank: official exchange rate (PA.NUS.FCRF)](https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=KG) | 2015 to latest | CC BY 4.0 | Dollar figures beside som |
@@ -74,6 +74,10 @@ spells Tokmok «Токмак» and Bazar-Korgon «Базар-Курган»). Th
 Kara-Köl is the exception: OCHA's 1.2 km² polygon for the city lies 39 km east of the town, by Ketmen-Töbö, a
 settlement the city administers. Its node need only lie in Jalal-Abad oblast (`NODE_ELSEWHERE`).
 
+A town's id is lower-case ASCII, because share pages are routed by it (`/share/kg/city/<id>/`): `kg-` and the SOATE
+code without its `KG` for a town that is a unit (`kg-11000000000` is Bishkek), `kg-` and the English name for a town
+inside a rayon (`kg-ozgon`).
+
 A city that is a unit owns that unit's hexes; ten of them are smaller than a hex and own only their banner's.
 Bishkek and Osh are first-level units, so their economic figures are the Committee's own. The other towns have no
 published economic figures.
@@ -93,6 +97,23 @@ All by oblast and the cities of Bishkek and Osh, for 2024 (the latest year of gr
 GRP per person is GRP ÷ the Committee's per-person GRP (category 28), which gives the average population it divides
 by (`gdp_population`). Wages are the average monthly nominal wage of employees (category 112).
 
+**The 2024 figures of four units are on the new borders.** The Committee's 2024 figures for Bishkek, Osh, Chüy and
+Osh oblast count the borders after the 2024 reform, which moved the two cities' borders out into the two oblasts. The
+map and its population are on the borders before it. `gdp_population` shows the shift:
+
+| Unit | Start of 2023, the map's borders | 2024, the figures' borders |
+| --- | ---: | ---: |
+| Bishkek | 1,145,000 | 1,308,300 |
+| Osh | 361,300 | 468,286 |
+| Chüy | 1,068,700 | 964,591 |
+| Osh oblast | 1,460,400 | 1,405,799 |
+
+GRP per person divides by the population on the GRP's own borders, so it holds. A unit's figures set beside its
+population on the map do not: Bishkek's City View gives it 47% of GDP beside 16% of the people, and on the GDP's
+borders it has 18% of the people. The economy, prosperity and explorer caveats, the yields' descriptions and the city
+panel's footnote say so. EarthCiv shows the newest year with its label, so the note is kept rather than going back to
+2023's figures.
+
 ### Terrain
 
 - **Relief** is set by the spread of height inside a hex, not its altitude: nine tenths of Kyrgyzstan is above
@@ -101,6 +122,11 @@ by (`gdp_population`). Wages are the average monthly nominal wage of employees (
   spread is peaks. On the current build the land hexes split 8% flat, 23% hills, 50% mountains, 19% peaks.
 - **Lakes** are Natural Earth's lakes and the land-cover map's water: Issyk-Kul, Song-Köl, Chatyr-Köl, the Toktogul
   reservoir.
+- **Enclaves and border slivers** are a neighbour's land. OCHA cuts the Uzbek and Tajik enclaves out of Kyrgyzstan,
+  and in places its border runs inside Natural Earth's outline of the country. A sample inside Natural Earth's
+  Kyrgyzstan and outside every OCHA oblast is therefore counted as foreign land. Before this rule such samples fell on
+  no outline, and 27 hexes where most of them did were drawn as lakes: Shakhimardan, and ridges on the Chinese and
+  Tajik borders.
 - **Forest** is one class in the land-cover map. A forest hex is drawn deciduous below 1,700 m mean height (walnut
   and juniper woods), mixed to 2,100 m and conifer above (Schrenk's spruce): a rule of thumb, not a measurement.
 - **Rangeland** (the summer pastures, jailoo) is drawn as grassland and has its own Pasture lens.
