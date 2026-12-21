@@ -129,7 +129,8 @@ Every edition's map is in map km from its top-left corner, y down, in a projecti
 | --- | --- | --- |
 | `albers` | Albers equal-area conic on a sphere of radius 6,371.0088 km (the U.S. edition) | `lat_1`, `lat_2`, `lat_0`, `lon_0` |
 | `lcc` | Lambert conformal conic with two standard parallels (Canada: EPSG:3978) | `lat_1`, `lat_2`, `lat_0`, `lon_0`, `ellipsoid` |
-| `laea` | Lambert azimuthal equal-area (Malaysia) | `lat_0`, `lon_0`, `ellipsoid` |
+| `laea` | Lambert azimuthal equal-area (Malaysia, Sri Lanka) | `lat_0`, `lon_0`, `ellipsoid` |
+| `aea` | Albers equal-area conic on an ellipsoid (Australia: EPSG:3577, GDA94 / Australian Albers) | `lat_1`, `lat_2`, `lat_0`, `lon_0`, `ellipsoid` |
 
 `ellipsoid` is `GRS80` or `WGS84`. `west_km` and `north_km` place the map: the projection's easting of the map's
 left edge and its northing of the map's top edge, in km, so that `x = easting − west_km` and
@@ -187,6 +188,9 @@ Where editions differ in what their data means, the data says so, and the code f
 | Data | Meaning | Read by |
 | --- | --- | --- |
 | `districts.json` `rule.counts: "workers"` | district figures count residents who work, not jobs | `ext/cityView/districts.js`, `ext/advisors/core/data.js` |
+| `districts.json` `rule.counts: "workplace"` | district figures count census workers at their place of work (Australia's Working Population Profile), not jobs at employers | `ext/advisors/core/data.js` |
+| `disasters.json` `fema.label`, `agency`, `callout`, `heading`, `noun`, `nouns`, `id_prefix`, `areas_title` | the wording of a declaration system that is not FEMA's (Australia's DRFA activations); NOAA columns only with a `noaa` block | `ext/advisors/views/culture.js` |
+| `military.json` `labels` | the census military view's wording (ages counted, the forces' name, the bases list); region words come from `terms` | `ext/advisors/views/military_census.js` |
 | `districts.json` `rule.military_encampments: false` | no Encampment district from military jobs | `ext/cityView/screen.js` |
 | `districts.json` `national.avg_pay` | pay columns are shown only when present | `ext/cityView/districts.js` |
 | `wonders.json` `rules[].measure`, `among` | what a wonder ranking measures, and among which sites | `ext/layers/tips.js` |

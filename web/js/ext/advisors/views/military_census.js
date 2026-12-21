@@ -11,7 +11,7 @@ import { section, tiles, chips, segmented, mapPicker, sourcesHtml } from "../cor
 import { rowsHighlight } from "../core/data.js";
 import { stateLens } from "../core/lenses.js";
 import { frameBox, focusPoint } from "../core/frame.js";
-import { defaults, txt } from "../../../app/text.js";
+import { defaults, txt, TERMS } from "../../../app/text.js";
 
 defaults({ "advisor.military.empty": "military.json is not built, so the General has nothing to report." });
 
@@ -35,6 +35,20 @@ export async function mount(ctx) {
   const instByKey = new Map(insts.map((it) => [it.key, it]));
   const nat = mil.national?.census || {};
   const vint = mil.vintage || {};
+  // Wording that differs between the census-based editions: military.json `labels` and the manifest's region terms.
+  // Without them the view reads as it was first written, for Canada.
+  const L = {
+    age: "17+", bases: "Canadian Forces bases", lands: "large DND lands", source: "statcan_military", census_date: "May 2021",
+    forces: "the Canadian Armed Forces (Regular Force or Primary Reserve)", table: "table 98-10-0142",
+    callout: "No headcount is published for individual bases, so the map sizes them by land area.",
+    bases_note: "The Canadian Forces' main bases, wings and stations: circle area follows their land",
+    serving_note: "serving means the Regular Force or the Primary Reserve. Canada publishes no personnel by base or defence spending by province.",
+    places: "every CMA and CA", directory: "the property directory as retrieved", region_col: "Prov.",
+    ...(mil.labels || {}),
+  };
+  const REG = (TERMS.region.short || "region").toLowerCase(), REGS = (TERMS.region.short_many || TERMS.region.many || "regions").toLowerCase();
+  const REG_ONE = (TERMS.region.one || "region").toLowerCase();
+  const hasArea = insts.some((it) => fin(it.area_km2)); // bases sized by land area, or all drawn alike
   const stateIdx = (abbr) => stLevel.byKey.get(abbr)?.ref ?? null;
   const stateName = (abbr) => stLevel.byKey.get(abbr)?.name || abbr;
   const cellRange = new Map();
@@ -43,22 +57,22 @@ export async function mount(ctx) {
 
   // --- headline -------------------------------------------------------------------------------------------------
   el.insertAdjacentHTML("beforeend", tiles([
-    { label: "Serving members", value: count3(nat.serving), sub: `${pct(nat.serving_share, 2)} of residents 17+ (${esc(vint.census || "2021 Census")})`, color: "#a9c3d6" },
-    { label: "Veterans", value: count3(nat.veterans), sub: `${pct(nat.veterans_share)} of residents 17+` },
-    { label: "Bases", value: int(insts.length), sub: `+ ${int((mil.ranges || []).length)} large DND lands` },
-  ]) + `<p class="adv-callout">No headcount is published for individual bases, so the map sizes them by land area. Serving members and veterans are counted where they live (2021 Census), by province and city.</p>`);
+    { label: "Serving members", value: count3(nat.serving), sub: `${pct(nat.serving_share, 2)} of residents ${esc(L.age)} (${esc(vint.census || "2021 Census")})`, color: "#a9c3d6" },
+    { label: "Veterans", value: count3(nat.veterans), sub: `${pct(nat.veterans_share)} of residents ${esc(L.age)}` },
+    { label: "Bases", value: int(insts.length), sub: `+ ${int((mil.ranges || []).length)} ${esc(L.lands)}` },
+  ]) + `<p class="adv-callout">${esc(L.callout)} Serving members and veterans are counted where they live (2021 Census), by ${esc(REG)} and city.</p>`);
 
   // --- map colour -----------------------------------------------------------------------------------------------
   const mapRow = mk("div", "adv-sec adv-mapsec");
   el.appendChild(mapRow);
   const share = (key) => (abbr) => mil.states?.[abbr]?.census?.[key] ?? null;
   const servingLens = () => stateLens(data, "ca-serving", share("serving_share"), {
-    name: "Serving members at home", emoji: "🎖️", format: "pct", unit: "of residents 17+", ramp: STEEL_RAMP, source: "statcan_military",
-    description: "Residents 17+ currently serving in the Canadian Armed Forces (Regular Force or Primary Reserve), by province or territory, counted where they live (2021 Census, table 98-10-0142).",
+    name: "Serving members at home", emoji: "🎖️", format: "pct", unit: `of residents ${L.age}`, ramp: STEEL_RAMP, source: L.source,
+    description: `Residents ${L.age} currently serving in ${L.forces}, by ${REG_ONE}, counted where they live (2021 Census, ${L.table}).`,
   });
   const veteransLens = () => stateLens(data, "ca-veterans", share("veterans_share"), {
-    name: "Veterans", emoji: "🎗️", format: "pct", unit: "of residents 17+", ramp: STEEL_RAMP, source: "statcan_military",
-    description: "Veterans among residents 17+, by province or territory (2021 Census, table 98-10-0142).",
+    name: "Veterans", emoji: "🎗️", format: "pct", unit: `of residents ${L.age}`, ramp: STEEL_RAMP, source: L.source,
+    description: `Veterans among residents ${L.age}, by ${REG_ONE} (2021 Census, ${L.table}).`,
   });
   mapPicker(ctx, mapRow, {
     value: "terrain",
@@ -72,7 +86,7 @@ export async function mount(ctx) {
   // --- bases ----------------------------------------------------------------------------------------------------
   const iBody = section(el, {
     title: "Bases", kicker: esc(vint.installations || "Directory of Federal Real Property"),
-    note: `The Canadian Forces' main bases, wings and stations: circle area follows their land (capped at ${int(AREA_CAP)} km²). ${esc(mil.rules?.tier || "")}`,
+    note: `${esc(L.bases_note)}${hasArea ? ` (capped at ${int(AREA_CAP)} km²)` : ""}. ${esc(mil.rules?.tier || "")}`,
   });
   const counts = new Map();
   for (const it of insts) counts.set(it.component, (counts.get(it.component) || 0) + 1);
@@ -93,16 +107,16 @@ export async function mount(ctx) {
   iBody.appendChild(stateChip);
   stateChip.addEventListener("click", (e) => { if (e.target.closest("[data-clear-state]")) setState(null); });
   const legend = mk("div");
-  legend.innerHTML = sizeLegend([100, 1000, AREA_CAP], (v) => 14 * Math.sqrt(v / AREA_CAP), (v) => `${int(v)} km²`, "Circle area = land area");
+  if (hasArea) legend.innerHTML = sizeLegend([100, 1000, AREA_CAP], (v) => 14 * Math.sqrt(v / AREA_CAP), (v) => `${int(v)} km²`, "Circle area = land area");
   iBody.appendChild(legend);
   const instTable = createTable(iBody, {
-    caption: "Canadian Forces bases", search: "Search bases, provinces", rank: true, maxHeight: 280,
+    caption: L.bases.charAt(0).toUpperCase() + L.bases.slice(1), search: `Search bases, ${REGS}`, rank: true, maxHeight: 280,
     searchText: (r) => `${r.name} ${r.state} ${compById.get(r.component)?.name || ""}`,
     columns: [
       { key: "name", label: "Base", align: "l", width: "minmax(0,1.9fr)", value: (r) => r.name, html: (r) => `<i class="dot" style="background:${esc(compById.get(r.component)?.color || "#999")}"></i>${esc(r.name)}${r.curated ? ` <span class="sub">flagship</span>` : ""}`, tip: (r) => `${r.name} · ${compById.get(r.component)?.name || r.component}` },
       { key: "component", label: "Element", align: "l", width: "minmax(0,.9fr)", hideBelow: 400, value: (r) => compById.get(r.component)?.short, text: (r) => compById.get(r.component)?.short || r.component },
       { key: "tier", label: "Tier", align: "l", width: "46px", value: (r) => ({ major: 0, base: 1, site: 2 })[r.tier], text: (r) => TIER_LABEL[r.tier] || r.tier },
-      { key: "state", label: "Prov.", align: "l", width: "40px", value: (r) => r.state, text: (r) => r.state || "–" },
+      { key: "state", label: L.region_col, align: "l", width: "40px", value: (r) => r.state, text: (r) => r.state || "–" },
       { key: "area", label: "Area", width: "minmax(0,.8fr)", value: (r) => r.area_km2, text: (r) => (fin(r.area_km2) ? `${count3(r.area_km2)} km²` : "–"), title: "Land area of the base's properties" },
     ],
     rows: [], sort: { key: "area", dir: "desc" },
@@ -118,18 +132,18 @@ export async function mount(ctx) {
 
   // --- by province ----------------------------------------------------------------------------------------------
   const pBody = section(el, {
-    title: "Serving members and veterans by province",
-    note: `Residents 17+ by military service status, where they live (${esc(vint.census || "2021 Census")}): serving means the Regular Force or the Primary Reserve. Canada publishes no personnel by base or defence spending by province.`,
+    title: `Serving members and veterans by ${REG}`,
+    note: `Residents ${esc(L.age)} by military service status, where they live (${esc(vint.census || "2021 Census")}): ${esc(L.serving_note)}`,
   });
   const pRows = Object.entries(mil.states || {}).map(([abbr, s]) => ({ key: abbr, name: stateName(abbr), row: stLevel.byKey.get(abbr), ...s.census }));
   const pTable = createTable(pBody, {
-    caption: "Serving members and veterans by province", rank: true, maxHeight: 260, search: "Search provinces",
+    caption: `Serving members and veterans by ${REG}`, rank: true, maxHeight: 260, search: `Search ${REGS}`,
     columns: [
-      { key: "name", label: "Province", align: "l", width: "minmax(0,1.5fr)", value: (r) => r.name, text: (r) => r.name },
+      { key: "name", label: TERMS.region.short || "Region", align: "l", width: "minmax(0,1.5fr)", value: (r) => r.name, text: (r) => r.name },
       { key: "serving", label: "Serving", value: (r) => r.serving, text: (r) => count3(r.serving) },
-      { key: "serving_share", label: "Share", value: (r) => r.serving_share, text: (r) => pct(r.serving_share, 2), bar: { max: Math.max(...pRows.map((r) => r.serving_share || 0), 0.001), color: "rgba(135,150,171,.35)" }, title: "Serving members among residents 17+" },
+      { key: "serving_share", label: "Share", value: (r) => r.serving_share, text: (r) => pct(r.serving_share, 2), bar: { max: Math.max(...pRows.map((r) => r.serving_share || 0), 0.001), color: "rgba(135,150,171,.35)" }, title: `Serving members among residents ${L.age}` },
       { key: "veterans", label: "Veterans", value: (r) => r.veterans, text: (r) => count3(r.veterans), hideBelow: 380 },
-      { key: "veterans_share", label: "Share", value: (r) => r.veterans_share, text: (r) => pct(r.veterans_share), title: "Veterans among residents 17+" },
+      { key: "veterans_share", label: "Share", value: (r) => r.veterans_share, text: (r) => pct(r.veterans_share), title: `Veterans among residents ${L.age}` },
     ],
     rows: pRows, sort: { key: "serving_share", dir: "desc" },
     onHover: (r) => link.hover(r?.row ? rowsHighlight(stLevel, [r.row], { dim: true }) : null),
@@ -145,14 +159,14 @@ export async function mount(ctx) {
     columns: [
       { key: "name", label: "City", align: "l", width: "minmax(0,1.8fr)", value: (g) => g.row.name, html: (g) => `${esc(g.row.name)} <span class="sub">${esc(g.row.sub)}</span>`, tip: (g) => `${g.row.name}: ${(g.installations || []).map((id) => instByKey.get(id)?.name || id).join(", ")}` },
       { key: "tier", label: "Tier", align: "l", width: "minmax(0,.8fr)", value: (g) => (g.tier === "fortress" ? 0 : 1), text: (g) => `${g.tier === "fortress" ? "Fortress" : "Garrison"}${g.naval ? " ⚓" : ""}` },
-      { key: "af", label: "In uniform", value: (g) => g.armed_forces, text: (g) => count3(g.armed_forces), title: "Serving members among residents 17+ (2021 Census, where they live)" },
-      { key: "share", label: "Share", value: (g) => g.share, text: (g) => pct(g.share), title: "Share of residents 17+ serving", bar: { max: Math.max(...garrisons.map((g) => g.share || 0), 0.01), color: "rgba(135,150,171,.35)" } },
+      { key: "af", label: "In uniform", value: (g) => g.armed_forces, text: (g) => count3(g.armed_forces), title: `Serving members among residents ${L.age} (2021 Census, where they live)` },
+      { key: "share", label: "Share", value: (g) => g.share, text: (g) => pct(g.share), title: `Share of residents ${L.age} serving`, bar: { max: Math.max(...garrisons.map((g) => g.share || 0), 0.01), color: "rgba(135,150,171,.35)" } },
     ],
     rows: garrisons, sort: { key: "share", dir: "desc" },
     onHover: (g) => link.hover(g ? rowsHighlight(metros, [g.row]) : null),
     onClick: (g) => metros.focus(g.row),
   });
-  gBody.insertAdjacentHTML("beforeend", `<p class="adv-note">⚓ naval: the city's qualifying Navy bases outweigh its Army and Air Force ones (a major base counts 4, a base 1). A big city qualifies on headcount only when at least 2,000 residents and 0.3% of its residents 17+ serve: read the share column.</p>`);
+  gBody.insertAdjacentHTML("beforeend", `<p class="adv-note">⚓ naval: the city's qualifying Navy bases outweigh its Army and Air Force ones (a major base counts 4, a base 1). A big city qualifies on headcount only when at least 2,000 residents and 0.3% of its residents ${esc(L.age)} serve: read the share column.</p>`);
 
   // --- ranges ---------------------------------------------------------------------------------------------------
   const rBody = section(el, { title: "Ranges and restricted ground", note: esc(mil.rules?.ranges || "") });
@@ -161,7 +175,7 @@ export async function mount(ctx) {
     caption: "Largest DND lands", rank: true, maxHeight: 240,
     columns: [
       { key: "name", label: "Range", align: "l", width: "minmax(0,2fr)", value: (r) => r.name, html: (r) => `<i class="dot" style="background:${esc(compById.get(r.component)?.color || "#999")}"></i>${esc(r.name)}` },
-      { key: "state", label: "Prov.", align: "l", width: "40px", value: (r) => r.state, text: (r) => r.state || "–" },
+      { key: "state", label: L.region_col, align: "l", width: "40px", value: (r) => r.state, text: (r) => r.state || "–" },
       { key: "area", label: "Area", width: "minmax(0,.9fr)", value: (r) => r.area_km2, text: (r) => `${count3(r.area_km2)} km²`, bar: { max: Math.max(...ranges.map((r) => r.area_km2 || 0), 1), color: "rgba(194,74,62,.3)" } },
     ],
     rows: ranges, sort: { key: "area", dir: "desc" },
@@ -172,7 +186,7 @@ export async function mount(ctx) {
   // --- veterans and troops at home by city ------------------------------------------------------------------------
   const vBody = section(el, {
     title: "Veterans and troops at home",
-    note: `Veterans and serving members among residents 17+, counted where they live (${esc(vint.census || "2021 Census")}), for every CMA and CA.`,
+    note: `Veterans and serving members among residents ${esc(L.age)}, counted where they live (${esc(vint.census || "2021 Census")}), for ${esc(L.places)}.`,
   });
   const vRows = Object.entries(mil.places || {}).map(([id, c]) => ({ ...c, key: id, row: metros.byKey.get(id) })).filter((r) => r.row && fin(r.veterans_share));
   const vTable = createTable(vBody, {
@@ -181,8 +195,8 @@ export async function mount(ctx) {
     columns: [
       { key: "name", label: "City", align: "l", width: "minmax(0,1.7fr)", value: (r) => r.row.name, html: (r) => `${esc(r.row.name)} <span class="sub">${esc(r.row.sub)}</span>` },
       { key: "veterans", label: "Veterans", value: (r) => r.veterans, text: (r) => count3(r.veterans) },
-      { key: "veterans_share", label: "Share", value: (r) => r.veterans_share, text: (r) => pct(r.veterans_share), bar: { max: Math.max(...vRows.map((r) => r.veterans_share || 0), 0.01), color: "rgba(135,150,171,.35)" }, title: "Veterans among residents 17+" },
-      { key: "serving_share", label: "In uniform", value: (r) => r.serving_share, text: (r) => pct(r.serving_share), title: "Serving members among residents 17+" },
+      { key: "veterans_share", label: "Share", value: (r) => r.veterans_share, text: (r) => pct(r.veterans_share), bar: { max: Math.max(...vRows.map((r) => r.veterans_share || 0), 0.01), color: "rgba(135,150,171,.35)" }, title: `Veterans among residents ${L.age}` },
+      { key: "serving_share", label: "In uniform", value: (r) => r.serving_share, text: (r) => pct(r.serving_share), title: `Serving members among residents ${L.age}` },
     ],
     rows: vRows, sort: { key: "veterans_share", dir: "desc" },
     onHover: (r) => link.hover(r ? rowsHighlight(metros, [r.row]) : null),
@@ -192,7 +206,7 @@ export async function mount(ctx) {
   el.insertAdjacentHTML("beforeend", sourcesHtml(data, mil.sources || ["tbs_dfrp", "statcan_military"], [
     esc(mil.caveats || ""),
     "Base tiers come from land area, never headcount: a 'major' range can have few people, a small headquarters many.",
-    "Bases and the census are different dates: the property directory as retrieved, the census in May 2021.",
+    `Bases and the census are different dates: ${L.directory}, the census in ${L.census_date}.`,
   ]));
 
   // --- map ------------------------------------------------------------------------------------------------------
@@ -226,7 +240,7 @@ export async function mount(ctx) {
     const i = st.state ? stateIdx(st.state) : null;
     link.base(i != null ? { states: new Set([i]), dimOthers: true } : null);
     stateChip.innerHTML = st.state
-      ? `<span class="adv-fchip">Province: <b>${esc(stateName(st.state))}</b> · ${int(vis.length)} bases<button type="button" data-clear-state aria-label="Clear the province filter">✕</button></span>`
+      ? `<span class="adv-fchip">${esc(TERMS.region.short || "Region")}: <b>${esc(stateName(st.state))}</b> · ${int(vis.length)} bases<button type="button" data-clear-state aria-label="Clear the ${esc(REG)} filter">✕</button></span>`
       : "";
   }
   apply();

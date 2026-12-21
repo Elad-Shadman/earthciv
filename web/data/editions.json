@@ -8,6 +8,9 @@
     {"id": "ro", "name": "Romania", "emblem": "🇷🇴",
      "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"},
     {"id": "kg", "name": "Kyrgyzstan", "emblem": "🇰🇬",
-     "map_credit": "Boundaries: Ministry of Emergency Situations via OCHA, CC BY-IGO · © OpenStreetMap contributors"}
+     "map_credit": "Boundaries: Ministry of Emergency Situations via OCHA, CC BY-IGO · © OpenStreetMap contributors"},
+    {"id": "au", "name": "Australia", "emblem": "🇦🇺"},
+    {"id": "lk", "name": "Sri Lanka", "emblem": "🇱🇰",
+     "map_credit": "Boundaries: Survey Department of Sri Lanka via OCHA, CC BY-IGO · © OpenStreetMap contributors"}
   ]
 }
