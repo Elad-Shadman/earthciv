@@ -29,7 +29,7 @@
     "Population is the resident population at the 2021 census (RPL2021, 1 December 2021), from INS's own table of every UAT (table 1.22); UATs, counties and Romania add up exactly to INS's totals.",
     "Change is the population by domicile (INS POP107D), 1 January 2021 to 2026: it counts people at their identity-card address, including many who live abroad, so it understates the fall in the people who actually live there.",
     "Towns' jobs and GDP are estimates (≈): INS publishes employees by CAEN section for counties only. Each town gets its county's mix scaled to its own employees (FOM104D), with education, health and culture shared by INS staff counts by locality.",
-    "Land shares are from the Sentinel-2 land-cover map sampled 19 times per hex; 752 small UATs own no hex of their own and have no land share.",
+    "Land shares are from the Sentinel-2 land-cover map sampled 19 times per hex; 746 small UATs own no hex of their own and have no land share.",
     "Columns with no published figure for Romania (incomes, rents, home values, degrees) are left out."
   ],
   "citizens.degree": "Not shown: education by town is only in the 2021 census tables, which the map cannot read yet.",
@@ -171,7 +171,7 @@
   "advisor.land.caveats": [
     "Land cover is the Sentinel-2 10 m map sampled 19 times per hex, so small features blur into their surroundings. Trees are one class: about 37% of the land is under trees seen from space, more than the legal forest fund (about 29%), which excludes orchards, parks and scattered woodland.",
     "Farmland is cropland only: the map has no separate pasture class, and pasture falls into grassland.",
-    "752 small UATs own no hex of their own and have no land share."
+    "746 small UATs own no hex of their own and have no land share."
   ],
   "advisor.land.sources": [
     "esri_cover",

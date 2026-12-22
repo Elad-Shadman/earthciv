@@ -279,12 +279,6 @@ def project(geometry):
     return shapely.transform(geometry, lambda c: np.column_stack(TO_MAP.transform(c[:, 0], c[:, 1])))
 
 
-def gpkg_geometry(blob: bytes):
-    """A GeoPackage geometry blob: an 8-byte header, an optional envelope, then WKB."""
-    envelope = (0, 32, 48, 48, 64)[(blob[3] >> 1) & 7]
-    return shapely.from_wkb(blob[8 + envelope:])
-
-
 # ---------------------------------------------------------------------------------------------------------------- UATs
 
 def xlsx_sheet(path, name):

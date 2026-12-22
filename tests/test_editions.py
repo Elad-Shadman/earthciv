@@ -105,6 +105,16 @@ class IndexTest(unittest.TestCase):
                     self.assertIsInstance(m["description"], str)
                     self.assertTrue(m["description"].strip(), f"{folder.name}: the description is empty")
 
+    def test_source_roles_name_listed_sources(self):
+        # Panels cite a figure's source through sources.roles, and a source id that sources.json lacks is dropped
+        # without a word. Romania's areas role still named GISCO's LAU file after its boundaries moved to ANCPI.
+        for folder in edition_dirs():
+            with self.subTest(edition=folder.name):
+                roles = load(folder / "edition.json").get("sources", {}).get("roles", {})
+                ids = {s["id"] for s in load(folder / "sources.json")} if roles else set()
+                missing = {role: id_ for role, id_ in roles.items() if id_ not in ids}
+                self.assertFalse(missing, f"{folder.name}: sources.roles names sources that sources.json lacks")
+
     def test_city_ids_can_name_share_pages(self):
         # Share pages are routed by city id (/share/<edition>/city/<id>/), and packaging stops on an id that is not
         # lower-case ASCII. Catch it here, before a deploy: Kyrgyzstan's first ids were KG… and KG-özgön.

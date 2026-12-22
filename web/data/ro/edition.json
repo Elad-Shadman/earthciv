@@ -82,7 +82,7 @@
     "roles": {
       "population": "wikidata_uat",
       "growth": "ins_pop107d",
-      "areas": "gisco_lau",
+      "areas": "ancpi_uat",
       "cover": "esri_cover",
       "citizens": "ins_pop107d_age",
       "gdp": "eurostat_gdp",
