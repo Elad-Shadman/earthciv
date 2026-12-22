@@ -4,9 +4,9 @@ M1: the hex world (județe, UATs, relief, water, land cover, rivers), the popula
 (județe) and the towns, the UAT explorer table and the first lenses. docs/ROMANIA.md gives every source and rule.
 A figure that is not published is null ("no data"), never zero.
 
-Joins are by code only, never by name: SIRUTA for UATs (GISCO's LAU id is "RO_<SIRUTA>"), NUTS for counties.
-Every UAT's county is computed twice (its polygon inside a NUTS 3 polygon, and Wikidata's "located in" county) and
-the build stops if the two disagree.
+Joins are by code only, never by name: SIRUTA for UATs (ANCPI's natCode, Eurostat's LAU code), NUTS for counties.
+Every UAT's county is read twice (Eurostat's LAU table and Wikidata's "located in" county) and the build stops if the
+two disagree. The UATs' boundaries are ANCPI's (OGL-ROU-1.0), so no boundary carries a non-commercial condition.
 
     uv run --group build python -m pipeline.romania [--radius KM] [--force]
 """
@@ -19,7 +19,6 @@ import hashlib
 import json
 import math
 import re
-import sqlite3
 import statistics
 import unicodedata
 import urllib.parse
@@ -72,12 +71,15 @@ OUT = WEB / "data" / "ro"
 
 RADIUS = 5  # km: a hex of ~65 km², about one UAT (mean 75 km²)
 MARGIN = 60  # km of sea or neighbouring land around the outermost UAT
+# The map's top-left corner in projected km (edition.json projection), fixed so that the hexes stay where they are
+# when the boundaries are redrawn: it was GISCO's outermost UAT less MARGIN. The build checks that the UATs keep at
+# least half the margin on every side.
+ORIGIN_KM = (-425.74274501980574, 313.03401134034857)
 BBOX = (19.3, 43.0, 30.7, 48.9)  # lon/lat window for relief and land cover: the whole hex grid, margin included
 LAEA = "+proj=laea +lat_0=46 +lon_0=25 +datum=WGS84 +units=m"
 TO_MAP = Transformer.from_crs(4326, LAEA, always_xy=True)
 FROM_MAP = Transformer.from_crs(LAEA, 4326, always_xy=True)
 EARTH = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson"
-GISCO = "https://gisco-services.ec.europa.eu/distribution/v2"
 INS = "Institutul Național de Statistică (INS)"
 CENSUS_DAY = "2021-12-01"  # RPL2021 reference moment
 CENSUS_TOTAL = 19_053_815  # RPL2021 resident population of Romania (INS, definitive results)
@@ -115,8 +117,8 @@ def classify_relief(mean: float, std: float) -> int:
     return FLAT
 
 
-# Counties by NUTS 3 code: (vehicle-plate abbreviation, name). The name must match GISCO's NUTS name once cedillas
-# are read as commas (ş→ș, ţ→ț); the build checks it.
+# Counties by NUTS 3 code: (vehicle-plate abbreviation, name). The name is Wikidata's county label once cedillas are
+# read as commas (ş→ș, ţ→ț); the county cross-check in load_uats() reads it, and the codes must be Eurostat's.
 JUDETE = {
     "RO111": ("BH", "Bihor"), "RO112": ("BN", "Bistrița-Năsăud"), "RO113": ("CJ", "Cluj"),
     "RO114": ("MM", "Maramureș"), "RO115": ("SM", "Satu Mare"), "RO116": ("SJ", "Sălaj"),
@@ -135,7 +137,6 @@ JUDETE = {
 }
 
 INPUTS = {}
-GISCO_TERMS = fua.GISCO_TERMS
 
 
 def source(key, title, publisher, homepage, license, vintage, used_for, description, files):
@@ -155,21 +156,33 @@ WD_UAT = sparql("""SELECT ?item ?siruta ?label ?type ?county ?countyLabel ?coord
   ?item rdfs:label ?label FILTER(lang(?label)="ro")
   OPTIONAL { ?county rdfs:label ?countyLabel FILTER(lang(?countyLabel)="ro") } }""")
 CENSUS_TABLE = "https://www.recensamantromania.ro/wp-content/uploads/2023/05/Tabel-1.22.xlsx"
+# ANCPI's UATs on data.gov.ro (dataset 0af972b1…), as the Internet Archive keeps them: data.gov.ro times out from abroad.
+ANCPI_UAT = ("https://web.archive.org/web/20250416003041id_/https://data.gov.ro/dataset/"
+             "0af972b1-bc90-446a-ace6-9d8d5a6625b8/resource/a02061b5-ee3a-4e3d-bcc9-727819b5ac1f/download/"
+             "administrativunit3rdorder20160707.kmz")
+ANCPI_LICENCE = "OGL-ROU-1.0 (Open Government Licence Romania: reuse, commercial too, with attribution)"
+EUROSTAT_LAU = "https://ec.europa.eu/eurostat/documents/345175/501971/EU-27-LAU-2024-NUTS-2024.xlsx"
+BUCHAREST = "179132"  # ANCPI draws its six sectors (natCode 179141 … 179196)
+BUCHAREST_SECTORS = {"179141", "179150", "179169", "179178", "179187", "179196"}
+SIMPLIFY_M = 10  # ANCPI's boundaries are survey-grade; 10 m is far below a hex and keeps the build light
 
-source("gisco_lau", "Local Administrative Units (LAU) 2024, 1:1 million", "Eurostat GISCO",
-       "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units",
-       GISCO_TERMS, "LAU 2024",
-       ["UAT of every hex", "UAT area"],
-       "Boundaries of Romania's 3,181 UATs (municipii, orașe, comune). GISCO's id is RO_ followed by the SIRUTA code, "
-       "the join key to every INS table. Its POP_2024 column is the population by domicile and is not used.", {
-           "lau_2024.gpkg": f"{GISCO}/lau/gpkg/LAU_RG_01M_2024_4326.gpkg"})
-source("gisco_nuts", "NUTS 2024 regions, 1:1 million", "Eurostat GISCO",
-       "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics",
-       GISCO_TERMS, "NUTS 2024",
-       ["County (județ) of every UAT", "Development regions"],
-       "The 41 counties and Bucharest (NUTS 3) and the 8 development regions (NUTS 2).", {
-           "nuts3_2024.geojson": f"{GISCO}/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_3.geojson",
-           "nuts2_2024.geojson": f"{GISCO}/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_2.geojson"})
+source("ancpi_uat", "Unități Administrativ Teritoriale 07.07.2016 (UAT boundaries)",
+       "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+       "https://data.gov.ro/dataset/0af972b1-bc90-446a-ace6-9d8d5a6625b8",
+       ANCPI_LICENCE, "7 July 2016",
+       ["UAT and county of every hex", "UAT area", "Coast and borders of the map"],
+       "Boundaries of Romania's 3,181 UATs (municipii, orașe, comune; Bucharest as its six sectors, joined here), "
+       "from the land registry, on data.gov.ro. Its natCode is the SIRUTA code, the join key to every INS table. "
+       "data.gov.ro did not answer from outside Romania when the edition was built, so the file is read from the "
+       "Internet Archive's copy (KML, despite the .kmz name). Simplified to 10 m for the build; areas are measured on an equal-area "
+       "projection.", {"ancpi_uat_2016.kml": ANCPI_UAT})
+source("eurostat_lau", "Local administrative units (LAU) 2024 and NUTS 2024", "Eurostat",
+       "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+       "Eurostat re-use policy (attribution; commercial use allowed)", "LAU 2024",
+       ["County (județ) of every UAT", "Functional urban areas (city and commuting zone)", "Urban area of every UAT"],
+       "Eurostat's table of every LAU with its NUTS 3 region, city and functional urban area (Urban Audit 2024). "
+       "A table, not a map: the urban areas are drawn from ANCPI's UATs, and no GISCO boundary is used.",
+       {"eurostat_lau_2024.xlsx": EUROSTAT_LAU})
 source("wikidata_uat", "Wikidata: Romanian UATs", "Wikidata contributors",
        "https://www.wikidata.org/wiki/Property:P843", "CC0", "Query result at build time",
        ["UAT names with diacritics, types (municipiu, oraș, comună) and seats", "County cross-check"],
@@ -213,7 +226,6 @@ resources.register_inputs(source)
 layers.register_inputs(source)
 hazards.register_inputs(source)
 cityview.register_sources(source)
-fua.register_inputs(source)
 elections.register_inputs(source)
 social_figures.register_inputs(source)
 
@@ -275,13 +287,87 @@ def gpkg_geometry(blob: bytes):
 
 # ---------------------------------------------------------------------------------------------------------------- UATs
 
+def xlsx_sheet(path, name):
+    """The rows of one sheet of an .xlsx, as {column letters: cell text} (stdlib only)."""
+    main = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    rel = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    with zipfile.ZipFile(path) as z:
+        shared = ["".join(t.text or "" for t in si.iter(f"{main}t"))
+                  for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall(f"{main}si")]
+        rid = next(s.get(rel) for s in ET.fromstring(z.read("xl/workbook.xml")).iter(f"{main}sheet")
+                   if s.get("name") == name)
+        target = next(r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels")) if r.get("Id") == rid)
+        with z.open("xl/" + target.removeprefix("/xl/")) as f:
+            for _, row in ET.iterparse(f):
+                if row.tag != f"{main}row":
+                    continue
+                cells = {}
+                for c in row.findall(f"{main}c"):
+                    v = c.find(f"{main}v")
+                    cells[re.match(r"[A-Z]+", c.get("r")).group(0)] = (
+                        None if v is None else shared[int(v.text)] if c.get("t") == "s" else v.text)
+                yield cells
+                row.clear()
+
+
+def lau_table():
+    """Eurostat's LAU 2024 table, Romania's rows: {siruta: {"nuts", "city", "fua", "fua_name"}}."""
+    rows = xlsx_sheet(SOURCE_DIR / "eurostat_lau_2024.xlsx", "RO")
+    header = next(rows)
+    col = {v: k for k, v in header.items()}
+    need = ("NUTS3", "LAU CODE", "CITY ID", "FUA ID", "FUA_NAME")
+    if any(n not in col for n in need):
+        raise ValueError(f"Eurostat LAU table: columns {header} lack one of {need}")
+    out = {}
+    for r in rows:
+        code = (r.get(col["LAU CODE"]) or "").strip()
+        if not code.isdigit():
+            continue
+        if code in out:
+            raise ValueError(f"Eurostat LAU table: {code} twice")
+        out[code] = {"nuts": r[col["NUTS3"]].strip(), "city": (r.get(col["CITY ID"]) or "").strip() or None,
+                     "fua": (r.get(col["FUA ID"]) or "").strip() or None,
+                     "fua_name": (r.get(col["FUA_NAME"]) or "").strip() or None}
+    return out
+
+
+def ancpi_uats():
+    """{siruta: projected polygon} from ANCPI's KML, Bucharest's six sectors joined into one UAT."""
+    kml = "{http://www.opengis.net/kml/2.2}"
+
+    def ring(el):
+        return [tuple(map(float, p.split(",")[:2])) for p in el.text.split()]
+
+    out, sectors = {}, []
+    for _, pm in ET.iterparse(SOURCE_DIR / "ancpi_uat_2016.kml"):
+        if pm.tag != f"{kml}Placemark":
+            continue
+        data = {d.get("name"): (d.text or "").strip() for d in pm.iter(f"{kml}SimpleData")}
+        polygons = [shapely.Polygon(ring(p.find(f"{kml}outerBoundaryIs/{kml}LinearRing/{kml}coordinates")),
+                                    [ring(h) for h in p.findall(f"{kml}innerBoundaryIs/{kml}LinearRing/{kml}coordinates")])
+                    for p in pm.iter(f"{kml}Polygon")]
+        geom = shapely.simplify(project(shapely.MultiPolygon(polygons) if len(polygons) > 1 else polygons[0]),
+                                SIMPLIFY_M).buffer(0)
+        code = data["natCode"]
+        if code in BUCHAREST_SECTORS:
+            sectors.append(geom)
+        elif code in out:
+            raise ValueError(f"ANCPI: natCode {code} twice")
+        else:
+            out[code] = geom
+        pm.clear()
+    if len(sectors) != len(BUCHAREST_SECTORS):
+        raise ValueError(f"ANCPI: {len(sectors)} of Bucharest's six sectors")
+    out[BUCHAREST] = unary_union(sectors)
+    return out
+
+
 def load_uats():
-    """The 3,181 UATs: props (siruta, name, type, county NUTS id, seat lon/lat) and projected shapes, sorted by
-    SIRUTA. Stops if GISCO and Wikidata disagree on the list of UATs or on any UAT's county."""
-    con = sqlite3.connect(SOURCE_DIR / "lau_2024.gpkg")
-    table = con.execute("select table_name from gpkg_contents").fetchone()[0]
-    rows = con.execute(f"select GISCO_ID, LAU_NAME, AREA_KM2, geom from '{table}' where CNTR_CODE = 'RO'").fetchall()
-    con.close()
+    """The 3,181 UATs: props (siruta, name, type, county NUTS id, area, seat lon/lat) and projected shapes, sorted by
+    SIRUTA. Stops unless ANCPI, Eurostat's LAU table and Wikidata list the same UATs, and Eurostat and Wikidata give
+    every UAT the same county."""
+    shapes_by = ancpi_uats()
+    lau = lau_table()
     wd = {}
     with (SOURCE_DIR / "wd_uat.csv").open(encoding="utf8") as f:
         for r in csv.DictReader(f):
@@ -289,37 +375,33 @@ def load_uats():
                 wd.setdefault(r["siruta"], r)
                 if r["coord"] and not wd[r["siruta"]]["coord"]:
                     wd[r["siruta"]] = r
-    nuts = [f for f in features("nuts3_2024.geojson") if f["properties"]["CNTR_CODE"] == "RO"]
-    nuts_names = {f["properties"]["NUTS_ID"]: fold(f["properties"]["NUTS_NAME"]) for f in nuts}
-    wrong = {k: (v, JUDETE.get(k)) for k, v in nuts_names.items() if k not in JUDETE or JUDETE[k][1] != v}
-    if wrong or len(nuts_names) != len(JUDETE):
-        raise ValueError(f"NUTS 3 counties differ from JUDETE: {wrong}")
-    nuts_ids = [f["properties"]["NUTS_ID"] for f in nuts]
-    nuts_shapes = [shape(f["geometry"]) for f in nuts]
+    if set(shapes_by) != set(lau):
+        raise ValueError(f"ANCPI and Eurostat list different UATs: only ANCPI {sorted(set(shapes_by) - set(lau))[:20]}, "
+                         f"only Eurostat {sorted(set(lau) - set(shapes_by))[:20]}")
+    if {r["nuts"] for r in lau.values()} != set(JUDETE):
+        raise ValueError("Eurostat's NUTS 3 codes differ from JUDETE")
     by_name = {name: code for code, (_, name) in JUDETE.items()}
 
     props, shapes, problems = [], [], []
-    for gid, gisco_name, area, blob in sorted(rows, key=lambda r: int(r[0][3:])):
-        siruta = gid[3:]
-        geom = gpkg_geometry(blob).buffer(0)
-        point = geom.representative_point()
-        inside = [nuts_ids[j] for j, s in enumerate(nuts_shapes) if s.covers(point)]
+    for siruta in sorted(shapes_by, key=int):
+        geom = shapes_by[siruta]
+        county = lau[siruta]["nuts"]
         w = wd.get(siruta)
         if w is None:
-            problems.append(f"{siruta} {gisco_name}: not in Wikidata")
+            problems.append(f"{siruta}: not in Wikidata")
             continue
         wd_county = by_name.get(fold(w["countyLabel"]).removeprefix("Județul ").strip())
         if fold(w["countyLabel"]) == "București" or w["label"] == "București":
             wd_county = "RO321"
-        if len(inside) != 1 or inside[0] != wd_county:
-            problems.append(f"{siruta} {w['label']}: polygon in {inside}, Wikidata says {w['countyLabel']}")
+        if county != wd_county:
+            problems.append(f"{siruta} {w['label']}: Eurostat says {county}, Wikidata says {w['countyLabel']}")
             continue
         lon = lat = None
         if w["coord"].startswith("Point("):
             lon, lat = map(float, w["coord"][6:-1].split())
         props.append({"siruta": siruta, "name": fold(w["label"]), "type": UAT_TYPES[w["type"].rsplit("/", 1)[1]],
-                      "nuts": inside[0], "area_km2": float(area), "seat": (lon, lat)})
-        shapes.append(project(geom))
+                      "nuts": county, "area_km2": geom.area / 1e6, "seat": (lon, lat)})
+        shapes.append(geom)
     if problems:
         raise ValueError("UAT cross-checks failed:\n  " + "\n  ".join(problems[:40]))
     return props, shapes
@@ -453,8 +535,11 @@ def build(radius):
     state_shapes = [unary_union([s for s, j in zip(shapes, uat_state) if j == i]) for i in range(len(state_codes))]
 
     west, south, east, north = np.asarray(shapely.total_bounds(shapes)) / 1000
-    xy = MapProjection((west - MARGIN) * 1000, (north + MARGIN) * 1000)
-    width, height = east - west + 2 * MARGIN, north - south + 2 * MARGIN
+    left, top = ORIGIN_KM
+    if west - left < MARGIN / 2 or top - north < MARGIN / 2:
+        raise ValueError(f"the UATs reach within {MARGIN / 2} km of the map's fixed corner: move ORIGIN_KM")
+    xy = MapProjection(left * 1000, top * 1000)
+    width, height = east - left + MARGIN, top - south + MARGIN
     grid = HexGrid.covering(width, height, radius)
     cx, cy = np.asarray([grid.center(*grid.col_row(i)) for i in range(grid.size)]).T
     bearings = np.radians(np.arange(6) * 60 - 30)
@@ -600,7 +685,7 @@ def build(radius):
     for cell, i in enumerate(county):
         if i >= 0:
             hexes_of[i].add(cell)
-    areas = fua.membership(SOURCE_DIR, sirutas, shapes, project)
+    areas = fua.membership(lau_table(), sirutas)
     fua_of, fua_list = fua.urban_areas(areas, props, series, places, lambda i: hexes_of[i] or {uat_cells[i]}, econ,
                                        year, GROWTH_START, {c: JUDETE[c][0] for c in JUDETE})
     print(f"{len(fua_list)} functional urban areas, {sum(len(m) for *_, m in fua_list)} UATs, "
@@ -774,7 +859,7 @@ def build_lenses(props, series, year, county, pct, owners, econ, uat_state, stat
          "unit": "people / km²", "format": "int", "scale": "log", "higher_is": "neutral", "source": "wikidata_uat",
          "ramp": ["#1b1035", "#4b2377", "#9a3b8a", "#e0645e", "#f9b24a", "#fff3a8"],
          "description": "Residents at the 2021 census (RPL2021) per km² of the UAT that covers most of the hex, "
-                        "measured on the GISCO boundary." + DOMAIN_NOTE,
+                        "measured on ANCPI's boundary." + DOMAIN_NOTE,
          "values": spread(density)},
         {"id": "growth", "group": "people", "name": "Population change", "icon": "l-growth", "emoji": "📈",
          "unit": "%", "format": "pct", "scale": "linear", "higher_is": "neutral", "source": "ins_pop107d",
@@ -801,7 +886,7 @@ def build_lenses(props, series, year, county, pct, owners, econ, uat_state, stat
                         "older than the residents." + DOMAIN_NOTE,
          "values": spread([ages.get(p["siruta"]) for p in props])},
         {"id": "urban_area", "group": "people", "name": "Urban areas", "icon": "l-people", "emoji": "🏙️",
-         "unit": "residents", "format": "int", "scale": "log", "higher_is": "neutral", "source": "gisco_urau",
+         "unit": "residents", "format": "int", "scale": "log", "higher_is": "neutral", "source": "eurostat_lau",
          "ramp": ["#2d3a5c", "#4f6aa0", "#8fa8cf", "#e7c46a", "#e08a3c", "#b8432f"],
          "description": f"Residents at the 2021 census of the functional urban area ({fua.VINTAGE}) that the UAT "
                         "covering most of the hex belongs to: a city and the UATs from which at least 15% of the "
@@ -983,15 +1068,15 @@ def counties_table(props, series, year, county, cells, city_of, pct, ages, fua_o
         return round(sum(pct[key][c] for c in hexes[i]) / len(hexes[i]) / 100, 3) if hexes[i] else None
 
     fields = [
-        ("geoid", "SIRUTA", "text", None, "neutral", "gisco_lau", "SIRUTA code of the UAT."),
+        ("geoid", "SIRUTA", "text", None, "neutral", "ancpi_uat", "SIRUTA code of the UAT."),
         ("name", "UAT", "text", None, "neutral", "wikidata_uat", "Name of the UAT."),
-        ("state", "County", "text", None, "neutral", "gisco_nuts", "County (județ)."),
+        ("state", "County", "text", None, "neutral", "eurostat_lau", "County (județ)."),
         ("type", "Type", "text", None, "neutral", "wikidata_uat", "Municipiu, oraș or comună."),
         ("population", "Population", "int", "people", "neutral", "wikidata_uat",
          "Residents at the 2021 census (INS, RPL2021 table 1.22)."),
         ("population_estimated", "Estimated", "text", None, "neutral", "wikidata_uat",
          "yes where the population is an estimate, not a census count."),
-        ("land_km2", "Area", "km2", "km²", "neutral", "gisco_lau", "Area of the UAT (GISCO)."),
+        ("land_km2", "Area", "km2", "km²", "neutral", "ancpi_uat", "Area of the UAT (ANCPI boundary)."),
         ("density", "Density", "float", "people / km²", "neutral", "wikidata_uat", "Residents ÷ area."),
         ("domicile", "Domicile", "int", "people", "neutral", "ins_pop107d",
          f"Population by domicile on 1 January {year}."),
@@ -1004,7 +1089,7 @@ def counties_table(props, series, year, county, cells, city_of, pct, ages, fua_o
         ("forest", "Forest", "pct", "% of land", "neutral", "esri_cover", "Mean forest share of the UAT's hexes."),
         ("crop", "Farmland", "pct", "% of land", "neutral", "esri_cover", "Mean cropland share of the UAT's hexes."),
         ("developed", "Built-up", "pct", "% of land", "neutral", "esri_cover", "Mean built-up share of the UAT's hexes."),
-        ("urban_area", "Urban area", "text", None, "neutral", "gisco_urau",
+        ("urban_area", "Urban area", "text", None, "neutral", "eurostat_lau",
          f"The functional urban area the UAT belongs to ({fua.VINTAGE}): a city and the UATs that commute to it."),
         ("mayor", "Mayor", "text", None, "neutral", "aep_2024",
          f"Winner of the mayoral election of {elections.DATE} (Bucharest: the general mayor). Blank where two "
@@ -1035,7 +1120,7 @@ def counties_table(props, series, year, county, cells, city_of, pct, ages, fua_o
         ("doctors", "Doctors", "float", "per 1,000 residents", "good", "ins_san104b",
          f"Doctors at the end of {social.doctors_year} per 1,000 residents."),
         ("cbsa", "Town", "text", None, "neutral", "wikidata_uat", "cities.json id of the town, if the UAT is one."),
-        ("cell", "Hex", "int", None, "neutral", "gisco_lau", "A land hex of the UAT, nearest its seat."),
+        ("cell", "Hex", "int", None, "neutral", "ancpi_uat", "A land hex of the UAT, nearest its seat."),
     ]
     rows = []
     for i, p in enumerate(props):

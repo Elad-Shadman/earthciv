@@ -1,10 +1,10 @@
 """Functional urban areas (FUA) of the Romania edition: a city and the communes whose people commute to it, as
-Eurostat's Urban Audit 2024 draws them (GISCO URAU, on the 2021 census and commuting data). Called from
-pipeline/romania.py; docs/ROMANIA.md gives the rules.
+Eurostat's Urban Audit 2024 defines them (on the 2021 census and commuting data). Called from pipeline/romania.py;
+docs/ROMANIA.md gives the rules.
 
-* A UAT belongs to an FUA when at least half of its GISCO LAU polygon lies inside the FUA's polygon. Both are drawn
-  from the same LAUs, so every UAT is either almost wholly inside (≥ 90 %) or almost wholly outside (< 10 %); the
-  build stops if one falls between, since that would mean the boundaries no longer match.
+* A UAT belongs to an FUA when Eurostat's LAU table gives it that FUA's code, and to its city when it gives it the
+  city's code. The table is statistics, not a map, so no GISCO boundary (and none of GISCO's terms) is involved:
+  the area on the map is drawn from ANCPI's UATs.
 * The FUA's town is the most populous town (municipiu or oraș) of its city (Urban Audit category C).
 * Towns keep their own figures; the area is added beside them (cities.json `urban_area`), as a column of the UAT
   table and as a lens.
@@ -12,76 +12,29 @@ pipeline/romania.py; docs/ROMANIA.md gives the rules.
 
 from __future__ import annotations
 
-import json
-import re
-
-import shapely
-from shapely.geometry import shape
-
-URAU = "https://gisco-services.ec.europa.eu/distribution/v2/urau/geojson"
-FILES = {"urau_fua_2024.geojson": f"{URAU}/URAU_RG_100K_2024_4326_FUA.geojson",
-         "urau_city_2024.geojson": f"{URAU}/URAU_RG_100K_2024_4326_CITIES.geojson"}
-INSIDE, OUTSIDE = 0.9, 0.1  # share of a UAT's area: anything between stops the build
 VINTAGE = "Urban Audit 2024"
-# GISCO's terms for its administrative units (https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units): no
-# commercial use, and its notice in the map's legend and on the opening page, translated for other languages. The map
-# shows it (edition.json map_credit) on every view, in Romanian or English.
-GISCO_TERMS = ("© EuroGeographics for the administrative boundaries. GISCO's terms: non-commercial use only, with this "
-               "notice on the map and its opening page")
 
 
-def register_inputs(source):
-    source("gisco_urau", "Urban Audit 2024: cities and functional urban areas", "Eurostat GISCO",
-           "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/urban-audit",
-           GISCO_TERMS, VINTAGE,
-           ["Functional urban areas (city and commuting zone)", "Urban area of every UAT"],
-           "Boundaries of Romania's 32 functional urban areas (FUA: a city and the UATs from which at least 15 % of "
-           "the employed commute to it, per the EU-OECD definition) and of their cities, built by Eurostat from LAUs "
-           "with the 2021 census and commuting data. A UAT is a member when at least half of its LAU polygon lies "
-           "inside the FUA.", FILES)
-
-
-def _units(source_dir, name, project):
-    with (source_dir / name).open(encoding="utf8") as f:
-        feats = json.load(f)["features"]
-    out = []
-    for feat in feats:
-        p = feat["properties"]
-        if p["CNTR_CODE"] != "RO":
-            continue
-        geom = project(shape(feat["geometry"]).buffer(0))
-        out.append((p["URAU_CODE"], re.sub(r"\s*\(greater city\)$", "", p["URAU_NAME"]).removeprefix("FUA "),
-                    p.get("FUA_CODE"), geom))
-    return out
-
-
-def membership(source_dir, sirutas, shapes, project):
-    """{FUA code: (name, [member indices], [city member indices])}, member lists in props order."""
-    fuas = _units(source_dir, "urau_fua_2024.geojson", project)
-    cities = _units(source_dir, "urau_city_2024.geojson", project)
-    if not fuas:
-        raise ValueError("no Romanian FUA in the Urban Audit file")
-    out = {code: (name, [], []) for code, name, _, _ in fuas}
-    tree = shapely.STRtree([g for *_, g in fuas + cities])
-    units = fuas + cities
-    unclear = []
-    for i, s in enumerate(shapes):
-        area = s.area
-        for j in tree.query(s):
-            code, _, fua_code, g = units[j]
-            share = s.intersection(g).area / area
-            if OUTSIDE <= share < INSIDE:
-                unclear.append(f"{sirutas[i]} {round(share * 100)}% in {code}")
-            if share >= 0.5:
-                if code in out:
-                    out[code][1].append(i)
-                else:
-                    out[fua_code][2].append(i)
-    if unclear:
-        raise ValueError(f"UATs neither inside nor outside an Urban Audit area: {unclear[:20]}")
+def membership(lau, sirutas):
+    """{FUA code: (name, [member indices], [city member indices])}, member lists in props order. `lau` is
+    romania.lau_table(): {siruta: {"city", "fua", "fua_name", ...}}."""
+    out = {}
+    for i, s in enumerate(sirutas):
+        row = lau[s]
+        if row["fua"]:
+            name, members, core = out.setdefault(row["fua"], (row["fua_name"], [], []))
+            if row["fua_name"] != name:
+                raise ValueError(f"{row['fua']}: two names, {name} and {row['fua_name']}")
+            members.append(i)
+            if row["city"]:
+                core.append(i)
+        elif row["city"]:
+            raise ValueError(f"{s}: in city {row['city']} but in no functional urban area")
+    if not out:
+        raise ValueError("no Romanian FUA in Eurostat's LAU table")
     for code, (name, members, core) in out.items():
-        if not core or not set(core) <= set(members):
-            raise ValueError(f"{code} {name}: its city is not inside its FUA")
+        if not core:
+            raise ValueError(f"{code} {name}: no UAT of its city")
     return out
 
 
@@ -103,7 +56,7 @@ def urban_areas(fuas, props, series, places, footprint_of, econ, year, growth_st
         population = sum(census) if None not in census else None
         estimated = [s for s in sirutas if series[s].get("estimated")]
         town["urban_area"] = {
-            "id": code, "name": name, "vintage": VINTAGE, "source": "gisco_urau",
+            "id": code, "name": name, "vintage": VINTAGE, "source": "eurostat_lau",
             "uats": len(members), "members": sirutas,
             "states": sorted({abbr[props[i]["nuts"]] for i in members}),
             "population": population, "population_year": town.get("population_year"),

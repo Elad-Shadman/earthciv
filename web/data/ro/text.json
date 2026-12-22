@@ -3,7 +3,7 @@
     "wikidata_uat",
     "ins_pop107d",
     "ins_pop107d_age",
-    "gisco_lau"
+    "ancpi_uat"
   ],
   "advisor.culture.sources": [
     "unesco_whc",
@@ -176,7 +176,7 @@
   "advisor.land.sources": [
     "esri_cover",
     "etopo",
-    "gisco_lau",
+    "ancpi_uat",
     "ins_fom103g"
   ],
   "advisor.culture.blurb": "Romania's World Heritage, national parks and great monuments, and the earthquakes of Vrancea.",
@@ -193,7 +193,7 @@
     "ins_som101"
   ],
   "advisor.explorer.sources_counties": [
-    "gisco_lau",
+    "ancpi_uat",
     "wikidata_uat",
     "ins_pop107d",
     "ins_pop107d_age",

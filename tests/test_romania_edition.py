@@ -372,6 +372,26 @@ class RomaniaTruthTest(unittest.TestCase):
         self.assertEqual((cluj["urban_area"]["uats"], cluj["urban_area"]["population"]), (50, 486_022))
         self.assertIn("urban_area", [x["id"] for x in load("lenses")["lenses"]])
 
+    def test_boundaries_are_ancpis_and_open(self):
+        """The UATs are ANCPI's (OGL-ROU-1.0), not GISCO's (non-commercial). Areas checked by hand against INS's land
+        fund (AGR101B, 2014, km²): Mărașu holds most of Insula Mare a Brăilei (371.5; GISCO drew 198), Plopeni 4.73
+        (GISCO 8.07), Corbii Mari 106.2 (GISCO 94.5). Gropeni is 79.5 at INS; GISCO drew 288, ANCPI 118."""
+        c = load("counties")
+        col = {k: c["columns"].index(k) for k in ("name", "state", "land_km2")}
+        km2 = {(r[col["name"]], r[col["state"]]): r[col["land_km2"]] for r in c["rows"]}
+        for (name, st), ins in {("Mărașu", "BR"): 371.52, ("Plopeni", "PH"): 4.73, ("Corbii Mari", "DB"): 106.17}.items():
+            with self.subTest(uat=name):
+                self.assertAlmostEqual(km2[(name, st)], ins, delta=ins * 0.02)
+        self.assertLess(km2[("Gropeni", "BR")], 150)
+        self.assertAlmostEqual(sum(km2.values()), 238_391, delta=238_391 * 0.001)  # INS: Romania's land fund
+        sources = load("sources")
+        self.assertIn("ancpi_uat", [s["id"] for s in sources])
+        for s in sources:
+            with self.subTest(source=s["id"]):
+                self.assertFalse(s["id"].startswith("gisco"))
+                self.assertNotIn("non-commercial", s["license"].lower())
+        self.assertIn("ANCPI", load("edition")["map_credit"])
+
     def test_elections_2024(self):
         """9 June 2024 (AEP final reports; the build checks the European totals against the official result). Facts
         checked by hand: Emil Boc (PNL) in Cluj-Napoca, Dominic Fritz (USR alliance) in Timișoara, Nicușor Dan

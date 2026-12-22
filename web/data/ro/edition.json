@@ -5,7 +5,7 @@
   "emblem": "🇷🇴",
   "title": "EarthCiv — Romania",
   "description": "Romania's 42 counties, 3,181 municipalities and communes, terrain and towns on an interactive strategy map built from public data.",
-  "map_credit": "© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors",
+  "map_credit": "Boundaries: ANCPI, OGL-ROU-1.0 · © OpenStreetMap contributors",
   "map_label": "Hex map of Romania",
   "nation": {
     "vs": "Romania",

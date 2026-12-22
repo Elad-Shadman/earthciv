@@ -14,23 +14,25 @@ a reviewer finds an error, so it cannot come back.
 
 ## Rules that hold everywhere
 
-* **Joins by code, never by name.** UATs by SIRUTA code (GISCO's LAU ids are `RO_` + SIRUTA, INS TEMPO labels start
-  with it, Wikidata has it as P843), counties by NUTS 3 code. Names are only displayed.
-* **Every point is checked against a polygon.** A UAT's county is checked two ways (GISCO NUTS polygon, Wikidata P131)
-  and the build stops on any mismatch; a town's banner sits at its seat only when the seat lies inside its UAT.
+* **Joins by code, never by name.** UATs by SIRUTA code (ANCPI's `natCode` and Eurostat's LAU code are the SIRUTA
+  code, INS TEMPO labels start with it, Wikidata has it as P843), counties by NUTS 3 code. Names are only displayed.
+* **Every point is checked against a polygon.** ANCPI, Eurostat and Wikidata must list the same 3,181 UATs, and a
+  UAT's county is read two ways (Eurostat's LAU table, Wikidata P131); the build stops on any mismatch. A town's
+  banner sits at its seat only when the seat lies inside its UAT.
 * **Missing is null, never 0.** Estimates are marked: fields ending in `_estimated`, and ≈ in the text.
 * **Romanian sites refuse automated clients** (INS's main site, data.gov.ro, ANRE, ANCPI). TEMPO-Online and
-  the census site's tables answer; the rest is read from EU and open sources (Eurostat, GISCO, JRC, Wikidata). Nothing is scraped past an
+  the census site's tables answer; the rest is read from EU and open sources (Eurostat, JRC, Wikidata) or, for ANCPI's boundaries on data.gov.ro,
+  from the Internet Archive's copy. Nothing is scraped past an
   anti-bot check.
 
 ## Terms of the sources
 
-* **GISCO** (LAU, NUTS and Urban Audit boundaries): its terms allow non-commercial use only and ask for "©
-  EuroGeographics for the administrative boundaries" in the map's legend and on its opening page, translated for
-  other languages. The edition shows it, in Romanian or English, above the lens dock on every view (`edition.json`
-  `map_credit`; `editions.json` repeats it so Earth shows it too). This is the only source with a non-commercial
-  condition.
-* **OpenStreetMap** (roads and rail): ODbL, "© OpenStreetMap contributors", shown on the map beside GISCO's notice.
+* **ANCPI** (UAT boundaries, and through them the counties, the coast and the functional urban areas): OGL-ROU-1.0,
+  the Romanian open government licence, which allows any reuse, commercial too, with attribution. The map credits it
+  ("Boundaries: ANCPI, OGL-ROU-1.0", in Romanian or English) above the lens dock on every view (`edition.json`
+  `map_credit`; `editions.json` repeats it so Earth shows it too). No source of the edition has a non-commercial
+  condition: GISCO's boundaries, which have one, are not used.
+* **OpenStreetMap** (roads and rail): ODbL, "© OpenStreetMap contributors", shown on the map beside ANCPI's credit.
 * **INS and Eurostat**: free reuse with attribution, given in the Almanac and in every lens's source.
 * **Wikidata**: CC0. **ETOPO1, Natural Earth, USGS, OurAirports**: public domain. **Esri land cover, JRC and WRI power
   plants**: CC BY 4.0. **Election results**: AEP's public reports, read from Code for Romania's copy (MPL-2.0).
@@ -40,8 +42,8 @@ a reviewer finds an error, so it cannot come back.
 
 | Layer | Source | Rule |
 |---|---|---|
-| UATs and counties | GISCO LAU 2024 and NUTS 2024 (1:1 million) | Each hex belongs to the county and UAT under most of its 7 sample points (centre and six at 0.6 R) |
-| Projection, grid | Lambert azimuthal equal-area centred on 46° N 25° E | Pointy-top hexes of 5 km radius (the US uses 25 km); 752 UATs are too small to own a hex |
+| UATs and counties | ANCPI's UATs of 7 July 2016 (data.gov.ro, simplified to 10 m); counties from Eurostat's LAU 2024 table | Each hex belongs to the county and UAT under most of its 7 sample points (centre and six at 0.6 R). The grid's corner is fixed (`ORIGIN_KM`), so redrawn boundaries move no hex. Against INS's land-fund areas (AGR101B, 2014), ANCPI's UAT areas are off by 0.42 % at the median, GISCO's 1:1 million ones by 0.82 %; Mărașu (Insula Mare a Brăilei) is 371 km² in both ANCPI and INS, 198 in GISCO |
+| Projection, grid | Lambert azimuthal equal-area centred on 46° N 25° E | Pointy-top hexes of 5 km radius (the US uses 25 km); 746 UATs are too small to own a hex |
 | Relief | ETOPO1 (1 arc-minute) | Mean ≥ 1,700 m peaks; mean ≥ 600 m or std ≥ 150 m mountains; mean ≥ 200 m or std ≥ 40 m hills; else plains. About 38 / 38 / 24 % plains / hills / mountains (the textbook thirds are 33 / 36 / 31) |
 | Land cover | Esri Sentinel-2 10 m land cover | 19 samples per hex. Trees are one class: drawn deciduous below 800 m mean elevation, mixed to 1,200 m, conifer above (a rule of thumb, not a measurement). Tree cover seen from space is ~37 %; the legal forest fund is 29 % |
 | Water, rivers, neighbours | Natural Earth v5.1.2 | The Black Sea by ETOPO depth; lakes and the Delta's open water also from the land-cover map |
@@ -112,13 +114,13 @@ away; the 1977 one did most of its damage in Bucharest, 160 km from its epicentr
 
 ## Functional urban areas (`pipeline/romania_fua.py`)
 
-Eurostat's Urban Audit 2024 (GISCO URAU, drawn on the 2021 census and commuting data) has 32 functional urban areas in
+Eurostat's Urban Audit 2024 (on the 2021 census and commuting data) has 32 functional urban areas in
 Romania: a city and the UATs from which at least 15 % of the employed commute to it. Together they hold 11.6 million
 people (61 %) in 1,400 UATs.
 
-* **Membership** by polygon, never by name: a UAT belongs to an area when at least half of its LAU polygon lies inside
-  the area's. Both are drawn from the same LAUs, so every UAT is ≥ 90 % inside or < 10 % inside; the build stops on
-  anything between.
+* **Membership** by code, never by name: a UAT belongs to an area when Eurostat's LAU 2024 table gives it the area's
+  FUA code, and to its city when it gives it the city's code. The table is statistics, not a map; the area is drawn
+  from ANCPI's UATs. It gives the same 1,400 members as GISCO's Urban Audit polygons did.
 * **Towns keep their own figures** (Cluj-Napoca: 286,598 residents); the area is shown beside them: under the town's
   headline in the City View (`urban_area`: residents, UATs, the town's share, change by domicile, employees by
   workplace), as the Urban area column of the UAT table and as the Urban areas lens. Every figure is a sum of member
