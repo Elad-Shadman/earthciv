@@ -533,8 +533,8 @@ domain. Most of Canada's comes from Statistics Canada and other federal departme
 [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence) or the
 [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Romania's come from INS
 (Institutul Național de Statistică) and Eurostat, which ask for attribution; its county and UAT boundaries are
-GISCO's, whose terms allow non-commercial use only and ask for "© EuroGeographics for the administrative boundaries"
-on the map and its opening page, which the edition shows; its roads and rail are OpenStreetMap's (ODbL, "©
+ANCPI's (Romania's land registry), under the Romanian open government licence OGL-ROU-1.0, which allows any reuse
+with attribution, given on the map; its roads and rail are OpenStreetMap's (ODbL, "©
 OpenStreetMap contributors", also on the map); Wikidata is CC0 ([docs/ROMANIA.md](docs/ROMANIA.md) lists every
 source). The world map's country
 figures (World Rankings and each country's Demographics) are the World Bank's, under CC BY 4.0. Natural Earth is

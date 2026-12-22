@@ -70,7 +70,7 @@ maker's picture and account. Nothing in this index dresses one edition's row dif
 | `title` | yes | The page title: `"EarthCiv — Canada as a strategy game"`. Search engines list each edition as its own page, so it should differ from the world map's title and every other edition's. |
 | `description` | no | The page's description for search results. Without it the edition shows the world map's. |
 | `map_label` | yes | The map's accessible name: `"Hex map of Canada"`. |
-| `map_credit` | no | Notices the map's sources ask for wherever it is shown, joined with ` · ` (Romania: `"© EuroGeographics for the administrative boundaries · © OpenStreetMap contributors"`). They stand in small print above the lens dock on every view of the edition; `editions.json` repeats them so Earth, which draws every edition, shows them all. |
+| `map_credit` | no | Notices the map's sources ask for wherever it is shown, joined with ` · ` (Romania: `"Boundaries: ANCPI, OGL-ROU-1.0 · © OpenStreetMap contributors"`). They stand in small print above the lens dock on every view of the edition; `editions.json` repeats them so Earth, which draws every edition, shows them all. |
 | `files` | yes | The data files that exist, without `.json`. The app requests only these, so a missing optional file is not an error; a listed file that fails to load is. `world`, `cities` and `nation` are required. |
 | `text` | yes | The text pack's file name, `"text.json"`. |
 | `nation` | no | The country's name as sentences need it. Each form defaults to `name`. |
