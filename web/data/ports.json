@@ -958,13 +958,12 @@
       "center": [10.75, 59.95],
       "languages": ["en"],
       "license": "MIT",
-      "repo": "ruishinor/SAMVEV",
+      "repo": null,
       "author": "ruishinor",
+      "author_github": "ruishinor",
       "url": "https://samvev-web.vercel.app/",
       "embed": true,
-      "description": "Norway, Sweden and Denmark on 6 km hexes: profiles of 745 municipalities, 25 lenses, commuting, guided discoveries, filters and comparisons, and a Simulation Lab that keeps its hypothetical scenarios apart from the official statistics.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-12-22"
+      "description": "Norway, Sweden and Denmark on 6 km hexes: profiles of 745 municipalities, 25 lenses, commuting, guided discoveries, filters and comparisons, and a Simulation Lab that keeps its hypothetical scenarios apart from the official statistics."
     },
     {
       "id": "swissciv",
@@ -1112,13 +1111,12 @@
       "center": [-3.8, 52.3],
       "languages": ["cy", "en"],
       "license": "MIT",
-      "repo": "monkeymoves/walessim",
+      "repo": null,
       "author": "monkeymoves",
+      "author_github": "monkeymoves",
       "url": "https://etifeddiaeth.web.app/",
       "embed": true,
-      "description": "Wales's 22 local authorities with 21 real measures as lenses, and a game that governs Wales from 2026 to 2050. In Welsh and English.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-11-27"
+      "description": "Wales's 22 local authorities with 21 real measures as lenses, and a game that governs Wales from 2026 to 2050. In Welsh and English."
     },
     {
       "id": "ukciv",
@@ -1275,25 +1273,6 @@
       "url": "https://mandisdean.github.io/indiaciv/",
       "embed": true,
       "description": "India on about 4,900 land hexes of 16 km, in English: terrain from satellite land cover, rivers, state panels with official statistics, the 40 largest cities from the 2011 census, and lenses from RBI, IMD, CEA and the mines and coal ministries.",
-      "github_stars": 0,
-      "github_stars_checked": "2026-12-22"
-    },
-    {
-      "id": "bharatvarsh",
-      "name": "Bharatvarsh (India)",
-      "emblem": "🇮🇳",
-      "status": "live",
-      "scope": "country",
-      "region": "Asia",
-      "countries": ["IN"],
-      "center": [77.1, 28.6],
-      "languages": ["en", "hi"],
-      "license": "MIT",
-      "repo": "danisherrorOrg/Bharatvarsh",
-      "author": "danisherrorOrg",
-      "url": "https://bharatvarsh-seven.vercel.app/",
-      "embed": true,
-      "description": "India on 16 km hexes, in English and Hindi: 468 cities and 736 districts, 46 lenses from literacy to cyclones, money in lakh and crore, guided stories, 81 wonders, thousands of temples, forts and monuments, City View and advisors, from the census, RBI, OpenStreetMap and Wikidata.",
       "github_stars": 0,
       "github_stars_checked": "2026-12-22"
     },
