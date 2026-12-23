@@ -347,8 +347,10 @@ test("rankCountryPorts picks merged, dedicated country, popular, then first cata
   assert.equal(rankCountryPorts(byCountry("ES"), { catalogOrder: PORTS })[0].id, "taifas");
   // Brazil's too: terra-brasilis (10 stars) before terra-a-vista (none).
   assert.equal(rankCountryPorts(byCountry("BR"), { catalogOrder: PORTS })[0].id, "terra-brasilis");
-  // UK has a regional Wales map and a multi-country EU map: full-country/multi beats sub-region.
-  assert.equal(rankCountryPorts(byCountry("GB"), { catalogOrder: PORTS })[0].id, "eu-civ");
+  // The UK's own map comes before the EU map and the Wales one; without it, the EU map would beat the sub-region.
+  assert.equal(rankCountryPorts(byCountry("GB"), { catalogOrder: PORTS })[0].id, "ukciv");
+  const ukShared = byCountry("GB").filter((p) => p.scope !== "country");
+  assert.equal(rankCountryPorts(ukShared, { catalogOrder: PORTS })[0].id, "eu-civ");
   // Multi-only European countries prefer the higher-starred Europe Civilization over EU Civ.
   assert.equal(rankCountryPorts(byCountry("SE"), { catalogOrder: PORTS })[0].id, "europeciv");
 
