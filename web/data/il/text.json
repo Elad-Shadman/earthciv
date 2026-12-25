@@ -1,0 +1,174 @@
+{
+  "search.placeholder": "Search localities & districts",
+  "share.local_label": "Israel edition",
+  "load.error_hint": "Rebuild with python -m pipeline.israel.",
+  "almanac.about": "<p>This map follows the coverage of Israel's Central Bureau of Statistics (CBS). CBS includes East Jerusalem and the Golan, where Israel applies its law and which most states do not recognise as Israeli territory. In the West Bank it counts only the residents of Israeli localities, shown here as the Judea and Samaria Area, CBS's name for them.</p><p>Palestinian residents of the West Bank and Gaza are not in this edition's figures. Land shown without data there is inhabited.</p><p>An Israeli locality of 5,000 or more residents in the West Bank is given the whole hex it stands in, about 10 km². Such a hex can also hold Palestinian towns, whose residents are not counted. Qiryat Arba is the exception: its hex is also the centre of Hebron, so it is shown without data, and Qiryat Arba's residents count only in the region's total.</p><p>Residents are counted at the end of 2025. CBS's file of localities leaves some places blank, the Bedouin tribes among them, so local authorities add up to about 90,000 fewer than the national total of 10,202,800. Districts and the nation use CBS's own totals. CBS computes no density for the Judea and Samaria Area, so none is shown there.</p><p>The dashed green line is the 1949 armistice line (the Green Line) around the West Bank, from OpenStreetMap. Around Latrun and in Jerusalem it runs double, on both sides of the land between the two armies' lines. Roads and railways join neighbouring hexes with data, so they break between the Israeli localities in the West Bank. The gaps are in the map, not in the roads.</p><p>Israel's GDP was ₪2,128 billion in 2025. CBS counts in it the Israeli localities in the West Bank. No official GDP by district or city was found, so those are blank, not estimated. Employment and industries come from CBS's Labour Force Survey of 2024 and count people where they live. The survey gives industries for districts only, and employment for cities of 50,000 or more; a smaller authority shows the rates of its sub-district. For 20 large cities CBS also counts the employee jobs of 2024 by industry, where the work is and not where people live. A city can therefore have more jobs than employed residents. The jobs of nationwide chains are spread over their branches by floor area, an estimate. Wages are the median gross monthly pay of employees in 2024, from the National Insurance Institute. They are not household incomes.</p><p>Power stations are those of 10 MW or more. The capacity of the large ones comes from the reports of the companies that run them and of the grid operator, that of the smaller ones from their owners' websites or OpenStreetMap. They add up to about 20,400 of the 26,100 MW installed at the end of 2025. Reading, in Tel Aviv, has stopped producing and is not shown. Military sites are not mapped.</p>",
+  "almanac.regions": "<p>Click a land hex to see its district. Residents are counted at the end of {year}. Workers, industries and unemployment are CBS's Labour Force Survey of 2024, and wages are the National Insurance Institute's for 2024. No official GDP by district was found, so it is blank. Ranks are among the seven regions (1 = largest).</p>",
+  "panel.region_foot": "Population: {population_vintage}. Workers and unemployment: {unemployment_vintage}. Wages: National Insurance Institute, 2024, gross pay per month worked. No official GDP by district was found.",
+  "panel.city_foot": "Population: CBS localities file, end of 2025. {unemployment} {gdp} Wages: National Insurance Institute, 2024, gross pay per month worked.",
+  "panel.city_foot.unemployment_survey": "Employed and unemployment: CBS Labour Force Survey {unemployment_year}.",
+  "panel.city_foot.unemployment_census": "CBS gives no unemployment rate for this city. It publishes them for most cities of 50,000 or more.",
+  "panel.workplace_note": "{n} jobs of employees. CBS counts them in the city where the work is, whoever does it. A person with two jobs counts twice, and the self-employed do not count. ×N = the share of jobs against Israel's.",
+  "panel.city_foot.no_gdp": "No official GDP by city was found.",
+  "cv.population_note": "Residents at the end of 2025, by CBS.",
+  "cv.economy_note.no_gdp": "No official GDP by city was found, so none is shown.",
+  "cv.no_gdp_industries": "No GDP by industry was found for cities.",
+  "cv.workplace_note": "CBS, employee jobs by geographic area, 2024. CBS counts them in the city where the work is, whoever does it. A person with two jobs counts twice, and the self-employed do not count. High-tech is an industry of its own here, so these are not the industries shown for districts. The jobs of nationwide chains are spread over their branches by floor area, an estimate. An industry CBS withholds is left out.",
+  "cv.workforce_lead": "No figures are published for the industries in which residents of this {area} work.",
+  "cv.workforce_note": "CBS counts jobs by industry for 20 large cities, and this is not one of them.",
+  "report.employed_period": "{year} Labour Force Survey",
+  "report.growth_source": "Census of April 2022 to the end of 2025",
+  "report.population.description": "Residents at the end of {year}, by CBS's own totals.",
+  "report.unemployment.description": "Unemployed ÷ labour force, the yearly average of CBS's Labour Force Survey. Cities of 50,000 or more have their own rate.",
+  "report.gdp_breakdown_note": "GDP of {year} by industry at basic prices, which leave out net taxes on products, so the industries add up to less than GDP.",
+  "report.gdp_industry_credit": "CBS Statistical Abstract 2026, table 11.3 (GDP of {year} by industry, basic prices)",
+  "layers.toggle.roads": "Motorways, trunk and primary roads from OpenStreetMap. They break where the land has no data",
+  "layers.toggle.rail": "Railway lines in use, from OpenStreetMap",
+  "layers.toggle.hubs": "Ports by cargo in 2025, and airports with scheduled flights",
+  "layers.toggle.military": "Not built for Israel: this edition does not map military sites, so this switch draws nothing",
+  "layers.toggle.wonders": "Not built for Israel yet, so this switch draws nothing",
+  "layers.toggle.trade": "Not built for Israel: no open freight flows between districts were found, so this switch draws nothing",
+  "layers.port_source": "Loaded and unloaded cargo: Central Bureau of Statistics, transport table 18. Position: OpenStreetMap.",
+  "layers.airport_nonhub": "Airport with scheduled flights",
+  "layers.airport_source": "International passengers departing from Ben Gurion: Central Bureau of Statistics, transport table 28. No official yearly table was found for the other airports. Position: OurAirports.",
+  "fields.unemployment": "Unemployed ÷ labour force ({unemployment_vintage}).",
+  "fields.gdp": "No official GDP by district or city was found, so this is blank.",
+  "fields.gdp_pc": "No official GDP by district or city was found, so this is blank.",
+  "advisor.economy.gdp_kicker": "Israel · {year}",
+  "advisor.economy.gdp_note": "Value added by each industry at basic prices, for the whole of Israel. No official GDP by district or city was found, so industries cannot be ranked by place here.",
+  "advisor.economy.workers_note": "Employed people by industry, counted where they live (Labour Force Survey 2024). Hover an industry to light up the districts where it is the biggest share of jobs. For the jobs in 20 large cities, open a city.",
+  "advisor.economy.sources": [
+    "cbs_abstract",
+    "cbs_lfs"
+  ],
+  "advisor.economy.caveats": [
+    "GDP is for the whole of Israel, Israeli localities in the West Bank included. No official figure by district or city was found.",
+    "Industries of GDP are at basic prices, without net taxes on products, so they add up to less than GDP.",
+    "People whose industry is unknown, about 2.6% of the employed, are spread over the industries in proportion."
+  ],
+  "advisor.prosperity.unemployment_note": "Unemployed ÷ labour force ({unemployment_vintage}). Cities of {min}+ people.",
+  "advisor.prosperity.sources": [
+    "cbs_lfs",
+    "nii_wages"
+  ],
+  "advisor.prosperity.caveats": [
+    "Wages are the median gross pay of employees per month worked in 2024, where they live. They are not household incomes.",
+    "Employment and unemployment are of 2024. A local authority without a figure of its own shows its sub-district's.",
+    "No rents, home values or household incomes are shown: none have been added to this edition."
+  ],
+  "search.aria": "Search localities and districts (/ or Ctrl K)",
+  "share.credit": "Data: CBS, National Insurance Institute, OSM, NOAA, Esri, OurAirports",
+  "almanac.lenses_intro": "<p>Lenses recolour the map by one measure, built from figures of local authorities: population and change to the end of 2025, ages of 2024, wages and employment of 2024. A hex shows the authority that holds most of it. CBS gives employment only for cities of 50,000 or more, so a smaller authority shows the rates of its sub-district.</p>",
+  "almanac.beyond_borders": "Neighbouring land is shaded for geographic context. It has no data in this edition, which does not mean that nobody lives there.",
+  "almanac.resources_intro": "<p>Resource markers show power stations of 10 MW or more. Mines, quarries and gas fields have not been added to this edition. Press <b>R</b> to show or hide the markers.</p>",
+  "panel.growth_source": "Census of April 2022 to the end of 2025",
+  "panel.no_cities": "No locality of 20,000 or more.",
+  "fields.population": "Residents: {population_vintage}.",
+  "fields.growth": "Population change from the census of April 2022 to the end of 2025.",
+  "fields.land_source": "Sentinel-2 10 m land cover, 2025",
+  "fields.area_kind": "A locality of 20,000 or more residents.",
+  "fields.division_metro": "The locality of 20,000 or more residents that the local authority belongs to, if any.",
+  "fields.energy": "Capacity of the mapped power stations of 10 MW or more: not the total generating capacity.",
+  "cv.growth_source": "Census of April 2022 to the end of 2025",
+  "cv.foot": "Sources: CBS localities file, end of 2025; {unemployment_vintage}; National Insurance Institute wages, 2024. Ranks are among all {count} localities on the map.",
+  "advisor.council.note": "All figures are public data, from the Central Bureau of Statistics, the National Insurance Institute, OpenStreetMap, NOAA, Esri, OurAirports and the companies that run the power stations. Each dashboard lists its sources and caveats at the bottom.",
+  "advisor.people.sources": [
+    "cbs_abstract",
+    "cbs_localities",
+    "cbs_census",
+    "cbs_authorities"
+  ],
+  "advisor.people.residents_sub": "end of {year}",
+  "advisor.people.growth_sub": "census of April 2022 to end of 2025",
+  "advisor.people.growth_note": "Population change from the census of April 2022 to the end of 2025. Cities of {min}+ people.",
+  "advisor.people.density_marker": "Israel's average",
+  "advisor.people.density_note": "Local authorities by residents per km² (log scale). Switch to <i>people</i> to weight each one by its population. Hover a bar to see those authorities; click to keep them outlined. CBS computes no density for the Judea and Samaria Area, so its localities are not in the chart.",
+  "advisor.people.caveats": [
+    "The figures follow CBS's coverage: Israel with East Jerusalem and the Golan, and the residents of Israeli localities in the West Bank. Palestinian residents of the West Bank and Gaza are not counted.",
+    "CBS's file of localities leaves some places blank, the Bedouin tribes among them, so local authorities add up to about 90,000 fewer than the national total. Districts and the nation use CBS's own totals.",
+    "Change is shown only where the localities counted in both years hold at least 95% of an authority's residents."
+  ],
+  "advisor.explorer.sources_areas": [
+    "cbs_abstract",
+    "cbs_localities",
+    "cbs_lfs",
+    "nii_wages"
+  ],
+  "advisor.explorer.sources_counties": [
+    "cbs_localities",
+    "cbs_authorities",
+    "cbs_lfs",
+    "nii_wages"
+  ],
+  "advisor.explorer.region_example": "e.g. HAI",
+  "advisor.explorer.caveats": [
+    "Local authorities are cities, local councils and regional councils. Some are smaller than a hex and have none on the map, but their residents are counted.",
+    "Employment figures are of 2024. CBS gives them for cities of 50,000 or more; another authority shows those of its sub-district.",
+    "A blank means that no official figure was found. It does not mean zero."
+  ],
+  "advisor.energy.sources": [
+    "electricity_authority",
+    "iec_report",
+    "noga_plan",
+    "station_owners",
+    "osm",
+    "cbs_abstract"
+  ],
+  "advisor.energy.regions_note": "Mapped capacity per district, by type. Click one to filter everything to it; click it again to clear.",
+  "advisor.energy.caveats": [
+    "Power stations are those of 10 MW or more, about 20,400 of the 26,100 MW installed at the end of 2025. Most of the rest is small solar, much of it on roofs.",
+    "No single official list was found. The capacity of the large stations comes from the companies' and the grid operator's reports, of 2022 to 2026; the others use their owners' websites or OpenStreetMap.",
+    "Mines, quarries and gas fields have not been added to this edition."
+  ],
+  "advisor.land.sources": [
+    "esri_cover",
+    "cbs_stat_areas"
+  ],
+  "advisor.land.kicker": "Israel · 2025",
+  "advisor.land.caveats": [
+    "Land cover is the Sentinel-2 10 m map of 2025, sampled at about 140 m, so small features blur into their surroundings.",
+    "Only hexes with data are counted. The rest of the West Bank and Gaza are not in the shares."
+  ],
+  "advisor.culture.sources": [
+    "cbs_stat_areas"
+  ],
+  "advisor.culture.disaster_sources": [
+    "cbs_stat_areas"
+  ],
+  "advisor.culture.blurb": "Heritage sites, parks and disasters: not built for Israel yet.",
+  "advisor.culture.caveats": [
+    "This page is empty because nothing has been added to it, not because Israel has no such places."
+  ],
+  "advisor.commerce.sources": [
+    "cbs_transport",
+    "ports_yearbook",
+    "ourairports",
+    "osm"
+  ],
+  "advisor.commerce.blurb": "The ports, the airports, and the roads and railways between the cities.",
+  "advisor.commerce.pax_note": "Departing international passengers of 2024, from CBS. Only Ben Gurion has an official figure.",
+  "advisor.commerce.cargo_note": "No air cargo figures by airport have been added to this edition.",
+  "advisor.commerce.caveats": [
+    "Trade routes are not built: no open freight flows between districts were found.",
+    "Port cargo is what was loaded and unloaded in 2025, in tonnes, from CBS. Containers are from the yearbook of the Shipping and Ports Authority, which gives none for Eilat and Israel Shipyards.",
+    "Roads and railways break where the land has no data. The gaps are in the map, not in the roads."
+  ],
+  "advisor.military.blurb": "Not built for Israel: this edition does not map military sites.",
+  "advisor.military.empty": "This edition does not map military sites, so there is nothing to report here.",
+  "almanac.relief_source": "ETOPO 2022",
+  "almanac.amenities": "<p>Panels show the unemployment rate and the median monthly wage of employees, each with its year. No rents, home values or household incomes have been added to this edition.</p>",
+  "cv.member_counties_source": "CBS and the National Insurance Institute",
+  "advisor.energy.blurb": "Where the power comes from: the power stations of 10 MW or more.",
+  "advisor.energy.not_added": "not added to this edition",
+  "advisor.economy.blurb": "Who makes what: the nation's GDP by industry, and where people work.",
+  "advisor.people.blurb": "Where people live, and where their number is growing.",
+  "advisor.prosperity.blurb": "Unemployment, and what employees earn.",
+  "advisor.knowledge.blurb": "The science workforce: professional, scientific and technical services, information and communications.",
+  "advisor.knowledge.sources": [
+    "cbs_lfs"
+  ],
+  "advisor.knowledge.caveats": [
+    "The survey gives workers by industry for districts only, so cities cannot be ranked here. For the high-tech jobs in 20 large cities, open a city."
+  ],
+  "advisor.culture.no_wonders": "No heritage sites or national parks have been added to this edition yet."
+}

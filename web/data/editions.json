@@ -11,6 +11,8 @@
      "map_credit": "Boundaries: Ministry of Emergency Situations via OCHA, CC BY-IGO · © OpenStreetMap contributors"},
     {"id": "au", "name": "Australia", "emblem": "🇦🇺"},
     {"id": "lk", "name": "Sri Lanka", "emblem": "🇱🇰",
-     "map_credit": "Boundaries: Survey Department of Sri Lanka via OCHA, CC BY-IGO · © OpenStreetMap contributors"}
+     "map_credit": "Boundaries: Survey Department of Sri Lanka via OCHA, CC BY-IGO · © OpenStreetMap contributors"},
+    {"id": "il", "name": "Israel", "emblem": "🇮🇱",
+     "map_credit": "Boundaries: Israel Central Bureau of Statistics · © OpenStreetMap contributors"}
   ]
 }

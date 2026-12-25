@@ -251,6 +251,19 @@ City View. Below the province many figures are estimates shared down by stated r
 Sources, rules and the rebuild command: [Sri Lanka edition](docs/SRILANKA.md); what is still missing:
 [docs/SRILANKA_NEEDS.md](docs/SRILANKA_NEEDS.md).
 
+## Israel edition
+
+Israel opens at `?country=il`, on 2 km hexes. It follows the coverage of Israel's Central Bureau of Statistics (CBS):
+Israel with East Jerusalem and the Golan, and the Israeli localities in the West Bank as a region of their own.
+Palestinian residents of the West Bank and Gaza are not in its figures, and that land is drawn without data. The
+edition has 7 regions, 259 local authorities and the 100 localities of 20,000 or more residents (10,202,800 people at
+the end of 2025), with employment, industries and wages of 2024, employee jobs by industry in 20 large cities, roads,
+railways, ports, airports and power stations. GDP is shown for the nation only, because no official figure by district
+or city was found. Military sites are not mapped.
+
+Coverage, sources, rules and the rebuild command: [Israel edition](docs/ISRAEL.md); every raw file and the known gaps:
+[docs/ISRAEL_INPUTS.md](docs/ISRAEL_INPUTS.md).
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/), which fetches a suitable Python for you (3.11+). Nothing else needs

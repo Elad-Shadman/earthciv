@@ -144,6 +144,25 @@
       "description": "Sri Lanka from DCS, CBSL and other public data: 9 provinces, 339 DS divisions, 55 municipal and urban council towns, City View and advisors."
     },
     {
+      "id": "il",
+      "name": "Israel",
+      "emblem": "🇮🇱",
+      "status": "merged",
+      "editionId": "il",
+      "scope": "country",
+      "region": "Asia",
+      "countries": ["IL"],
+      "center": [35.0, 31.4],
+      "languages": ["en"],
+      "license": "MIT",
+      "repo": "earthciv/earthciv",
+      "author": "Elad-Shadman",
+      "author_github": "Elad-Shadman",
+      "url": null,
+      "embed": true,
+      "description": "Israel on the coverage of its Central Bureau of Statistics: 6 districts and the Israeli localities in the West Bank, 259 local authorities, 100 cities, wages, employment, ports, power stations and City View."
+    },
+    {
       "id": "europeciv",
       "name": "Europe Civilization",
       "emblem": "🇪🇺",

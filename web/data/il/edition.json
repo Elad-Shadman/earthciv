@@ -1,0 +1,85 @@
+{
+  "contract": 3,
+  "id": "il",
+  "name": "Israel",
+  "emblem": "🇮🇱",
+  "title": "EarthCiv: Israel as a strategy game",
+  "description": "Explore the districts, terrain and localities of Israel as covered by its Central Bureau of Statistics: Israel with East Jerusalem and the Golan, and the Israeli localities in the West Bank. Palestinian residents of the West Bank and Gaza are not in its figures.",
+  "map_label": "Hex map of Israel, on the coverage of its Central Bureau of Statistics",
+  "map_credit": "Boundaries: Israel Central Bureau of Statistics · © OpenStreetMap contributors",
+  "nation": {
+    "code": "IL",
+    "short": "Israel",
+    "vs": "Israel",
+    "the": "Israel",
+    "in": "in Israel",
+    "poss": "Israel's",
+    "the_poss": "Israel's",
+    "adj": "Israeli"
+  },
+  "currency": {
+    "code": "ILS",
+    "symbol": "₪",
+    "words": "shekels"
+  },
+  "label_years": true,
+  "terms": {
+    "region": {
+      "one": "District",
+      "many": "Districts",
+      "short": "District",
+      "column": "District",
+      "short_many": "Districts"
+    },
+    "division": {
+      "one": "local authority",
+      "many": "local authorities",
+      "One": "Local authority",
+      "Many": "Local authorities",
+      "short_many": "authorities"
+    },
+    "area": {
+      "one": "city",
+      "many": "cities",
+      "areas": "localities",
+      "metro": "city",
+      "micro": "town",
+      "ranked": "localities",
+      "metro_long": "City",
+      "micro_long": "Town",
+      "both": "Cities & towns"
+    }
+  },
+  "files": [
+    "world",
+    "cities",
+    "nation",
+    "states",
+    "lenses",
+    "counties",
+    "resources",
+    "infrastructure",
+    "sources"
+  ],
+  "text": "text.json",
+  "projection": {
+    "kind": "laea",
+    "ellipsoid": "WGS84",
+    "lat_0": 31.4,
+    "lon_0": 35.0,
+    "west_km": -129.8024643804771,
+    "north_km": 274.8360421589725
+  },
+  "sources": {
+    "roles": {
+      "population": "cbs_localities",
+      "growth": "cbs_census",
+      "areas": "cbs_abstract",
+      "land": "cbs_authorities",
+      "cover": "esri_cover",
+      "gdp": "cbs_abstract",
+      "unemployment": "cbs_lfs",
+      "wages": "nii_wages"
+    }
+  }
+}
