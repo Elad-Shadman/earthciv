@@ -60,7 +60,7 @@ export function barList(host, opts) {
   root.innerHTML = rows.length ? rows.map((r, i) => {
     const wv = fin(r.value) ? clamp(Math.abs(r.value) / max, 0, 1) * (opts.diverging ? 50 : 100) : 0;
     const neg = fin(r.value) && r.value < 0;
-    const style = opts.diverging ? `${neg ? "right:50%" : "left:50%"};width:${wv.toFixed(2)}%` : `width:${wv.toFixed(2)}%`;
+    const style = opts.diverging ? `${neg ? "inset-inline-end:50%" : "inset-inline-start:50%"};width:${wv.toFixed(2)}%` : `width:${wv.toFixed(2)}%`;
     const color = r.color ? `background:${esc(r.color)}` : "";
     return `<button type="button" role="listitem" class="adv-bar${r.key === opts.selected ? " sel" : ""}" data-key="${esc(r.key)}" title="${esc([r.full || r.label, r.sub, r.text].filter(Boolean).join(" · "))}">
       ${opts.rank ? `<span class="rk">${i + 1}</span>` : ""}${r.icon ? `<span class="ic" aria-hidden="true">${r.icon}</span>` : ""}

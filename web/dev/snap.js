@@ -175,7 +175,7 @@
     // Almanac pages, help, search and share.
     if (app.pedia) {
       app.pedia.open();
-      const pages = [...doc.querySelectorAll("#pedia-nav button")].map((b) => b.textContent.trim()).filter(Boolean);
+      const pages = [...doc.querySelectorAll("#pedia-nav button")].map((b) => b.dataset.page || b.textContent.trim()).filter(Boolean);
       app.pedia.close();
       pages.forEach((p, k) => add(`almanac-${k + 1}`, { steps: [{ do: "pedia", page: p }], note: p }));
     }

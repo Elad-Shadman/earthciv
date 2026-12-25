@@ -36,8 +36,8 @@ function watchBarOverflow(bar) {
   const update = () => {
     raf = 0;
     const max = bar.scrollWidth - bar.clientWidth;
-    bar.classList.toggle("more-l", max > 1 && bar.scrollLeft > 1);
-    bar.classList.toggle("more-r", max > 1 && bar.scrollLeft < max - 1);
+    bar.classList.toggle("more-l", max > 1 && Math.abs(bar.scrollLeft) > 1);
+    bar.classList.toggle("more-r", max > 1 && Math.abs(bar.scrollLeft) < max - 1);
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
   bar.addEventListener("scroll", queue, { passive: true });

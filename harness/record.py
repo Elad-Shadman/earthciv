@@ -103,6 +103,9 @@ async def record_view(browser, url: str, view: dict, dest: Path) -> dict:
         cap = await page.evaluate("() => __snap.capture(window)")
         (dest / f"{view['id']}.txt").write_text(f"title: {cap['title']}\nhash: {cap['hash']}\n\n{cap['text']}\n")
         (dest / f"{view['id']}.outline.txt").write_text(cap["outline"] + "\n")
+        missing = await page.evaluate("() => [...(window.__l10nMisses || [])]")
+        if missing:
+            result["untranslated"] = sorted(missing)
         if view["id"] == "share":
             async with page.expect_download() as dl:
                 await page.click('#share-pop [data-act="image"]')
@@ -117,7 +120,8 @@ async def record_view(browser, url: str, view: dict, dest: Path) -> dict:
     return result
 
 
-async def record(site: Path, editions: list[str], out: Path, workers: int = 3, only: str | None = None) -> dict:
+async def record(site: Path, editions: list[str], out: Path, workers: int = 3, only: str | None = None,
+                 lang: str | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     srv, port = serve(site)
     meta = {"site": str(site), "commit": git_head(), "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -127,7 +131,7 @@ async def record(site: Path, editions: list[str], out: Path, workers: int = 3, o
             browser = await pw.chromium.launch()
             meta["browser"] = f"Chromium {browser.version}"
             for ed in editions:
-                url = f"http://127.0.0.1:{port}/index.html?country={ed}"
+                url = f"http://127.0.0.1:{port}/index.html?country={ed}" + (f"&lang={lang}" if lang else "")
                 lister_ctx = await new_context(browser, "desktop")
                 lister = await lister_ctx.new_page()
                 await lister.goto(url, wait_until="load")

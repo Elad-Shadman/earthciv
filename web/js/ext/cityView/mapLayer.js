@@ -6,6 +6,7 @@ import { drawIcon, hasIcon } from "../../icons.js";
 import { compact } from "./fmt.js";
 import { css } from "../../color.js";
 import { LAND, resourceValue } from "./model.js";
+import { mapNumber, mapText } from "../../app/map-text.js";
 
 const SANS = "-apple-system, 'Segoe UI', system-ui, sans-serif";
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
@@ -191,7 +192,7 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
       if (label) {
         font = `600 ${Math.round(Math.min(11, Math.max(9, r * 0.32)))}px ${SANS}`;
         ctx.font = font;
-        txt = `${clip(d.short || "", 18)}${d.lq != null ? ` ×${d.lq.toFixed(1)}` : ""}`;
+        txt = `${clip(mapText(d.short || ""), 18)}${d.lq != null ? ` ×${d.lq.toFixed(1)}` : ""}`;
         tw = ctx.measureText(txt).width + 10;
       }
       const rect = label
@@ -236,7 +237,7 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
         const [sx, sy0] = cam.toScreen(t.x, t.y);
         if (!onScreen(sx, sy0, Rpx * 1.2)) continue;
         const sy = sy0 + Rpx * (view.placedCells.has(t.cell) ? 0.74 : 0.56);
-        const resTxt = t.residents != null ? `≈${compact(t.residents)}` : "–";
+        const resTxt = t.residents != null ? mapNumber(`≈${compact(t.residents)}`) : "–";
         const landTxt = t.land && full ? `${Math.round(t.land.share * 100)}%` : "";
         const wRes = ic + 2 + ctx.measureText(resTxt).width;
         const wLand = t.land ? ic + (landTxt ? 2 + ctx.measureText(landTxt).width : 0) : 0;
@@ -263,8 +264,8 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
         if (!onScreen(sx, sy0, 160)) continue;
         const top = list[0];
         const isCity = cell === m.city.cell;
-        const name = clip(top.item.name || top.type?.name || "", Rpx >= 40 ? 26 : 16);
-        const val = Rpx >= 30 ? resourceValue(top.item, top.type, compact) : "";
+        const name = clip(mapText(top.item.name || top.type?.name || ""), Rpx >= 40 ? 26 : 16);
+        const val = Rpx >= 30 ? mapText(resourceValue(top.item, top.type, compact)) : "";
         const more = list.length > 1 ? ` +${list.length - 1}` : "";
         ctx.font = `bold 11px ${SERIF}`;
         const nw = ctx.measureText(name).width;

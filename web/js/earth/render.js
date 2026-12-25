@@ -10,6 +10,7 @@
 import { drawStatic } from "../render/map.js";
 import { LABEL_FONT } from "../world.js";
 import { chartFog } from "./fog.js";
+import { mapText } from "../app/map-text.js";
 
 const SEA = "#0a2036";
 const SEA_MID = "#0d2740";
@@ -747,7 +748,7 @@ export function createPainter(scene) {
       if (scene.charts.some((ch) => fogs.get(ch).strength(c.cx, c.cy, "hex") > 0.5)) continue;
 
       const px = Math.max(9.5, Math.min(13.5, 8.2 + Math.log2(Math.max(1, span / 18)) * 1.55));
-      const text = c.short;
+      const text = mapText(c.short);
       const font = `600 ${px.toFixed(1)}px ${LABEL_FONT}`;
       const w = measureLabel(ctx, font, text, 0);
       const padX = 6, padY = 4;
@@ -948,7 +949,7 @@ export function createPainter(scene) {
  */
 export function nameStyle(ed, s) {
   const wide = (ed.box[2] - ed.box[0]) * s;
-  const text = ed.name.toUpperCase();
+  const text = mapText(ed.name).toUpperCase();
   const px = Math.max(10, Math.min(30, (wide * 0.92) / (text.length * 1.08)));
   return { text, px, gap: px * 0.22, alpha: 1 - Math.min(1, Math.max(0, (wide - NAME_UNTIL_PX + 90) / 260)) };
 }

@@ -77,7 +77,7 @@ export async function install(app) {
     if (!sec || sec.querySelector(".cv-plink")) return;
     const p = document.createElement("p");
     p.className = "cv-plink";
-    p.innerHTML = `${rich("cv.panel_link", { area: TERMS.area.one })} <button type="button">Districts ›</button>`;
+    p.innerHTML = `${rich("cv.panel_link", { area: TERMS.area.one })} <button type="button">${esc(txt("cv.districts_label"))} ›</button>`;
     p.querySelector("button").onclick = () => openCityView(city, { section: "districts" });
     sec.appendChild(p);
   }

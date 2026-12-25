@@ -12,6 +12,7 @@
 //   height = 300, ariaLabel
 //   onHover(point|null), onClick(point), onBrush(Set<key>|null)
 import { esc, fin, clamp, scale, ticks, logTicks, pad, extent, sizeCanvas, onWidth } from "./util.js";
+import { mapText } from "../../../app/map-text.js";
 
 const M = { l: 52, r: 12, t: 10, b: 38 };
 
@@ -101,11 +102,11 @@ export function createScatter(host, opts) {
     c.fillStyle = "rgba(236,208,142,.9)";
     c.font = "11px 'Palatino Linotype', Palatino, Georgia, serif";
     c.textAlign = "center";
-    c.fillText(`${o.x?.label || ""}${sx.log ? " (log)" : ""}`, (M.l + W - M.r) / 2, H - 9);
+    c.fillText(mapText(`${o.x?.label || ""}${sx.log ? " (log)" : ""}`), (M.l + W - M.r) / 2, H - 9);
     c.save();
     c.translate(11, (M.t + H - M.b) / 2);
     c.rotate(-Math.PI / 2);
-    c.fillText(`${o.y?.label || ""}${sy.log ? " (log)" : ""}`, 0, 0);
+    c.fillText(mapText(`${o.y?.label || ""}${sy.log ? " (log)" : ""}`), 0, 0);
     c.restore();
     // reference lines
     c.save();
@@ -129,19 +130,19 @@ export function createScatter(host, opts) {
         if (py >= M.t && py <= H - M.b) last = [px, py];
       }
       c.stroke();
-      if (last && rl.label) { c.textAlign = "right"; c.fillText(rl.label, Math.min(last[0] - 3, W - M.r - 3), Math.max(M.t + 8, last[1] - 7)); }
+      if (last && rl.label) { c.textAlign = "right"; c.fillText(mapText(rl.label), Math.min(last[0] - 3, W - M.r - 3), Math.max(M.t + 8, last[1] - 7)); }
     }
     for (const r of o.refX || []) {
       const px = sx(r.v);
       if (px == null) continue;
       c.beginPath(); c.moveTo(px, M.t); c.lineTo(px, H - M.b); c.stroke();
-      if (r.label) { c.textAlign = "left"; c.fillText(r.label, px + 3, M.t + 8); }
+      if (r.label) { c.textAlign = "left"; c.fillText(mapText(r.label), px + 3, M.t + 8); }
     }
     for (const r of o.refY || []) {
       const py = sy(r.v);
       if (py == null) continue;
       c.beginPath(); c.moveTo(M.l, py); c.lineTo(W - M.r, py); c.stroke();
-      if (r.label) { c.textAlign = "right"; c.fillText(r.label, W - M.r - 3, py - 7); }
+      if (r.label) { c.textAlign = "right"; c.fillText(mapText(r.label), W - M.r - 3, py - 7); }
     }
     c.setLineDash([]);
     // points
@@ -227,7 +228,7 @@ export function createScatter(host, opts) {
     for (const q of list) placed.push({ x0: q.px - q.r, y0: q.py - q.r, x1: q.px + q.r, y1: q.py + q.r, dot: q });
     const H2 = 6.5;
     for (const q of list) {
-      const t = q.p.label || String(q.p.key);
+      const t = mapText(q.p.label || String(q.p.key));
       const tw = c.measureText(t).width;
       const g = q.r + 3;
       const spots = [

@@ -31,6 +31,7 @@ const perPerson = (c) => {
 };
 
 defaults({
+  "cv.districts_label": "Districts",
   "cv.urban_area_label": "Urban area",
   "cv.urban_area_about": "The town and the places whose people commute to it ({vintage}).",
   "cv.urban_area_uats": "{n} areas ({states})",
@@ -62,7 +63,7 @@ defaults({
 
 const TABS = [
   ["citizens", "Citizens", "pop"],
-  ["districts", "Districts", "l-developed"],
+  ["districts", txt("cv.districts_label"), "l-developed"],
   ["economy", "Economy", "y-gold"],
   ["workforce", "Workforce", "y-production"],
   ["resources", "Resources", "resources"],
@@ -256,7 +257,7 @@ export function countiesTable(m, data) {
 function districts(m) {
   return `
   <section class="cv-sec" id="cv-districts" data-sec="districts" aria-labelledby="cv-h-districts">
-    <h3 id="cv-h-districts">${icon("l-developed", "🏙", { size: 15 })}Districts</h3>
+    <h3 id="cv-h-districts">${icon("l-developed", "🏙", { size: 15 })}${esc(txt("cv.districts_label"))}</h3>
     <div data-districts>${districtsHtml(m, undefined, null)}</div>
   </section>`;
 }

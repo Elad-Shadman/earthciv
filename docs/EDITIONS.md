@@ -181,7 +181,16 @@ A pack (`locale/<lang>.json`) is data, read by `web/js/app/locale.js`, which tra
   `353 mld. €`.
 
 Text without a translation stays in English, with its numbers localised, and is listed in `window.__l10nMisses`.
-Elements marked `translate="no"` and text drawn on the map canvas are not translated.
+A pack may have three more keys:
+
+- `names`: place names in the language (`{"Haifa": "חיפה"}`), kept apart from `strings` so that a build script can
+  write them from an official list.
+- `"dir": "rtl"`: the page is laid out from right to left. Signed numbers, ranges and dates keep their own order. In CSS,
+  use `margin-inline-start`, `inset-inline-end`, `text-align: start` and so on, so that a rule works both ways.
+- `"canvas": true`: names and labels drawn on the map and on the share image are translated too (`mapText` in
+  `web/js/app/map-text.js`). Without it they stay in English. The short numbers on city banners (`24K`) are never translated.
+
+Elements marked `translate="no"` are not translated, nor is the world map with its rankings.
 
 ## Data that replaces country checks
 

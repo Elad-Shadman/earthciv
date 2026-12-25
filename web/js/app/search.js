@@ -2,8 +2,9 @@
 import { TERMS, defaults, txt } from "./text.js";
 import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
+import { PACK, tr } from "./locale.js";
 
-const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/(?<=[א-ת])["'׳״]/g, "").replace(/[^a-z0-9א-ת]+/g, " ").trim();
 const MAX = 8;
 defaults({
   "search.placeholder": "Search cities & regions",
@@ -41,7 +42,16 @@ export function initSearch(opts) {
   let results = [];
   let sel = -1;
 
+  // On a translated page a place is found by its name in either language.
   function score(e, q) {
+    const s = scoreOf(e, q);
+    if (!PACK) return s;
+    e.local ??= { n: norm(tr(e.name)), full: "" };
+    const t = scoreOf(e.local, q);
+    return s < 0 ? t : t < 0 ? s : Math.min(s, t);
+  }
+
+  function scoreOf(e, q) {
     if (e.abbr && e.abbr === q) return 0;
     if (e.n.startsWith(q)) return e.n === q ? 0 : 1;
     if ((" " + e.n).includes(" " + q)) return 2;

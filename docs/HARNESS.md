@@ -21,7 +21,8 @@ uv run --group harness python -m harness diff out/harness/before out/harness/aft
 - `share.image.png`: the 1600×900 share image, for the `share` view;
 - `run.json`: the views and, for each, its console errors and warnings and the data files it loaded.
 
-`--only GLOB` records a subset (`--only 'lens-*'`). `record` exits 1 when a view failed or never settled.
+`--only GLOB` records a subset (`--only 'lens-*'`). `--lang he` records an edition in another of its languages; for each
+view `run.json` then lists the texts that its translation pack does not cover (`untranslated`). `record` exits 1 when a view failed or never settled.
 
 `diff` compares two recordings view by view: visible text, outline, pixels, console messages and data files loaded.
 It exits 1 unless every difference matches a rule in the allow-list, a JSON list of reviewed exceptions:

@@ -11,6 +11,7 @@
 //   WONDER_KINDS, WONDER_MOTIFS, MOTIF_LABELS, drawWonder(ctx, kind, x, y, size, {rank, motif, variant})
 //   drawPlaque(ctx, text, x, y, {kind, sub, scale})              screen-space name plate (css px)
 import { bucketPx, deviceScale, getSprite, drawSprite, makePattern } from "./sprites.js";
+import { mapText } from "../../app/map-text.js";
 
 const TAU = Math.PI * 2;
 
@@ -1276,6 +1277,8 @@ const PLAQUE_FONT = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, ser
  * Returns the plate's box [x0, y0, x1, y1] (css px) for decluttering.
  */
 export function drawPlaque(ctx, text, x, y, { kind = "landmark", sub = "", scale = 1, measureOnly = false } = {}) {
+  text = mapText(text);
+  sub = mapText(sub);
   const fs = 10.5 * scale, fs2 = 9 * scale;
   ctx.font = `600 ${fs.toFixed(1)}px ${PLAQUE_FONT}`;
   const tw = ctx.measureText(text).width;

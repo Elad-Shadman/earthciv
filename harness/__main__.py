@@ -1,7 +1,7 @@
 """Command line for the browser harness (docs/HARNESS.md).
 
   uv run --group harness python -m harness record [--site web] [--edition us --edition ca] [--out out/harness/NAME]
-                                                  [--workers 3] [--only GLOB]
+                                                  [--workers 3] [--only GLOB] [--lang he]
   uv run --group harness python -m harness diff RUN_A RUN_B [--allow harness/allow/NAME.json] [--report FILE]
   uv run python -m harness attach IMAGE [IMAGE ...] [--remote origin] [--repo OWNER/NAME]
 
@@ -30,6 +30,7 @@ def main(argv=None) -> int:
     r.add_argument("--out", type=Path, help="output directory (default: out/harness/<timestamp>)")
     r.add_argument("--workers", type=int, default=3, help="pages recorded at once")
     r.add_argument("--only", help="only views whose id matches this glob")
+    r.add_argument("--lang", help="the page's language, for an edition that offers more than one (default: its own)")
     d = sub.add_parser("diff", help="compare two recordings")
     d.add_argument("a", type=Path)
     d.add_argument("b", type=Path)
@@ -61,7 +62,7 @@ def main(argv=None) -> int:
 
         out = a.out or ROOT / "out" / "harness" / datetime.now().strftime("%Y%m%d-%H%M%S")
         print(f"recording {a.site} -> {out}")
-        meta = asyncio.run(record(a.site, a.edition or ["us", "ca"], out, a.workers, a.only))
+        meta = asyncio.run(record(a.site, a.edition or ["us", "ca"], out, a.workers, a.only, a.lang))
         bad = [f"{ed}/{v['id']}" for ed, e in meta["editions"].items() for v in e["views"] if v.get("failed") or v.get("unsettled")]
         for b in bad:
             print(f"  not clean: {b}")

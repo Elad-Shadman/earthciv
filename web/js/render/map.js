@@ -17,6 +17,7 @@ import { drawTerrainGlyphs, GLYPHS_MIN_RPX } from "./art/terrain.js";
 import { drawCityTile, cityTileVisible, cityIsDot, metroSpill } from "./art/city.js";
 import { drawWater, drawRivers } from "./art/water.js";
 import { lodFor } from "./art/lod.js";
+import { mapText } from "../app/map-text.js";
 
 export const OCEAN_BG = OCEAN_DEEP_CSS;
 export { cityIsDot } from "./art/city.js";
@@ -482,7 +483,8 @@ function drawMapLineNames(ctx, vp, w, Rpx) {
   ctx.lineWidth = 3;
   ctx.strokeStyle = "rgba(12,24,14,.75)";
   ctx.fillStyle = "#c9f5cd";
-  for (const { name, pts } of w.raw.lines) {
+  for (const { name: raw, pts } of w.raw.lines) {
+    const name = mapText(raw);
     let since = LINE_NAME_EVERY_PX / 2;
     for (let k = 2; k < pts.length; k += 2) {
       since += Math.hypot(pts[k] - pts[k - 2], pts[k + 1] - pts[k - 1]) * vp.s;
@@ -795,10 +797,12 @@ function drawStateLabels(ctx, vp, w, Rpx) {
       ctx.fillText(lbl.text, gap / 2, 0);
       ctx.letterSpacing = "0px";
     } else {
-      const widths = [...lbl.text].map((ch) => ctx.measureText(ch).width);
+      // Set from the left, letter by letter; Hebrew and Arabic end there.
+      const chars = /[\u0590-\u08ff]/.test(lbl.text) ? [...lbl.text].reverse() : [...lbl.text];
+      const widths = chars.map((ch) => ctx.measureText(ch).width);
       let x = -(widths.reduce((p, q) => p + q, 0) + gap * (widths.length - 1)) / 2;
       ctx.textAlign = "left";
-      [...lbl.text].forEach((ch, k) => {
+      chars.forEach((ch, k) => {
         ctx.strokeText(ch, x, 0);
         ctx.fillText(ch, x, 0);
         x += widths[k] + gap;

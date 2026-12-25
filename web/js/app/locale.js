@@ -13,9 +13,12 @@
 // (`numbers`: decimal and thousands separators, words for thousands, millions, billions).
 //
 // `?lang=en` (or the switch the page adds to the top bar) picks a language; the choice is remembered per edition.
-// Elements marked translate="no" are left alone, and so are names: they are data. So is the world map.
+// Elements marked translate="no" are left alone, and so are names, unless the pack has them (`names`). So is the world
+// map. A pack may also say `"dir": "rtl"` (the page is laid out from right to left) and `"canvas": true` (the names
+// and labels drawn on the map are translated too, through `mapText`).
 import { EDITION_ID, EDITION_URL, edition } from "./edition.js";
 import { loadJSON } from "./edition-index.js";
+import { setMapText } from "./map-text.js";
 
 const offered = Array.isArray(edition.languages) && edition.languages.length ? edition.languages : ["en"];
 const storeKey = `lang.${EDITION_ID}`;
@@ -32,7 +35,9 @@ const packFile = LANG !== "en" ? edition.locales?.[LANG] : null;
 /** The translation pack, or null when the page is in English. */
 export const PACK = packFile ? await loadJSON(new URL(packFile, EDITION_URL)).catch(() => null) : null;
 
-const STRINGS = new Map(Object.entries(PACK?.strings || {}));
+const STRINGS = new Map([...Object.entries(PACK?.names || {}), ...Object.entries(PACK?.strings || {})]);
+/** True when the page reads from right to left. */
+export const RTL = PACK?.dir === "rtl";
 const PATTERNS = (PACK?.patterns || []).map(([re, out]) => [new RegExp(re, "u"), out]);
 const NUM = PACK?.numbers || null;
 const cache = new Map();
@@ -41,13 +46,18 @@ if (typeof window !== "undefined") window.__l10nMisses = misses;
 
 // --- numbers -----------------------------------------------------------------------------------------------------
 // Only numbers that stand alone: not part of a word, a version (v5.1.2), a code (nama_10r_3gdp) or a magnitude (M7.7).
-const COMPACT = /(?<![\p{L}\p{N}_.,])([€$£]|CA\$|RM)?(\d+(?:\.\d+)?)([KMBT])(?![\p{L}\p{N}_])/gu;
+const COMPACT = /(?<![\p{L}\p{N}_.,])([€$£₪]|CA\$|RM)?(\d+(?:\.\d+)?)([KMBT])(?![\p{L}\p{N}_])/gu;
 const GROUPED = /(?<![\p{L}\p{N}_.,])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\p{L}\p{N}_]|[.,]\d)/gu;
 const DECIMAL = /(?<![\p{L}\p{N}_.,])(\d+)\.(\d+)(?![\p{L}\p{N}_]|[.,]\d)/gu;
 
+// Between Hebrew words a sign or the dash of a range takes the direction of the words: "+6.0%" would read "6.0%+". An
+// isolate (U+2066…U+2069) keeps each such number in one piece, left to right.
+const SIGNED = /(?<![\p{L}\p{N}\u2066])(?:\d{4}-\d\d-\d\d|[≈≤≥<>×~#’]?\s?[+−≈≤≥<>×~#’-]\s?[€$£₪]?\d[\d.,]*%?|\d[\d.,]*%?[–-]\d[\d.,]*%?|×N(?!\p{L}))(?![\p{N}])/gu;
+const isolate = (s) => (RTL ? s.replace(SIGNED, "\u2066$&\u2069") : s);
+
 /** "19.1M" → "19,1 mil.", "€353B" → "353 mld. €", "7,700,200" → "7.700.200", "1.9%" → "1,9%" (with the pack's words). */
 export function localNumbers(s) {
-  if (!NUM || !/\d/.test(s)) return s;
+  if (!NUM || !/\d/.test(s)) return isolate(s);
   const dec = NUM.decimal ?? ".", grp = NUM.group ?? ",";
   const fix = (n) => n.replace(/[.,]/g, (c) => (c === "." ? "\u0000" : "\u0001")).replace(/\u0000/g, dec).replace(/\u0001/g, grp);
   // Placeholders keep converted numbers from being converted twice.
@@ -60,7 +70,7 @@ export function localNumbers(s) {
   });
   out = out.replace(GROUPED, (m) => hold(fix(m)));
   out = out.replace(DECIMAL, (m) => hold(fix(m)));
-  return out.replace(/\u0002(\d+)\u0003/g, (_, i) => held[+i]);
+  return isolate(out.replace(/\u0002(\d+)\u0003/g, (_, i) => held[+i]));
 }
 
 // --- strings -----------------------------------------------------------------------------------------------------
@@ -99,6 +109,21 @@ function translateCore(core) {
   return localNumbers(core);
 }
 
+/** A number with a sign before it ("≈88K") for the canvas, which on a right-to-left page would draw the sign last. */
+const canvasNumber = (s) => (RTL ? `\u2066${s}\u2069` : s);
+
+/**
+ * A name or label for the map's canvas, which the page's observer cannot see: translated when the pack says `canvas`,
+ * else as it is. A mixed text ("Line 1949") is isolated, so the canvas orders it the way the language reads.
+ */
+function canvasText(s) {
+  if (!PACK?.canvas || !s) return s;
+  const out = tr(s);
+  return RTL && /[\d()\p{Script=Latin}]/u.test(out) && /\p{Script=Hebrew}|\p{Script=Arabic}/u.test(out) ? `\u2067${out}\u2069` : out;
+}
+
+setMapText(canvasText, canvasNumber);
+
 // --- the page ----------------------------------------------------------------------------------------------------
 const ATTRS = ["title", "placeholder", "aria-label", "alt"];
 const done = new WeakMap(); // text node → the text we wrote, so our own writes are not translated again
@@ -106,12 +131,14 @@ const done = new WeakMap(); // text node → the text we wrote, so our own write
 // rather than come out half translated.
 const skip = (node) => {
   const el = node.nodeType === 1 ? node : node.parentElement;
-  return !el || el.closest('[translate="no"], #ports-overlay, script, style, textarea, code, kbd');
+  return !el || el.closest('[translate="no"], #ports-overlay, script, style, textarea, code');
 };
+// A key cap is a key ("E", "Esc") unless the pack names it whole ("Click city").
+const trKey = (s) => STRINGS.get(s.trim()) ?? s;
 
 function translateText(node) {
   if (done.get(node) === node.data || skip(node)) return;
-  const out = tr(node.data);
+  const out = node.parentElement.closest("kbd") ? trKey(node.data) : tr(node.data);
   done.set(node, out);
   if (out !== node.data) node.data = out;
 }
@@ -142,6 +169,7 @@ function walk(root) {
 
 function install() {
   document.documentElement.lang = LANG;
+  if (RTL) document.documentElement.dir = "rtl";
   if (document.title) document.title = tr(document.title);
   walk(document.body);
   new MutationObserver((list) => {

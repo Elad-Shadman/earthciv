@@ -175,6 +175,7 @@ export async function mount(ctx) {
     const fsel = selectBox(fRow, { label: "Filter", value: fs.find((f) => f.key === "population")?.key || fs[0].key, options: fs.map((f) => ({ value: f.key, label: f.label, group: f.group })) });
     const ops = document.createElement("select");
     ops.setAttribute("aria-label", "Comparison");
+    ops.dir = "ltr"; // ">" would be drawn as "<" on a right-to-left page
     const valIn = document.createElement("input");
     valIn.type = "text";
     valIn.placeholder = "e.g. 1M, 25%, TX";

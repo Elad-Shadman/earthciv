@@ -6,6 +6,8 @@ import { WORLD_HOME } from "./home.js";
 import { TERMS, VIEW, defaults, txt } from "./text.js";
 
 import { SITE_URL } from "./project.js";
+import { PACK } from "./locale.js";
+import { mapNumber, mapText } from "./map-text.js";
 
 // The address printed on shared images comes from app/project.js; when it is empty, the page's own host and path are
 // used, except on a local dev server, where the edition's local label is printed.
@@ -138,11 +140,11 @@ export function composeImage(info, { height = IMG_H } = {}) {
   ctx.fillStyle = "#ecd08e";
   ctx.font = `bold 36px ${SERIF}`;
   spaced(ctx, 5);
-  ctx.fillText((info.countryName || edition.name).toUpperCase(), 112, cy + 2);
+  ctx.fillText(mapText(info.countryName || edition.name).toUpperCase(), 112, cy + 2);
   spaced(ctx, 0);
   ctx.fillStyle = "#b9ab88";
   ctx.font = `italic 17px ${SERIF}`;
-  ctx.fillText("A strategy-map atlas of the real economy", 114, cy + 28);
+  ctx.fillText(mapText("A strategy-map atlas of the real economy"), 114, cy + 28);
 
   // Lens + legend ramp
   const mx = 640;
@@ -153,7 +155,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   ctx.fillStyle = "#ecd08e";
   ctx.font = `24px ${SERIF}`;
   spaced(ctx, 1.5);
-  ctx.fillText((lens ? lens.name : "Terrain").toUpperCase() + (lens ? " LENS" : ""), mx + 50, cy - 8);
+  ctx.fillText(mapText(lens ? lens.name : "Terrain").toUpperCase() + (lens && !PACK?.canvas ? " LENS" : ""), mx + 50, cy - 8);
   spaced(ctx, 0);
   if (lens?.ramp?.length) {
     const rx = mx + 50, ry = cy + 4, rw = 330, rh = 12;
@@ -166,14 +168,14 @@ export function composeImage(info, { height = IMG_H } = {}) {
     ctx.font = `14px ${SANS}`;
     ctx.fillStyle = "#d8cba8";
     ctx.textAlign = "left";
-    ctx.fillText("≤ " + info.formatValue(lens, 0), rx, ry + rh + 18);
+    ctx.fillText(mapNumber("≤ " + info.formatValue(lens, 0)), rx, ry + rh + 18);
     ctx.textAlign = "right";
-    ctx.fillText("≥ " + info.formatValue(lens, 1), rx + rw, ry + rh + 18);
+    ctx.fillText(mapNumber("≥ " + info.formatValue(lens, 1)), rx + rw, ry + rh + 18);
     ctx.textAlign = "left";
   } else {
     ctx.font = `15px ${SANS}`;
     ctx.fillStyle = "#b9ab88";
-    ctx.fillText("Land cover, relief, rivers and resources", mx + 50, cy + 16);
+    ctx.fillText(mapText("Land cover, relief, rivers and resources"), mx + 50, cy + 16);
   }
 
   // Selection, credits, site
@@ -184,15 +186,15 @@ export function composeImage(info, { height = IMG_H } = {}) {
     ctx.font = `13px ${SANS}`;
     ctx.fillStyle = "#b9ab88";
     spaced(ctx, 2);
-    ctx.fillText(sel.kind === "state" ? TERMS.region.one.toUpperCase() : "CITY", rx, cy - 30);
+    ctx.fillText(mapText(sel.kind === "state" ? TERMS.region.one : "City").toUpperCase(), rx, cy - 30);
     spaced(ctx, 0);
     ctx.font = `bold 24px ${SERIF}`;
     ctx.fillStyle = "#f3e6c4";
-    ctx.fillText(fit(ctx, sel.name, 460), rx, cy - 6);
+    ctx.fillText(fit(ctx, mapText(sel.name), 460), rx, cy - 6);
   }
   ctx.font = `14px ${SANS}`;
   ctx.fillStyle = "#b9ab88";
-  ctx.fillText(txt("share.credit"), rx, cy + 20);
+  ctx.fillText(mapText(txt("share.credit")), rx, cy + 20);
   ctx.font = `bold 17px ${SERIF}`;
   ctx.fillStyle = "#c9a45c";
   spaced(ctx, 1);
