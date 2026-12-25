@@ -152,7 +152,7 @@
       "scope": "country",
       "region": "Asia",
       "countries": ["IL"],
-      "center": [35.0, 31.4],
+      "center": [34.9, 31.9],
       "languages": ["en", "he"],
       "license": "MIT",
       "repo": "earthciv/earthciv",

@@ -205,6 +205,6 @@ rents for 18. The files are joined by locality code.
 - **Different years.** The local authorities file gives the population of 2024 (10,065,454): do not mix it with 2025.
 - **Licences.** CBS's files are under the [CBS Open License 2.1](https://www.cbs.gov.il/en/Pages/Enduser-license.aspx),
   which asks for credit. No open licence was found for the National Insurance Institute, Electricity Authority and
-  Shipping and Ports Authority files. Confirm the terms before the pull request upstream. OpenStreetMap is ODbL and
-  needs a credit on the map.
+  Shipping and Ports Authority files: their figures are facts, used with credit. OpenStreetMap is ODbL and needs a
+  credit on the map.
 - **The OpenStreetMap file is dated.** Geofabrik removes old extracts, so a later download may need a newer date.

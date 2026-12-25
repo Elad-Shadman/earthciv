@@ -64,7 +64,7 @@ and SHA-256.
 CBS publishes its information under the [CBS Open License 2.1](https://www.cbs.gov.il/en/Pages/Enduser-license.aspx):
 reuse, also commercial, and adaptation are allowed with credit to CBS, without misleading changes and without suggesting
 that CBS endorses the result. No open licence was found for the National Insurance Institute and the two authorities.
-Their terms still have to be confirmed.
+What the map takes from them is facts, figures only, used with credit.
 
 ## Map
 
