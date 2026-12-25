@@ -13,6 +13,7 @@ defaults({
   "advisor.culture.faith_tile_label": "Faith ≈",
   "advisor.culture.faith_tile_sub": "residents",
   "advisor.culture.wonders_note": "Hover a wonder to find it on the map; click to fly there.",
+  "advisor.culture.no_wonders": "wonders.json is not built.",
   "advisor.culture.faith_kicker": "",
   "advisor.culture.faith_regions": "Regions by residents reporting a religion, per 100 ≈",
   "advisor.culture.faith_note": "Region figures are population-weighted means of division shares (≈).",
@@ -62,7 +63,7 @@ export async function mount(ctx) {
         : fin(adherents) || lensFaith ? { label: txt("advisor.culture.faith_tile_label"), value: fin(adherents) ? `${adherents.toFixed(0)} / 100` : "–", sub: txt("advisor.culture.faith_tile_sub") }
           : null; // no disaster records and no faith figures (Romania): no third tile
     tileEl.innerHTML = tiles([
-      { label: "Wonders", value: int(wonders.length), sub: (() => {
+      { label: "Wonders", value: won ? int(wonders.length) : "–", sub: (() => {
         // Only the kinds the edition has (Romania's wonders are all World Heritage).
         const byRule = (...ids) => wonders.filter((w) => ids.includes(w.rule)).length;
         return [[byRule("national_park", "park_unit"), "park units"], [byRule("research_university"), "universities"], [byRule("landmark"), "landmarks"], [byRule("world_heritage"), "World Heritage"]]
@@ -136,7 +137,7 @@ export async function mount(ctx) {
     }
     drawWonders();
     wBody.insertAdjacentHTML("beforeend", `<p class="adv-note">Map markers: <i class="dot" style="background:${KIND.natural.color}"></i>natural · <i class="dot" style="background:${KIND.university.color}"></i>university · <i class="dot" style="background:${KIND.landmark.color}"></i>landmark.</p>`);
-  } else el.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">wonders.json is not built.</p>`);
+  } else el.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">${esc(txt("advisor.culture.no_wonders"))}</p>`);
   function flyTo(w) {
     if (!w) return;
     if (w.cells && w.cells.length > 2) {

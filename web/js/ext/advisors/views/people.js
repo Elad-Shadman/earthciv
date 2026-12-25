@@ -171,6 +171,9 @@ export function mount(ctx) {
   }
   selInfo.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) { scatter.setSelected(null); link.base(null); selInfo.innerHTML = ""; } });
 
+  // No median age by division (Israel, Kyrgyzstan, Malaysia): every dot would be missing, so the chart is left out.
+  if (!counties.rows.some((r) => fin(r.v.median_age))) aBody.closest(".adv-sec").remove();
+
   el.insertAdjacentHTML("beforeend", editionSources(data, "advisor.people", { year: data.nation.year, vintage: data.vintage, county_vintage: data.countyVintage },
     data.countiesOffMap ? [`${int(data.countiesOffMap)} of the smallest ${esc(TERMS.division.many)} are smaller than one hex, so selecting them outlines nothing on the map.`] : []));
 

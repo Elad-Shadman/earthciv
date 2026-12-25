@@ -1,17 +1,27 @@
 import { LABEL_YEARS, defaults, rich, txt } from "../app/text.js";
+import { asEmployed } from "../app/years.js";
 import { css } from "../color.js";
-import { esc } from "../format.js";
+import { esc, int } from "../format.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, amenities, censusGeography, hasGeography, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel, yieldsTitle, censusTitle } from "./infoPanel.js";
 
 defaults({
   "panel.city_industries": "Industries · where people work",
+  "panel.workplace_jobs": "Employee jobs in the city, {year}",
+  "panel.workplace_note": "{n} jobs, counted where the work is.",
   "panel.city_foot": "Green ×N = this industry's share of jobs is N× the national share.",
   "panel.city_foot.unemployment_survey": "",
   "panel.city_foot.unemployment_census": "",
   "panel.city_foot.gdp": "",
   "panel.city_foot.no_gdp": "",
 });
+
+// Jobs located in the city by industry, for an edition that has them beside the employed residents (Israel).
+function workplaceJobs(city, nation) {
+  const { total, year } = city.workplace_jobs;
+  return { title: esc(txt("panel.workplace_jobs", { year })),
+    html: `<p class="muted">${esc(txt("panel.workplace_note", { n: int(total) }))}</p>${industries(...asEmployed(city, nation))}` };
+}
 
 // The sources under a city panel: the edition's own wording (text pack), with the parts that depend on the city's data
 // (a survey or a census unemployment rate; a GDP figure or none) chosen here.
@@ -59,6 +69,7 @@ export function openCityPanel(city, ctx) {
       { title: esc(txt("panel.amenities")), html: amenities(city, n, nation) + gdpRow(city) },
       hasGeography(city) && { title: esc(txt("panel.geography")), html: censusGeography(city) },
       city.jobs && { title: esc(LABEL_YEARS ? censusTitle(txt("panel.city_industries"), nation, city) : txt("panel.city_industries")), html: industries(city, nation) },
+      city.workplace_jobs && workplaceJobs(city, nation),
     ],
     foot: cityFoot(city, nation),
     onClose: ctx.onClose,

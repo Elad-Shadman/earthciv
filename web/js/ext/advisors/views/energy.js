@@ -1,6 +1,6 @@
 // Energy & Resources advisor: the mapped power sites, mines and oil & gas plays.
 import { edition } from "../../../app/edition.js";
-import { TERMS, defaults, rich, txt } from "../../../app/text.js";
+import { TERMS, defaults, hasText, rich, txt } from "../../../app/text.js";
 import { esc, fin } from "../core/util.js";
 import { fmtValue, mw, int, count3 } from "../core/fmt.js";
 import { barList, shareBar, stackedBars, sizeLegend } from "../core/charts.js";
@@ -58,11 +58,14 @@ export function mount(ctx) {
   const totalMW = mwTypes.reduce((a, t) => a + (nat[t.id]?.value || 0), 0);
   const sites = mwTypes.reduce((a, t) => a + (nat[t.id]?.count || 0), 0);
   const groupCount = (id) => groups.find((g) => g.id === id)?.types.reduce((sum, t) => sum + (nat[t]?.count || 0), 0) || 0;
+  // An edition that has not added a kind of site says so, instead of counting 0 of them (Israel's mines and gas fields).
+  const siteTile = (label, id, sub) => (hasText("advisor.energy.not_added") && !groups.some((g) => g.id === id)
+    ? { label, value: "–", sub: txt("advisor.energy.not_added") } : { label, value: int(groupCount(id)), sub: txt(sub) });
   const top = el.appendChild(document.createElement("div"));
   top.innerHTML = tiles([
     { label: "Mapped power", value: mw(totalMW), sub: `${int(sites)} sites` },
-    { label: "Mines", value: int(groupCount("mines")), sub: txt("advisor.energy.mines_sub") },
-    { label: txt("advisor.energy.oilgas_label"), value: int(groupCount(groups.some((g) => g.id === "fields") ? "fields" : "plays")), sub: txt("advisor.energy.oilgas_sub") },
+    siteTile("Mines", "mines", "advisor.energy.mines_sub"),
+    siteTile(txt("advisor.energy.oilgas_label"), groups.some((g) => g.id === "fields") ? "fields" : "plays", "advisor.energy.oilgas_sub"),
   ]) + `<p class="adv-callout">${esc(res.summary?.note || "Totals of the mapped sites only.")}</p>`;
 
   // --- national mix ---------------------------------------------------------------------------------------------

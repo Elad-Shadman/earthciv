@@ -23,6 +23,16 @@ export const nationJobs = (o, n) =>
     ? { jobs: n.area_jobs, employed: n.area_employed, year: n.area_jobs_year ?? null }
     : { jobs: n?.jobs, employed: n?.employed, year: n?.employed_year ?? null };
 
+/**
+ * `workplace_jobs` (a city's jobs counted where the work is, beside its employed residents; Israel) in the shape of a
+ * row's employed counts, with the nation's to compare them with: [row, nation].
+ */
+export const asEmployed = (o, nation) => {
+  const all = nation?.workplace_jobs;
+  return [{ jobs: o.workplace_jobs.industries, employed: o.workplace_jobs.total },
+    { industries: all?.labels, nation: { jobs: all?.industries, employed: all?.total } }];
+};
+
 /** The residents a row's employed counts are a share of: its population in the counts' year, where the row gives it. */
 export const employedBase = (o) => o?.employed_population ?? o?.census_population ?? o?.population ?? null;
 

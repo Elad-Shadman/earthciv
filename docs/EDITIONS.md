@@ -155,6 +155,8 @@ A flat object from keys to wording. Keys are dotted and grouped by the part of t
 - Most keys have neutral wording in the code (registered with `defaults({...})`), so a pack only needs the keys
   where its country differs. Write the country's own agencies, tables and spellings in its pack, not in the code.
 - A key the code reads only behind `hasText(key)` is optional: without it, that sentence or note is left out.
+  `advisor.energy.not_added` is one: an edition that has it shows "–" and this wording, not 0, for mines or for oil and
+  gas when its resources have no such type (Israel).
 
 ## Languages
 
@@ -195,6 +197,8 @@ Where editions differ in what their data means, the data says so, and the code f
 | `districts.json` `national.avg_pay` | pay columns are shown only when present | `ext/cityView/districts.js` |
 | `wonders.json` `rules[].measure`, `among` | what a wonder ranking measures, and among which sites | `ext/layers/tips.js` |
 | `nation.json` `income_year` | the year incomes refer to, when it is not the survey year | `ui/infoPanel.js`, `ext/cityView/screen.js` |
+| `median_wage` on the national row, states and cities; `nation.json` `wage_year`, `wage_vintage` | the median monthly wage of employees, where there is no household income | `ui/infoPanel.js`, `ext/cityView/screen.js`, `ext/advisors/core/data.js` |
+| `cities.json`, `nation.json` `workplace_jobs` | employee jobs by industry, counted where the work is, beside the employed residents | `app/years.js`, `ui/cityPanel.js`, `ext/cityView/model.js`, `ext/cityView/screen.js` |
 | `cities.json`, `states.json` `census_population`, `gdp_population` | the population a figure divides by, from the figure's own year | `ui/yieldReport.js`, `ui/infoPanel.js` |
 | `nation.json` `employed_year`, `employed_vintage`; rows' `employed_population` | the year and source of the employed counts when they are not the census's, and the population of that year | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/cityView/screen.js` |
 | `nation.json` national row `unemployment_by_year` | the nation's unemployment rate in each year an area's rate is from | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/advisors/views/prosperity.js` |

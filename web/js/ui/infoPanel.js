@@ -6,7 +6,7 @@ import { icon, glyph } from "./icon.js";
 
 // Industry → a "district" glyph: SVG icons i-<key> from icons.js; these emoji are only the fallback.
 export const DISTRICT_ICON = {
-  agriculture: "🌾", mining: "⛏️", construction: "🏗️", manufacturing: "🏭", wholesale: "📦", retail: "🛍️",
+  agriculture: "🌾", mining: "⛏️", construction: "🏗️", manufacturing: "🏭", high_tech: "💻", wholesale: "📦", retail: "🛍️",
   transportation: "🚢", utilities: "⚡", information: "📡", finance: "🏦", real_estate: "🏘️", professional: "🔬",
   management: "🏢", admin: "🗂️", education: "🎓", health: "🏥", arts: "🎭", accommodation: "🍽️", other: "🔧",
   public_admin: "🏛️",
@@ -70,6 +70,7 @@ export function amenities(o, n, nation = {}) {
   return `
     ${jobless}
     ${row("l-income", "💵", "Median household income", o.median_income, n.median_income, dollars, true, yr(income))}
+    ${row("l-income", "💵", "Median monthly wage", o.median_wage, n.median_wage, dollars, true, yr(nation.wage_year))}
     ${row("l-home", "🏠", "Median home value", o.home_value, n.home_value, dollars, null, yr(census))}
     ${row("l-homeownership", "🔑", txt("panel.rent"), o.median_rent, n.median_rent, dollars, false, yr(census))}
     ${row(null, "⚖️", "Rent ÷ income", o.rent_burden, n.rent_burden, (x) => pct(x), false, yr(census))}`;

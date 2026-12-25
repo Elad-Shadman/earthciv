@@ -1,7 +1,7 @@
 // City View data model: everything the city screen and its map layer show, derived from cities.json,
 // nation.json, lenses.json, world.json and resources.json. Pure functions over app.data / app.w (no DOM).
 
-import { nationJobs } from "../../app/years.js";
+import { asEmployed, nationJobs } from "../../app/years.js";
 
 // Industry → short label, district colour (the medallion behind its icon) and icon id (icons.js i-<key>).
 export const INDUSTRY = {
@@ -9,6 +9,7 @@ export const INDUSTRY = {
   mining: { short: "Mining", color: "#6a5038" },
   construction: { short: "Construction", color: "#8a5426" },
   manufacturing: { short: "Manufacturing", color: "#9a5a22" },
+  high_tech: { short: "High-tech", color: "#1f6f78" },
   wholesale: { short: "Wholesale", color: "#7a6420" },
   retail: { short: "Retail", color: "#8a6a1e" },
   transportation: { short: "Logistics", color: "#3d5f73" },
@@ -27,7 +28,7 @@ export const INDUSTRY = {
   public_admin: { short: "Government", color: "#3a5a4a" },
   government: { short: "Government", color: "#3a5a4a" },
 };
-export const industryIcon = (k) => `i-${k === "government" ? "public_admin" : k}`;
+export const industryIcon = (k) => (k === "high_tech" ? "y-science" : `i-${k === "government" ? "public_admin" : k}`);
 
 // Land-use groups shown as a hex's "tile yield" (world.json pct keys → group). Cover ids give the map colour.
 export const LAND = [
@@ -156,6 +157,8 @@ export function buildModel(app, city) {
   // Industries (ACS) and GDP by industry (BEA). The map's districts are the real ones from districts.json (BLS
   // QCEW), placed by placeDistricts() once that file arrives; until then there are none.
   const inds = jobIndustries(city, nation);
+  // Employee jobs located in the city, where the edition has them (cities.json workplace_jobs; Israel).
+  const workplace = city.workplace_jobs ? jobIndustries(...asEmployed(city, nation)) : null;
   const gdpInds = gdpIndustries(city, nation);
   // District plaques go on footprint hexes near the centre that have no resource site and no other city; the rest
   // (small metros) sit in a row inside the city's own hex.
@@ -187,7 +190,7 @@ export function buildModel(app, city) {
 
   return {
     city, N, nation, stateIdx, hexArea: area, stateRGB, states, footprint, mask, tiles, residentsSum,
-    sites, siteCells, inds, gdpInds, free, districts: [], placed: [], inCity: [],
+    sites, siteCells, inds, workplace, gdpInds, free, districts: [], placed: [], inCity: [],
     bbox: Number.isFinite(x0) ? { x0, y0, x1, y1 } : null,
     peers,
   };

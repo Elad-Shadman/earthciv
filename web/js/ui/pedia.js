@@ -1,12 +1,13 @@
 // The Almanac: what every number means and exactly where it comes from.
 import { ANNOUNCEMENT_URL, ORIGINAL_URL } from "../app/project.js";
 import { edition } from "../app/edition.js";
-import { TERMS, defaults, rich } from "../app/text.js";
+import { TERMS, defaults, rich, txt } from "../app/text.js";
 
 defaults({
   "almanac.about": "<p>A real country drawn like a strategy game. Every tile, city and number comes from public data, listed under <i>Sources</i>.</p><h4>How it's built</h4><p>The country is cut into {cols}×{rows} hexes, each {hex_km} km corner to corner.</p>",
   "almanac.amenities": "<p>Rent ÷ income = median rent × 12 ÷ median household income: a rough affordability signal, not a household-level burden rate.</p>",
   "almanac.regions": "<p>Click a land hex to see its region. Its numbers are the region's own totals and medians, not the sum of its cities.</p>",
+  "almanac.relief_source": "ETOPO1",
   "almanac.beyond_borders": "Neighbouring land is shaded for geographic context.",
   "almanac.lenses_intro": "<p>Lenses recolour the map by one measure, built from division data.</p>",
   "almanac.resources_intro": "<p>Resources mark power plants, mines and oil &amp; gas fields on the tiles where they are. Press <b>R</b> to show or hide them.</p>",
@@ -64,7 +65,7 @@ export function initPedia(data) {
         COVER_ICON[x.key] ? icon(COVER_ICON[x.key], "", { size: 15 }) + " " : ""}<b>${esc(x.name)}</b></td><td>${esc(x.rule || "")}</td></tr>`;
       return `
       ${h2("terrain", "🗺️", "Terrain")}
-      <p>Each hex averages the ETOPO1 elevation samples inside it. Relief comes from the mean elevation and roughness
+      <p>Each hex averages the ${esc(txt("almanac.relief_source"))} elevation samples inside it. Relief comes from the mean elevation and roughness
       (standard deviation) of those samples; shading comes from elevation differences with neighbouring hexes, lit from the
       north-west.</p>
       <h4>${icon("l-forest", "🌲", { size: 16 })} Land cover</h4>

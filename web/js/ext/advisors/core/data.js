@@ -116,6 +116,8 @@ export function buildData(app) {
     F("gdp", "GDP", "money", { unit: `${CURRENCY} per year`, source: SRC.gdp, description: txt("fields.gdp", fv) }),
     F("gdp_pc", "GDP per person", "usd", { unit: `${CURRENCY} per resident`, higher_is: "good", source: SRC.gdp, description: txt("fields.gdp_pc", fv) }),
     F("median_income", "Income", "usd", { unit: "median household income", higher_is: "good", source: src, group: "Prosperity", description: `Median household income (${nation.income_vintage || censusVintage}).`, lens: "income" }),
+    // Wages of employees, where an edition has them instead of household incomes (Israel).
+    ...(nat.median_wage != null ? [F("median_wage", `Wage${nation.wage_year ? ` (${nation.wage_year})` : ""}`, "usd", { unit: "median gross wage a month", higher_is: "good", source: ROLES.wages || src, group: "Prosperity", description: `Median gross monthly wage of employees, where they live (${nation.wage_vintage || vintage}).`, lens: app.lensById?.has("wage") ? "wage" : null })] : []),
     F("median_rent", "Rent", "usd", { unit: txt("fields.rent_unit"), source: src, group: "Prosperity", description: txt("fields.rent", fv) }),
     F("home_value", "Home value", "usd", { unit: "median home value", source: src, group: "Prosperity", description: txt("fields.home_value", fv), lens: app.lensById?.has("home") ? "home" : null }),
     F("affordability", "Home value ÷ income", "ratio", { unit: "years of income", higher_is: "bad", group: "Prosperity", description: "Median home value ÷ median household income: how many years of income a typical home costs.", derived: true }),
@@ -207,6 +209,7 @@ export function buildData(app) {
     gdp: o.gdp ?? o.yields?.gold ?? null,
     gdp_pc: ratio(o.gdp ?? o.yields?.gold, gdpPeople(o)), // Canada: the GDP year's population
     median_income: o.median_income ?? null,
+    ...(nat.median_wage != null ? { median_wage: o.median_wage ?? null } : {}),
     median_rent: o.median_rent ?? null,
     home_value: o.home_value ?? null,
     affordability: ratio(o.home_value, o.median_income),

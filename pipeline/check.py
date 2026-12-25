@@ -232,6 +232,10 @@ def check_world(r: Report, w) -> dict | None:
            or not is_int(rv["rank"]) or not isinstance(rv["pts"], list) or len(rv["pts"]) < 4 or len(rv["pts"]) % 2 or not all(is_num(v) for v in rv["pts"])]
     if bad:
         r.fail(f"world.json rivers: {len(bad)} malformed (need name, int rank, pts=[x0,y0,x1,y1,…])")
+    lines = w.get("lines") or []
+    if any(not isinstance(ln, dict) or not ln.get("name") or not isinstance(ln.get("pts"), list) or len(ln["pts"]) < 4
+           or len(ln["pts"]) % 2 or not all(is_num(v) for v in ln["pts"]) for ln in lines):
+        r.fail("world.json lines: malformed (need name, pts=[x0,y0,x1,y1,…])")
 
     if ok and r.count("FAIL") == fails_before:
         r.ok(f"world.json: {g['cols']}×{g['rows']} grid, {len(states)} states, {len(counties)} counties, {len(rivers)} rivers")
