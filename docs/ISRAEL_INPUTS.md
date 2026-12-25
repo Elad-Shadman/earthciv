@@ -8,7 +8,7 @@ uv run --group build python -m pipeline.israel_inputs            # download what
 uv run --group build python -m pipeline.israel_inputs --verify   # only check the cached files
 ```
 
-49 files, 263 MB, retrieved on 2026-12-24 and 25 (UTC). No publisher refused the pipeline's own User-Agent. NOAA's server
+54 files, 265 MB, retrieved on 2026-12-24 and 25 (UTC). No publisher refused the pipeline's own User-Agent. NOAA's server
 answers HTTP 500 at times; run the module again and it fetches only what is missing.
 
 **Coverage.** The figures follow the Central Bureau of Statistics (CBS): Israel with East Jerusalem and the Golan, and
@@ -22,10 +22,13 @@ and Gaza are not in them.
 | `boundaries/` | Statistical areas, 3,187 polygons | CBS | boundaries 2011 |
 | `population/localities_2025.xlsx` | 1,511 localities: codes, names, district, population, coordinates | CBS | end of 2025 |
 | `population/census_2022_localities.xlsx` | Census characteristics by locality and statistical area | CBS | 2022 |
+| `population/census_2022_localities_he.xlsx` | The same in Hebrew, with 11 more columns on education, work and income; CBS's definitions (PDF) | CBS | 2022 |
 | `authorities/` | Local authorities: area, population, budget, wages, services | CBS | 2024 |
 | `abstract/` | Statistical Abstract No. 77: areas, population, density, industries, GDP, railways, electricity | CBS | to 2025 |
 | `labour/` | Labour Force Survey: tables 1.14, 1.15, 2.5, 2.8 | CBS | 2024 |
 | `jobs/` | Employee jobs by industry in 20 cities and the 7 districts (JSON); the release and the method note (PDF, Hebrew) | CBS | 2024 |
+| `index/` | Socio-economic index of local authorities, table A2; the release (PDF, Hebrew) | CBS | 2023 |
+| `rents/` | Average monthly rents by district and large city, table 4.9 | CBS | July–September 2026 |
 | `wages/` | Survey 326: wages by locality, regional council and district; index and report | National Insurance Institute | 2023, 2024 |
 | `osm/` | OpenStreetMap extract of Israel and Palestine (PBF) | OpenStreetMap, via Geofabrik | 2026-12-23 |
 | `power/` | WRI plant database (not used by the build); two Electricity Authority reports | WRI; Electricity Authority | 2019; 2024, 2025 |
@@ -115,6 +118,27 @@ and Gaza are not in them.
   They are not household incomes, so they have a field of their own (`median_wage`). Workers without an Israeli identity
   number are not in the survey.
 
+## How the city figures are built
+
+`pipeline/israel_local.py` gives `city_figures` in `cities.json` and `nation.json`: 13 figures for all 100 cities, and
+rents for 18. The files are joined by locality code.
+
+| Figure | Source | Nation |
+| --- | --- | --- |
+| Worked in the last 12 months; self-employed; work outside the city | Census 2022, Hebrew file (`WrkY_pcnt`, `SelfEmpl_pcnt`, `WrkOutLoc_pcnt`) | yes |
+| Median yearly income of employees and of the self-employed | Census 2022, Hebrew file (`employeesAnnual_medWage`, `SelfEmployedAnnual_medWage`) | yes |
+| People per household; own or rent their home | Census 2022 (`size_avg`, `own_pcnt`, `rent_pcnt`) | yes |
+| Average monthly income per person; cluster | Socio-economic index 2023, table A2 | not published |
+| Unemployment benefit; matriculation; degrees | Local authorities file 2024, columns DB, FN, FP | yes |
+| Average rent, all sizes | Price Statistics Monthly, table 4.9, third quarter of 2026 | yes |
+
+- **The English census file leaves out the work and income columns.** Only the Hebrew one has them.
+- **Census incomes** are gross and yearly, from administrative records, for people who worked in the 12 months before the
+  census. The wages of survey 326 are monthly and of 2024, so the two are not compared.
+- **Income of the self-employed** can rest on few people: in Ar'ara-BaNegev they are 1.2% of the workers.
+- **Degrees** are those given in Israel. The file has no count of degrees from abroad.
+- **Rents** have a sampling error, from ₪36 (Haifa) to ₪142 (Herzliyya).
+
 ## How the infrastructure is built
 
 `pipeline/israel_layers.py` writes `infrastructure.json` and `resources.json`, and `lines` in `world.json`.
@@ -158,6 +182,8 @@ and Gaza are not in them.
     are national (World Bank, IMF, FRED), so it is not used.
 - **Employment by locality** is published for cities of 50,000 or more; below that, by sub-district. No table by industry
   goes below the sub-district.
+- **Average home prices** by large city are in CBS release 361/2026 (PDF). Its table was not found as a spreadsheet, so they
+  are not added.
 - **Labour Force Survey 2025.** Its yearly tables by district were not found, so employment is of 2024.
 - **Power stations.** No single official list was found; the figures are put together from the companies' own reports.
   Check: the Electricity Authority gives private gas stations 8,553 MW on 30 June 2025 (its report for 2024-2025), and

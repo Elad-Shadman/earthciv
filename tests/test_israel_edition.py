@@ -183,6 +183,33 @@ class IsraelPeopleTest(unittest.TestCase):
             "Bet Shemesh": {"public_admin"}, "Bene Beraq": {"agriculture"}, "Bat Yam": {"agriculture", "public_admin"},
             **{n: {"public_admin"} for n in ("Herzliyya", "Modi'in-Makkabbim-Re'ut", "Ra'annana")}})
 
+    def test_city_figures_are_the_published_ones_and_fill_no_common_field(self):
+        spec = {f["key"]: f for f in self.nation["city_figures"]["figures"]}
+        city = {c["name"]: c for c in self.cities}
+        self.assertEqual(city["Haifa"]["city_figures"], {
+            "worked": 0.65, "self_employed": 0.118, "work_elsewhere": 0.287, "employee_income": 105_100,
+            "self_employed_income": 73_600, "income_per_person": 8_903, "cluster": 5, "benefit": 0.0509,
+            "matriculation": 0.7646, "degree": 0.3599, "household": 2.4, "own": 0.557, "rent_home": 0.38, "rent": 3_438})
+        self.assertEqual({k for k, f in spec.items() if f["nation"] is None}, {"income_per_person", "cluster"})
+        self.assertEqual((spec["worked"]["nation"], spec["employee_income"]["nation"], spec["rent"]["nation"]), (0.662, 104_300, 5_132))
+        sources = {s["id"] for s in json.loads((DATA / "sources.json").read_text(encoding="utf-8"))}
+        for key, f in spec.items():
+            with self.subTest(figure=key):
+                have = [c["city_figures"][key] for c in self.cities if key in c["city_figures"]]
+                self.assertEqual(len(have), 18 if key == "rent" else 100)
+                self.assertGreater(min(have), 0)
+                self.assertLess(max(have), 1 if f["format"] == "pct" else 11 if key in ("cluster", "household") else 300_000)
+                self.assertIn(f["source"], sources)
+                self.assertTrue(f["period"] and f["description"] and f["group"] in self.nation["city_figures"]["groups"])
+        self.assertEqual(sum(c["employed"] is None for c in self.cities), 59)  # the survey's gaps stay gaps
+        self.assertEqual({c["median_rent"] for c in self.cities}, {None})  # an average is not a median
+
+    def test_city_figures_are_in_hebrew(self):
+        strings = json.loads((DATA / "locale" / "he.json").read_text(encoding="utf-8"))["strings"]
+        spec = self.nation["city_figures"]
+        texts = [*spec["groups"].values(), *(f[k] for f in spec["figures"] for k in ("label", "description"))]
+        self.assertEqual([t for t in texts if t not in strings], [])
+
     def test_unknown_figures_are_null_and_not_zero(self):
         for r in self.rows:
             for key in ("population", "land_km2", "density", "children", "elders", "wage", "employment", "unemployment"):

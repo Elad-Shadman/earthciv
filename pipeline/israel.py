@@ -93,7 +93,7 @@ PALETTE = {
 }
 WATER = 12
 USED_SOURCES = ("cbs_stat_areas", "cbs_localities", "cbs_authorities", "cbs_census", "cbs_abstract", "etopo2022",
-                "esri_cover", "natural_earth", "osm", "cbs_lfs", "cbs_jobs", "nii_wages", "cbs_transport",
+                "esri_cover", "natural_earth", "osm", "cbs_lfs", "cbs_jobs", "nii_wages", "cbs_socioeconomic", "cbs_rents", "cbs_transport",
                 "ports_yearbook", "ourairports", "electricity_authority", "iec_report", "noga_plan", "station_owners")
 ABSTRACT_USED = {f"abstract/{n}.xlsx" for n in ("st01_01_areas", "st02_12_population", "st02_16_density", "st24_03_electricity",
                                               "st11_02_gdp", "st11_03_gdp_industry")}

@@ -30,6 +30,13 @@ folder. What v3 adds is a way for the data to say what it means, so the browser 
     `null` where the publisher withholds a figure. The same key of `nation.json` gives the nation's `year`, `total` and
     `industries`, counted the same way, and the industries' `labels`, which may differ from `industries`. The city panel
     and the City View show them in place of `jobs`; they never enter `employed`, the yields or the ranks.
+  * `city_figures` (optional; cities) holds figures of a city that have no common field (Israel: work, income, education
+    and homes): `{"worked": 0.65, "rent": 3438}`. A figure the publisher does not give for a city is left out.
+    `nation.json` `city_figures` says what they are: `groups` (`{"work": "Work and income"}`, in order) and `figures`, each
+    with `key`, `group`, `label`, `format` (`pct` for a share of 1, `money`, `number`, `decimal`), `period`, `better`
+    (`high`, `low` or `null`), `icon`, `max` (the end of its bar, or `null`), `source` (an id of `sources.json`),
+    `description` and `nation`, the nation's value or `null`. The city panel and the City View show them by group; they
+    never fill a common field, enter a yield or a rank.
   * Where areas' unemployment rates come from different years (Malaysia: states 2025, districts and cities 2024), each
     row's `unemployment_year` says which, and the national row's `unemployment_by_year` (`{"2024": 0.032, ...}`)
     gives the nation's rate in each of those years, so every area is compared with the nation in its own year.

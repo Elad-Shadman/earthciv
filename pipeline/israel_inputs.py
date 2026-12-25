@@ -68,15 +68,18 @@ source("cbs_localities", "Localities file 2025", CBS, f"{CBS_SITE}/he/Settlement
 source("cbs_authorities", "Local authorities in Israel 2024: file for processing", CBS,
        f"{CBS_SITE}/he/publications/Pages/2019/הרשויות-המקומיות-בישראל-קובצי-נתונים-לעיבוד-1999-2017.aspx",
        CBS_LICENCE, "2024 (updated 17 November 2026)",
-       ["Areas and ages of local authorities", "Employment of large cities"],
+       ["Areas and ages of local authorities", "Employment of large cities", "Education and unemployment benefits of cities"],
        "Municipalities, local councils and regional councils: area, population, budgets, wages and services.",
        {"authorities/local_authorities_2024.xlsx": f"{CBS_DOCS}/2019/hamakomiot1999_2017/p_libud_24.xlsx"})
 source("cbs_census", "Population Census 2022: selected data by locality and statistical area", CBS,
        f"{CBS_SITE}/en/Surveys/Pages/Population-Census.aspx", CBS_LICENCE, "Census 2022",
-       ["Census characteristics of localities"],
-       "Age, education, work, commuting and housing by locality and statistical area.",
-       {"population/census_2022_localities.xlsx": f"{CBS_SITE}/he/publications/LochutTlushim/2025/Selected data, by "
-                                                  "localities and statistical areas - the 2022 Census.xlsx"})
+       ["Census characteristics of localities", "Work, income and homes of cities"],
+       "Age, education, work, commuting and housing by locality and statistical area. The Hebrew file also has the work "
+       "and income columns, which the English one leaves out. With CBS's definitions (Hebrew).", {
+           "population/census_2022_localities.xlsx": f"{CBS_SITE}/he/publications/LochutTlushim/2025/Selected data, by "
+                                                     "localities and statistical areas - the 2022 Census.xlsx",
+           "population/census_2022_localities_he.xlsx": f"{CBS_SITE}/he/publications/LochutTlushim/2024/מפקד-2022.xlsx",
+           "population/census_2022_definitions.pdf": f"{CBS_SITE}/he/publications/LochutTlushim/2024/הגדרות והסברים.pdf"})
 source("cbs_abstract", "Statistical Abstract of Israel 2026, No. 77 (selected tables)", CBS, ABSTRACT_PAGE, CBS_LICENCE,
        "2025 and earlier years",
        ["National and district totals", "Areas and density", "National GDP", "Industries", "Electricity and rail totals"],
@@ -126,6 +129,19 @@ source("cbs_jobs", "Employee jobs by geographic area and industry 2024", CBS,
            "jobs/employee_jobs_districts_2024.json": CBS_SERIES.format("54,2,1"),
            "jobs/release_008_2026.pdf": f"{CBS_SITE}/he/mediarelease/DocLib/2026/008/29_26_008b.pdf",
            "jobs/method_note_2023.pdf": f"{CBS_SITE}/he/mediarelease/DocLib/2024/421/29_24_421nispach.pdf"})
+
+source("cbs_socioeconomic", "Socio-economic index of local authorities 2023", CBS,
+       f"{CBS_SITE}/he/mediarelease/DocLib/2026/418/24_26_418b.pdf", CBS_LICENCE, "2023 (published 21 December 2026)",
+       ["Socio-economic cluster and income per person of cities"],
+       "Release 418/2026, table A2: the index, its cluster and the ten figures it is made of, for 257 local authorities.", {
+           "index/socioeconomic_2023_a2.xlsx": f"{CBS_SITE}/he/mediarelease/DocLib/2026/418/24_26_418t2.xlsx",
+           "index/socioeconomic_2023_release.pdf": f"{CBS_SITE}/he/mediarelease/DocLib/2026/418/24_26_418b.pdf"})
+source("cbs_rents", "Average monthly rents, by district and large city", CBS,
+       f"{CBS_SITE}/he/subjects/Pages/מדד-המחירים-לצרכן.aspx", CBS_LICENCE, "July to September 2026",
+       ["Average rent of 18 large cities"],
+       "Price Statistics Monthly, table 4.9: rents by quarter and number of rooms, for the country, the districts and the "
+       "cities of more than 100,000 residents, with their sampling errors.",
+       {"rents/rents_2026q3.xlsx": f"{CBS_SITE}/he/publications/Madad/DocLib/2026/price11a/a4_9_h.xlsx"})
 
 # ------------------------------------------------------------------------------------------------ infrastructure
 # A dated extract, so a rerun asks for the same file; Geofabrik removes old ones, and then the date must be moved on.

@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 
 from .build.lenses import DOMAIN_NOTE, percentile_domain
 from . import israel_economy as economy
+from .israel_local import CityFigures
 from .israel_tables import DISTRICT_ROWS, areas_by_district, authorities, census_population, district_people
 
 YEAR, CENSUS_YEAR, SHARES_YEAR = 2025, 2022, 2024
@@ -121,7 +122,7 @@ def lenses_doc(rows, county):
         *economy.lenses(lens, where)]}
 
 
-def city_rows(world, grid, big, position, codes, districts, work):
+def city_rows(world, grid, big, position, codes, districts, work, local):
     """cities.json, biggest first. A banner stands on the city's own hex, or on the nearest free one of its authority or
     district where that hex is water or land without data."""
     census, published = census_population(), authorities()
@@ -142,7 +143,8 @@ def city_rows(world, grid, big, position, codes, districts, work):
             id=f"il-{code}", name=t["name"], full=f"{t['name']} {status.lower()}, {place}", states=[abbr],
             metro=status == "Municipality", capital=t["name"] == "Jerusalem", x=round(x, 1), y=round(y, 1), cell=cell,
             footprint=sorted({c for c, k in enumerate(county) if k == home} | {cell}), counties=[str(code)],
-            pop_series=None, **figures(t["population"], change(t["population"], census.get(code)), **work.city(code))))
+            pop_series=None, **figures(t["population"], change(t["population"], census.get(code)), **work.city(code)),
+            city_figures=local.of(code)))
     for key in RANKED:
         have = sorted((c for c in out if c.get(key) is not None), key=lambda c: (-c[key], -c["population"]))
         places = {c["id"]: r for r, c in enumerate(have, 1)}
@@ -168,12 +170,12 @@ def state_rows(world, codes, work):
     return out
 
 
-def nation_doc(work):
+def nation_doc(work, local):
     n = district_people()["all"]
     return {"country": "Israel", "year": YEAR, "vintage": f"CBS, end of {YEAR}",
             "population_vintage": f"CBS Statistical Abstract 2026, table 2.12 (end of {YEAR})",
             "nation": dict(figures(n["now"], change(n["now"], n["census"]), **work.nation()), density=n["density"]),
-            **economy.nation_texts()}
+            **economy.nation_texts(), "city_figures": local.definitions()}
 
 
 def middle_cells(grid, county):
@@ -200,8 +202,8 @@ def documents(world, grid, towns, big, city_min, position, districts):
             cell = grid.cell_at(*position(town))
             if cell >= 0 and world["owner"][cell] >= 0:
                 home[i] = cell
-    work = economy.Economy(towns)
+    work, local = economy.Economy(towns), CityFigures()
     rows = authority_rows(world, towns, districts["7"][1], home, work)
-    return {"states": state_rows(world, codes, work), "counties": counties_doc(rows), "nation": nation_doc(work),
-            "cities": city_rows(world, grid, big, position, codes, districts, work),
+    return {"states": state_rows(world, codes, work), "counties": counties_doc(rows), "nation": nation_doc(work, local),
+            "cities": city_rows(world, grid, big, position, codes, districts, work, local),
             "lenses": lenses_doc(rows, world["county"])}

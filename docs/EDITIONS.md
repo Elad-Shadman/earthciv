@@ -208,6 +208,7 @@ Where editions differ in what their data means, the data says so, and the code f
 | `nation.json` `income_year` | the year incomes refer to, when it is not the survey year | `ui/infoPanel.js`, `ext/cityView/screen.js` |
 | `median_wage` on the national row, states and cities; `nation.json` `wage_year`, `wage_vintage` | the median monthly wage of employees, where there is no household income | `ui/infoPanel.js`, `ext/cityView/screen.js`, `ext/advisors/core/data.js` |
 | `cities.json`, `nation.json` `workplace_jobs` | employee jobs by industry, counted where the work is, beside the employed residents | `app/years.js`, `ui/cityPanel.js`, `ext/cityView/model.js`, `ext/cityView/screen.js` |
+| `cities.json`, `nation.json` `city_figures` | more figures of cities, each with its own period and source | `ui/cityFigures.js`, `ui/cityPanel.js`, `ext/cityView/screen.js` |
 | `cities.json`, `states.json` `census_population`, `gdp_population` | the population a figure divides by, from the figure's own year | `ui/yieldReport.js`, `ui/infoPanel.js` |
 | `nation.json` `employed_year`, `employed_vintage`; rows' `employed_population` | the year and source of the employed counts when they are not the census's, and the population of that year | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/cityView/screen.js` |
 | `nation.json` national row `unemployment_by_year` | the nation's unemployment rate in each year an area's rate is from | `app/years.js`, `ui/yieldReport.js`, `ui/infoPanel.js`, `ext/advisors/views/prosperity.js` |

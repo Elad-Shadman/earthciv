@@ -3,7 +3,8 @@ import { asEmployed } from "../app/years.js";
 import { css } from "../color.js";
 import { esc, int } from "../format.js";
 import { isCapital } from "../world.js";
-import { yieldGrid, amenities, censusGeography, hasGeography, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel, yieldsTitle, censusTitle } from "./infoPanel.js";
+import { cityFigures, higherIsGood } from "./cityFigures.js";
+import { statRow, yieldGrid, amenities, censusGeography, hasGeography, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel, yieldsTitle, censusTitle } from "./infoPanel.js";
 
 defaults({
   "panel.city_industries": "Industries · where people work",
@@ -22,6 +23,11 @@ function workplaceJobs(city, nation) {
   return { title: esc(txt("panel.workplace_jobs", { year })),
     html: `<p class="muted">${esc(txt("panel.workplace_note", { n: int(total) }))}</p>${industries(...asEmployed(city, nation))}` };
 }
+
+// The figures the edition adds to its cities, one section per group; what each one counts is in the row's tooltip.
+const figureSections = (city, nation) => cityFigures(city, nation).map((g) => ({ title: esc(g.title),
+  html: g.rows.map((f) => `<div title="${esc(f.description)}">${
+    statRow(f.icon, "•", f.label, f.value, f.nation, f.fmt, higherIsGood(f), `(${f.period})`)}</div>`).join("") }));
 
 // The sources under a city panel: the edition's own wording (text pack), with the parts that depend on the city's data
 // (a survey or a census unemployment rate; a GDP figure or none) chosen here.
@@ -67,6 +73,7 @@ export function openCityPanel(city, ctx) {
     sections: [
       { title: LABEL_YEARS ? yieldsTitle(city, nation) : "Yields", html: `<div class="yield-grid">${yieldGrid(nation, city.yields)}</div>` },
       { title: esc(txt("panel.amenities")), html: amenities(city, n, nation) + gdpRow(city) },
+      ...figureSections(city, nation),
       hasGeography(city) && { title: esc(txt("panel.geography")), html: censusGeography(city) },
       city.jobs && { title: esc(LABEL_YEARS ? censusTitle(txt("panel.city_industries"), nation, city) : txt("panel.city_industries")), html: industries(city, nation) },
       city.workplace_jobs && workplaceJobs(city, nation),

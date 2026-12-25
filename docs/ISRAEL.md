@@ -98,11 +98,19 @@ Lenses: Population (density), Population change, Under 18, Aged 65+, Median wage
 | Employee jobs by industry, counted where the work is (`workplace_jobs`) | 2024 | 20 large cities |
 | Unemployment | 2024 | Nation, districts, most cities of 50,000 or more; a smaller authority shows its sub-district's rate |
 | Median monthly wage of employees (`median_wage`) | 2024 | Nation, districts, cities and local authorities |
+| Work and incomes from the census (`city_figures`) | 2022 | All 100 cities |
+| Income per person, socio-economic cluster (`city_figures`) | 2023 | All 100 cities; no national figure |
+| Unemployment benefit, matriculation, degrees (`city_figures`) | 2024, 2023/24, 2024/25 | All 100 cities |
+| Household size, owned and rented homes (`city_figures`) | 2022 | All 100 cities |
+| Average rent (`city_figures`) | July–September 2026 | 18 cities of more than 100,000 residents |
 
 - The yields Food, Production, Science and Culture are workers of the Labour Force Survey. Cities have none, because the
   survey gives industries for districts only. Gold is GDP, so only the nation has it.
 - Jobs in a city are not its employed residents: Haifa has 194,764 jobs and 145,500 employed residents. They are shown
   apart, and never enter a yield or a rank.
+- The figures in `city_figures` do not fill the gaps of the Labour Force Survey, because they count something else: having
+  worked in the last 12 months is not an employment rate, and recipients of unemployment benefit are not all the
+  unemployed. They have rows of their own.
 - Wages are not household incomes, so they are not in `median_income`.
 
 ## Infrastructure

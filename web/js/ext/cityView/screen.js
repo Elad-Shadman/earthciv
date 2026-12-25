@@ -4,6 +4,7 @@
 // citizens and districts files load on demand (h.loadData) and fill their sections when they arrive.
 import { dollars, esc, gdpPeople, int, pct } from "../../format.js";
 import { compact, money, popShort, yieldValue } from "./fmt.js";
+import { cityFigures } from "../../ui/cityFigures.js";
 import { icon, glyph } from "../../ui/icon.js";
 import { css } from "../../color.js";
 import { isCapital } from "../../world.js";
@@ -171,12 +172,21 @@ function citizens(m) {
   const series = popSeries(c);
   const ch = series.length >= 2 ? series.at(-1).value / series[0].value - 1 : null;
   // sub: the small line beside the value; by default the U.S. value, left out when there is none.
-  const row = (ic, fb, label, v, us, fmt, better, max, sub = us != null ? `${NAT} ${fmt(us)}` : "", tick = us) => `
+  const row = (ic, fb, label, v, us, fmt, better, max, sub = us != null ? `${NAT} ${fmt(us)}` : "", tick = us, period = "") => `
     <div class="cv-stat">
-      <div class="cv-stat-top"><span class="sl">${icon(ic, fb, { size: 14 })}${esc(label)}</span>
+      <div class="cv-stat-top"><span class="sl">${icon(ic, fb, { size: 14 })}${period ? `<span>${esc(label)} <span class="sl-yr">(${esc(period)})</span></span>` : esc(label)}</span>
         <span class="sv"><b>${v == null ? "–" : fmt(v)}</b>${sub ? `<small>${sub}</small>` : ""}</span></div>
       ${meter(v, tick, max ?? Math.max(v || 0, us || 0) * 1.35, better)}
     </div>`;
+  // Where the edition has figures of its own below (city_figures), a common one it does not publish at all (none here
+  // and none for the nation) is left out, as in the city panel.
+  const known = (...a) => (m.nation.city_figures && a[3] == null && a[4] == null ? "" : row(...a));
+  const figures = cityFigures(c, m.nation).map((g) => `
+    <h4 class="cv-h4">${esc(g.title)}</h4>
+    <div class="cv-stats">${g.rows.map((f) => row(f.icon, "•", f.label, f.value, f.nation, f.fmt, f.better,
+      f.max ?? undefined, undefined, undefined, f.period)).join("")}</div>
+    <details class="cv-more"><summary>What these figures count</summary>
+      <dl class="cv-defs">${g.rows.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.description)}</dd>`).join("")}</dl></details>`).join("");
   // Employed residents: no national figure to set beside a count, so the share of residents (and the nation's share).
   // Counts of an earlier year divide by that year's population where the rows give it (census_population: Canada's
   // census; employed_population: Malaysia's 2021 survey).
@@ -213,12 +223,13 @@ function citizens(m) {
     <div class="cv-stats">
       ${row("pop", "👥", `${txt("cv.employed_label")}${yr(c.employed_year ?? empYear)}`, c.employed, null, int, null, residents, empSub, usEmpShare != null ? usEmpShare * residents : null)}
       ${row("unemployment", "😐", unemp[2], unemp[0], unemp[1], (x) => pct(x), "low")}
-      ${row("l-income", "💵", `Median household income${yr(income)}`, c.median_income, n.median_income, dollars, "high")}
+      ${known("l-income", "💵", `Median household income${yr(income)}`, c.median_income, n.median_income, dollars, "high")}
       ${n.median_wage != null ? row("l-income", "💵", `Median monthly wage${yr(m.nation.wage_year)}`, c.median_wage, n.median_wage, dollars, "high") : ""}
-      ${row("l-homeownership", "🔑", `${txt("cv.rent")}${yr(census)}`, c.median_rent, n.median_rent, dollars, null)}
-      ${row("l-home", "🏠", `Median home value${yr(census)}`, c.home_value, n.home_value, dollars, null)}
-      ${row(null, "⚖️", `Rent burden (rent ÷ income)${yr(census)}`, c.rent_burden, n.rent_burden, (x) => pct(x), "low")}
+      ${known("l-homeownership", "🔑", `${txt("cv.rent")}${yr(census)}`, c.median_rent, n.median_rent, dollars, null)}
+      ${known("l-home", "🏠", `Median home value${yr(census)}`, c.home_value, n.home_value, dollars, null)}
+      ${known(null, "⚖️", `Rent burden (rent ÷ income)${yr(census)}`, c.rent_burden, n.rent_burden, (x) => pct(x), "low")}
     </div>
+    ${figures}
     <div class="cv-legend-tiles">${tileLegend(m)}<p>${tilesNote}</p></div>
     ${!Array.isArray(c.counties) ? "" /* areas not built from counties (Canada's CMAs and CAs: municipalities) */ : `<h4 class="cv-h4">Member counties <span class="muted">(${(c.counties || []).length})</span></h4>
     <div class="cv-counties" data-counties><p class="muted cv-note">Loading counties…</p></div>`}
