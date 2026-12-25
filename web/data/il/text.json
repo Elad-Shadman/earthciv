@@ -57,6 +57,7 @@
     "No rents, home values or household incomes are shown: none have been added to this edition."
   ],
   "search.aria": "Search localities and districts (/ or Ctrl K)",
+  "cv.districts_label": "City districts",
   "share.credit": "Data: CBS, National Insurance Institute, OSM, NOAA, Esri, OurAirports",
   "almanac.lenses_intro": "<p>Lenses recolour the map by one measure, built from figures of local authorities: population and change to the end of 2025, ages of 2024, wages and employment of 2024. A hex shows the authority that holds most of it. CBS gives employment only for cities of 50,000 or more, so a smaller authority shows the rates of its sub-district.</p>",
   "almanac.beyond_borders": "Neighbouring land is shaded for geographic context. It has no data in this edition, which does not mean that nobody lives there.",

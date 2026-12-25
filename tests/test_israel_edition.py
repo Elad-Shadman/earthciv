@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -247,6 +248,16 @@ class IsraelLayersTest(unittest.TestCase):
         private = 660 - 230 + sum(i["value"] for i in items.values()
                                   if i["type"] == "gas_plant" and "Israel Electric Corporation" not in i["detail"])
         self.assertAlmostEqual(private / 8_553, 1, delta=0.03)
+
+    def test_the_hebrew_pack_has_every_place_and_every_text_about_coverage(self):
+        pack = json.loads((DATA / "locale" / "he.json").read_text(encoding="utf-8"))
+        known = {**pack["names"], **pack["strings"]}
+        hebrew = re.compile("[\u05d0-\u05ea]")
+        places = [r["name"] for f in ("cities", "states") for r in json.loads((DATA / f"{f}.json").read_text(encoding="utf-8"))]
+        self.assertEqual([n for n in places if not hebrew.search(known.get(n, ""))], [])
+        about = re.findall(r"<p>(.*?)</p>", json.loads((DATA / "text.json").read_text(encoding="utf-8"))["almanac.about"])
+        self.assertGreater(len(about), 3)
+        self.assertEqual([p[:60] for p in about if not hebrew.search(known.get(p, ""))], [])
 
     def test_the_armistice_line(self):
         lines = self.world["lines"]

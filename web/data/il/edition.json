@@ -62,6 +62,17 @@
     "sources"
   ],
   "text": "text.json",
+  "languages": [
+    "en",
+    "he"
+  ],
+  "locales": {
+    "he": "locale/he.json"
+  },
+  "language_names": {
+    "en": "English",
+    "he": "עברית"
+  },
   "projection": {
     "kind": "laea",
     "ellipsoid": "WGS84",

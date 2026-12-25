@@ -118,7 +118,13 @@ Lenses: Population (density), Population change, Under 18, Aged 65+, Median wage
 - **Trade:** no open freight flows between districts were found.
 - **Mines, quarries and gas fields:** not added yet.
 - **Military:** left out by choice.
-- **Hebrew:** the edition is in English. The locale format has no right-to-left support yet.
+
+## Hebrew
+
+The edition opens in English. The **HE** button, or `?lang=he`, changes it to Hebrew, laid out from right to left. The
+pack is `web/data/il/locale/he.json`. `pipeline/israel_locale.py` writes its `names` from the bureau's localities file;
+the rest is written by hand. When an English text in `text.json` or `sources.json` changes, change its key in the pack
+too, or that text shows in English. The world map with its rankings stays in English.
 
 ## Checks
 

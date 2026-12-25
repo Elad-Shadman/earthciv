@@ -47,6 +47,7 @@ from .core.hexgrid import SQRT3, HexGrid
 from .core.paths import WEB
 from .core.store import atomic_write_text
 from .israel_inputs import BBOX, INPUTS, SOURCE_DIR
+from .israel_locale import write_names
 from .israel_layers import Osm, Places, armistice_line, energy, infrastructure_doc, resources_doc
 from .israel_people import documents
 from .israel_tables import MERGED, areas_by_district, localities
@@ -491,6 +492,8 @@ def build():
     for name, content in people.items():
         write(name, content)
     write("sources", sources())
+    near = {i["name"].partition(" near ")[2] for i in resources["items"]}  # "Solar field near Hamadya"
+    write_names(counties, [t for t in towns.values() if t["name"] in near])
     write_projection(xy)
 
     published = areas_by_district()
