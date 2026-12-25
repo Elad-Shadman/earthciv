@@ -44,15 +44,15 @@ and SHA-256.
 
 | Publisher and dataset | Vintage | Licence | What the map uses |
 | --- | --- | --- | --- |
-| [CBS: statistical areas](https://www.cbs.gov.il/he/Pages/geo-layers.aspx) | Boundaries of 2011 | Government publication, used with credit | District and local authority of every hex |
-| [CBS: localities file](https://www.cbs.gov.il/he/Settlements/Pages/default.aspx) | End of 2025 | Government publication, used with credit | Population of cities and local authorities, names, positions |
-| CBS: local authorities file | 2024 | Government publication, used with credit | Areas, ages, employment of cities |
-| [CBS: Census 2022](https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx) | April 2022 | Government publication, used with credit | Population change |
-| [CBS: Statistical Abstract No. 77](https://www.cbs.gov.il/en/publications/Pages/2026/Statistical-Abstract-of-Israel-2026-No-77.aspx) | 2025 and earlier | Government publication, used with credit | Population of districts and the nation, density, GDP, installed capacity |
-| [CBS: Labour Force Survey](https://www.cbs.gov.il/en/subjects/Pages/Labour-Market.aspx) | 2024 | Government publication, used with credit | Employed people, industries, unemployment |
-| [CBS: employee jobs by geographic area](https://www.cbs.gov.il/he/mediarelease/DocLib/2026/008/29_26_008b.pdf) | 2024 | Government publication, used with credit | Jobs by industry in 20 large cities |
+| [CBS: statistical areas](https://www.cbs.gov.il/he/Pages/geo-layers.aspx) | Boundaries of 2011 | CBS Open License 2.1 | District and local authority of every hex |
+| [CBS: localities file](https://www.cbs.gov.il/he/Settlements/Pages/default.aspx) | End of 2025 | CBS Open License 2.1 | Population of cities and local authorities, names, positions |
+| CBS: local authorities file | 2024 | CBS Open License 2.1 | Areas, ages, employment of cities |
+| [CBS: Census 2022](https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx) | April 2022 | CBS Open License 2.1 | Population change |
+| [CBS: Statistical Abstract No. 77](https://www.cbs.gov.il/en/publications/Pages/2026/Statistical-Abstract-of-Israel-2026-No-77.aspx) | 2025 and earlier | CBS Open License 2.1 | Population of districts and the nation, density, GDP, installed capacity |
+| [CBS: Labour Force Survey](https://www.cbs.gov.il/en/subjects/Pages/Labour-Market.aspx) | 2024 | CBS Open License 2.1 | Employed people, industries, unemployment |
+| [CBS: employee jobs by geographic area](https://www.cbs.gov.il/he/mediarelease/DocLib/2026/008/29_26_008b.pdf) | 2024 | CBS Open License 2.1 | Jobs by industry in 20 large cities |
 | [National Insurance Institute: survey 326](https://www.btl.gov.il/Publications/survey/Pages/hachnasa2023-2024.aspx) | 2024 | Government publication, used with credit | Median monthly wage |
-| [CBS: Transport Statistics Quarterly](https://www.cbs.gov.il/en/subjects/Pages/Transport-and-Communication.aspx) | 2025 (ports), 2024 (Ben Gurion) | Government publication, used with credit | Port cargo, airport passengers |
+| [CBS: Transport Statistics Quarterly](https://www.cbs.gov.il/en/subjects/Pages/Transport-and-Communication.aspx) | 2025 (ports), 2024 (Ben Gurion) | CBS Open License 2.1 | Port cargo, airport passengers |
 | [Shipping and Ports Authority: yearbook](https://www.gov.il/he/departments/shipping_and_ports_authority) | 2025 | Government publication, used with credit | Containers |
 | Reports of the Electricity Authority, Israel Electric Corporation, Noga and the owners of private stations | 2022 to 2026 | Public documents, figures only | Capacity of power stations |
 | [OpenStreetMap, via Geofabrik](https://download.geofabrik.de/asia/israel-and-palestine.html) | 23 December 2026 | ODbL 1.0 | Roads, rail, armistice line, lakes, positions of ports and power stations |
@@ -61,8 +61,10 @@ and SHA-256.
 | [Impact Observatory, Microsoft and Esri: Sentinel-2 land cover](https://livingatlas.arcgis.com/landcover/) | 2025 | CC BY 4.0 | Terrain colours, land shares |
 | [Natural Earth v5.1.2](https://www.naturalearthdata.com/) | 1:10m | Public domain | Neighbouring land, coast, rivers |
 
-CBS's licence page had no text when it was read, and no open licence was found for the National Insurance Institute and
-the two authorities. Their terms still have to be confirmed.
+CBS publishes its information under the [CBS Open License 2.1](https://www.cbs.gov.il/en/Pages/Enduser-license.aspx):
+reuse, also commercial, and adaptation are allowed with credit to CBS, without misleading changes and without suggesting
+that CBS endorses the result. No open licence was found for the National Insurance Institute and the two authorities.
+Their terms still have to be confirmed.
 
 ## Map
 

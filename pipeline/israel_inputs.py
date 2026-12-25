@@ -27,8 +27,8 @@ SOURCE_DIR = RAW / SOURCE_ID
 BBOX = (33.5, 28.9, 36.6, 33.95)
 
 CBS = "Central Bureau of Statistics (CBS), Israel"
-CBS_LICENCE = ("Government of Israel publication (the End-User License page had no text when read on 2026-12-25; "
-               "reuse with credit to CBS)")
+# https://www.cbs.gov.il/en/Pages/Enduser-license.aspx
+CBS_LICENCE = "CBS Open License 2.1 (reuse, also commercial, with credit to CBS)"
 CBS_SITE = "https://www.cbs.gov.il"
 CBS_DOCS = f"{CBS_SITE}/he/publications/DocLib"
 ABSTRACT = f"{CBS_DOCS}/2026"  # Statistical Abstract of Israel 2026, No. 77: one folder per chapter
